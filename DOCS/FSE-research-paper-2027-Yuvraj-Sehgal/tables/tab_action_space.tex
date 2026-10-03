@@ -1,0 +1,44 @@
+% Hand-written: this describes a design, not a measurement.
+%
+% The earlier version mixed two different kinds of thing in one list -- the fidelity
+% ladder, the sensing tier that defines one rung of it, and four independent knobs --
+% and the right-hand column drifted between operations ("stop session") and counts
+% ("+7 rules"). Split by WHEN the choice is made instead: the controller picks two
+% things every window, and an operator fixes four before deployment.
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{What the controller controls.} Two choices are made afresh every
+100\,ms; four are fixed when the tracer is configured. Every one maps to something
+\textsc{LTTng} can be told to do, which is what makes the replay of
+Section~\ref{sec:replay} a calculation rather than an approximation.}
+\label{tab:action-space}
+\begin{tabular}{@{}llp{0.30\linewidth}@{}}
+\toprule
+& \textbf{Choice} & \textbf{How a tracer does it} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Decided every 100\,ms window}} \\
+\addlinespace[1pt]
+$\ell$ & \textbf{Fidelity}, one of four rungs & see ladder below \\
+$S$ & \textbf{Scope}: which services the $L_2$ rung covers &
+      restrict recording to those services' processes \\
+\addlinespace[3pt]
+\multicolumn{3}{@{}l}{\emph{Fixed before deployment}} \\
+\addlinespace[1pt]
+$T$ & \textbf{Sensing tier}: what $L_1$ records & choose the always-on rule set \\
+$M$ & \textbf{Event mask}: which of the 14 event groups may record &
+      enable or disable rules \\
+$K$ & \textbf{Lookback}: seconds of history recovered when fidelity rises &
+      dump the ring buffer \\
+$L$ & \textbf{Linger}: seconds kept recording after the signal clears &
+      delay the step down \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{The fidelity ladder, cheapest first}} \\
+\addlinespace[1pt]
+$L_0$ & nothing is written & recording stopped \\
+$L_1$ & the always-on sensing tier, all services & a small fixed rule set \\
+$L_2$ & everything, but only for the services in $S$ & full rules, scoped \\
+$L_3$ & everything, all services & full rules, unscoped \\
+\bottomrule
+\end{tabular}
+\end{table}

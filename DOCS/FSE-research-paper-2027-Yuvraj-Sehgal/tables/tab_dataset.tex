@@ -1,0 +1,42 @@
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Fault families used in the evaluation}, grouped by mechanism.
+$n$ is the number of recorded incidents. \emph{Scope} distinguishes faults
+targeting one service from those degrading the whole host. The five
+application-source defect families are excluded and are not shown
+(Section~\ref{sec:dataset}).}
+\label{tab:dataset}
+\begin{tabular}{l l rr}
+\toprule
+Mechanism & Family & \multicolumn{1}{c}{SS} & \multicolumn{1}{c}{TT} \\
+\midrule
+Network / dependency & \texttt{anomaly\_net} & 8 & 8 \\
+ & \texttt{svc\_net} & 5 & 5 \\
+ & \texttt{dns\_delay} & 5 & -- \\
+ & \texttt{nagle\_delayed\_ack} & 5 & 5 \\
+ & \texttt{dependency\_outage} & 5 & 5 \\
+ & \texttt{conn\_pool\_exhaustion} & 5 & 5 \\
+ & \texttt{error\_storm} & 8 & 8 \\
+ & \texttt{slow\_db} & 11 & 11 \\
+ & \texttt{queue\_backlog} & 5 & -- \\
+\addlinespace
+Per-service limit & \texttt{svc\_cpu\_cap} & 8 & 8 \\
+ & \texttt{svc\_mem\_cap} & 8 & 8 \\
+\addlinespace
+Thread / process churn & \texttt{fork\_storm} & 5 & 5 \\
+ & \texttt{lock\_contention} & 5 & 5 \\
+ & \texttt{deadlock} & 5 & 5 \\
+ & \texttt{priority\_inversion} & 5 & 5 \\
+ & \texttt{fd\_exhaustion} & 5 & 5 \\
+\addlinespace
+Host-wide resource & \texttt{anomaly\_cpu} & 5 & 5 \\
+ & \texttt{anomaly\_disk} & 5 & 5 \\
+ & \texttt{anomaly\_mem} & 8 & 8 \\
+ & \texttt{noisy\_neighbor} & 8 & 8 \\
+ & \texttt{resource\_abuse} & 5 & 5 \\
+ & \texttt{data\_exfiltration} & 5 & 5 \\
+\addlinespace
+\bottomrule
+\end{tabular}
+\end{table}

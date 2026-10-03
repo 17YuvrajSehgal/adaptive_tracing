@@ -1,2 +1,13 @@
-adaptive_tracer/
 .idea
+
+# Research artefacts pulled from Trillium (see artifacts/README.md).
+# The small, interesting ones ARE tracked: results CSVs and the run summaries.
+# The bulk ones are not -- 25 GB does not belong in git.
+artifacts/extracted/
+artifacts/metrics/
+artifacts/packs/
+artifacts/models/*/best.pt
+artifacts/logs/
+*.npz
+*.npy
+!artifacts/models/*/conformal.npz

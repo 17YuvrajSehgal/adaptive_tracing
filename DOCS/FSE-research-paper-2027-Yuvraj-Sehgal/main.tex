@@ -154,7 +154,7 @@ Because we retain the count of every event type in every time window, that cost 
 Every policy in this paper therefore sees the same incidents, byte for byte, which no live deployment can offer.
 
 \paragraph*{Scope of the evaluation.}
-We replay eight tracing policies over \textbf{304 recorded incidents} spanning 22 fault families on two microservice applications, including fixed-schedule and random sampling, metric-triggered escalation, the closest prior adaptive tracer~\cite{TODO-lmat}, and bounds at both extremes.
+We replay eight tracing policies over \textbf{304 recorded incidents} spanning 22 fault families on two microservice applications, including fixed-schedule and random sampling, metric-triggered escalation, the closest prior adaptive tracer~\cite{darvishi2026lmat}, and bounds at both extremes.
 We note that the comparison set is constrained by the data rather than by choice: no public microservice incident dataset carries a kernel layer (Section~\ref{sec:related-works}), so there is no established field of kernel-level adaptive tracers to measure against.
 What exists is production practice, which we implement faithfully against the same metric data an operator would have, and the one prior system that models kernel traces directly, which we reimplement and give the identical calibration treatment.
 
@@ -224,7 +224,7 @@ make, then two measures of what those decisions produce.
 \label{sec:action-space}
 
 A kernel tracer is configured rather than programmed.
-We use \textsc{LTTng}~\cite{TODO-lttng}, the standard Linux kernel tracer and
+We use \textsc{LTTng}~\cite{desnoyers2006lttng}, the standard Linux kernel tracer and
 representative of the class.
 Its configuration is a set of \emph{event rules}: patterns naming which kinds of kernel
 activity to record, such as every system call, or every scheduling decision.
@@ -384,136 +384,183 @@ tier alone, without ever having been shown a fault.
 \section{The Controller}
 \label{sec:approach}
 
-The controller's job is narrow: watching only the sensing tier, decide for each 100\,ms
-window whether to raise fidelity and for which containers. It must do so in real time,
-and it must do so without ever having been shown a fault---because an operator deploying
-it has no catalogue of the failures their system has not yet had.
+The controller's job is narrow. Watching only the sensing tier, it decides for each
+100\,ms window whether to raise fidelity and for which containers. It must decide in
+real time, and it must decide without ever having been shown a fault---because an
+operator deploying it has no catalogue of the failures their system has not yet had.
 
-We build it in four parts. A representation that turns raw kernel events into something
-a model can consume. A model that learns what normal looks like. A statistical test
-that turns the model's surprise into an escalation decision with a controllable
-false-alarm rate. And one small addition, motivated by a finding we report later, that
-stops the controller from undermining itself.
+We build it in four parts: a representation that turns raw kernel events into
+something a model can read, a model that learns what normal looks like, a statistical
+test that turns the model's surprise into an escalation with a false-alarm rate an
+operator can choose, and one small addition that stops the controller from undermining
+itself.
 
 \subsection{From Events to Measurements}
 \label{sec:representation}
 
-A single run produces around 276 million kernel events. No model consumes that
-directly, so the first step is aggregation, and the choice of what to aggregate
-determines what the controller can ever see.
+Start with the raw material. A kernel trace is a timestamped log of things the
+operating system did: a thread was given a processor, a file was opened, a packet was
+queued. Each such entry is an \emph{event}. A four-minute run of the smaller
+application produces about 314 million of them.
 
-We divide each run into 100\,ms windows and, within each window, group events by the
-container that produced them. For each (window, container) cell we record five things.
+Nothing consumes that directly, so the first question is what to keep. It helps to
+separate two ideas that the word ``event'' blurs.
 
-\textbf{Event counts.} The exact number of occurrences of each event type, over the
-full vocabulary the tracer declares. Of 1564 declared types, 474 ever occur in this
-dataset and around 403 occur in a typical run; the rest are system calls that Linux
-supports but these applications never make. Storing exact counts over the full
-vocabulary rather than a bucketed summary is what later permits the byte ledger of
-Section~\ref{sec:ledger} to be exact.
+\subsubsection*{An event and an event type}
+Think of a shop till. Every sale prints a receipt: that is an event. The receipt says
+\texttt{bread}: that is the event \emph{type}. A shop prints thousands of receipts a
+day while selling a few hundred distinct products.
 
-\textbf{Duration histograms.} A system call appears in the trace twice, once on entry
-and once on exit; the gap between them is how long it took. We match these pairs per
-thread and bin the durations logarithmically into 16 buckets spanning 100\,ns to
-10\,s, separately for six groups of system calls (file, network, synchronisation,
-process, memory, other). This matters more than it might appear: a service under stress
-often makes exactly the same calls in the same order, only slower, and counts alone
-cannot see that.
+Kernel traces work the same way. In one run the single type
+\texttt{sched\_switch}---recorded whenever the kernel takes a processor away from one
+thread and gives it to another---fires about 25 million times. All 25 million are
+events; they share one type.
 
-\textbf{Call outcomes.} A system call's return value is where the kernel reports
-failure, and several faults are mechanically failures---a file-descriptor limit
-manifests as \texttt{openat} returning \texttt{EMFILE}, an exhausted connection pool as
-\texttt{connect} failing. We count failures per group and tally thirteen specific error
-codes chosen for their correspondence to fault mechanisms in this dataset.
+The tracer declares 1564 types it is capable of producing. Only 474 ever occur
+anywhere in this dataset, and a typical run sees around 414 of them; the rest are
+system calls Linux supports but these applications never make. The working vocabulary
+is therefore 474, not 1564, and this matters later: because we store an exact count
+for every type rather than a sampled summary, the byte ledger of
+Section~\ref{sec:ledger} can be arithmetic rather than estimation.
 
-\textbf{Scheduler detail.} Why a thread stopped running is diagnostic: being preempted
-while still runnable indicates CPU contention, whereas blocking in an uninterruptible
-state indicates waiting on I/O. We keep a histogram over these states, plus thread
-priorities.
+\subsubsection*{One measurement}
+We cut each run into 100\,ms windows and, inside each window, group events by the
+container that produced them. One (window, container) pair is one measurement. The
+window length is a compromise we return to in
+Section~\ref{sec:limitations-and-threats-to-validity}: short enough
+that the controller can react within a fault, long enough that the counts inside it
+are not noise.
 
-\textbf{Derived scalars.} Sixteen quantities that counts cannot express, chief among
-them \emph{run-queue delay}---the time between a thread becoming ready to run and
-actually being given a CPU, obtained by matching wake-up events to scheduling
-switches---along with involuntary context switches, block-device service time, and
-bytes transferred.
+Table~\ref{tab:features} lists what each measurement contains---373 numbers,
+in seven blocks.
 
-\subsubsection*{Attributing events to containers}
-Every decision about \emph{where} depends on knowing which container produced an event,
-and this requires care. The tracer attaches namespace identifiers to every event, and
-Linux gives each container a private process namespace, so the namespace identifier is
-a reliable grouping key. Turning that key into a service \emph{name} requires a
-lookup, which we build from periodic snapshots of each container's process list taken
-during collection. This resolves 16 of 21 namespaces on the smaller application and 44
-of 49 on the larger; the remainder are observability sidecars that are never fault
-targets. We note for reproducibility that a container may legitimately occupy several
-namespaces over one run, because restarting it creates a new one---and we keep these
-separate rather than merging them, since one fault in this dataset restart-loops a
-service exactly nine times, making the namespace count itself a signal.
+\input{tables/tab_features}
+
+The first two blocks are counts, and counts are what a conventional trace summary
+would stop at. The remaining five exist because of a measurement we did not expect.
+
+\subsubsection*{Why counts are not enough}
+We took one service---the web front end of the smaller application---during a fault
+that starves the host of processor time, and compared how it behaved normally against
+how it behaved while the fault was active. Table~\ref{tab:contrast} gives the result.
+
+\input{tables/tab_contrast}
+
+Read the top two rows first. The number of events barely moves, and the number of
+system calls moves even less. The service is doing the same work, making the same
+requests, in the same order.
+
+Now read the bottom two. The time each thread spends \emph{ready to run but not
+running} rises more than fourfold, and the number of times a thread is pushed off a
+processor before it finished rises nearly ninefold.
+
+This is the whole argument for the representation. The fault is real, it is severe,
+and it is invisible to counting. A controller watching only how many events occurred
+would see a five percent dip and conclude that nothing was happening. What changed was
+not what the service did but how long it waited, so that is what we have to measure.
+
+Two of the blocks in Table~\ref{tab:features} follow directly. \emph{Duration
+histograms} record how long calls took: a system call appears in the trace twice, once
+on entry and once on exit, and the gap between them is its duration. We match those
+pairs per thread and bin the result logarithmically into 16 buckets spanning 100\,ns
+to 10\,s, separately for six families of call (file, network, synchronisation,
+process, memory, other). And \emph{run-queue delay}---the single most useful derived
+quantity---is the time between a thread becoming ready to run and actually being given
+a processor, which we obtain by matching wake-up events to scheduling switches. That
+is the quantity that moved fourfold in Table~\ref{tab:contrast}.
+
+Two further blocks answer failures rather than slowness. A system call reports failure
+through its return value, and several faults here are mechanically failures: a
+file-descriptor limit shows up as \texttt{openat} returning \texttt{EMFILE}, an
+exhausted connection pool as \texttt{connect} refusing. Counting such a call tells you
+nothing, because the call still happened. We therefore count failures per family and
+tally thirteen specific error codes. Finally, \emph{scheduler state} records why each
+thread stopped running, which separates two situations that look identical in a count:
+being preempted while still runnable means something else wanted the processor,
+whereas blocking in an uninterruptible state means waiting on a disk.
+
+\subsubsection*{Knowing which container an event came from}
+Every decision about \emph{where} depends on attributing each event to a service, and
+this is less automatic than it sounds. Linux gives each container a private process
+namespace, and the tracer stamps every event with a namespace identifier, so that
+identifier is a reliable key for grouping. Turning a key into a service \emph{name}
+needs a lookup, which we build from periodic snapshots of each container's process
+list taken during collection. This resolves 16 of 21 namespaces on the smaller
+application and 44 of 49 on the larger; the unresolved remainder are observability
+sidecars that are never fault targets.
+
+One detail matters for anyone reproducing this. A single container may legitimately
+occupy several namespaces during one run, because restarting it creates a new one. We
+keep those separate rather than merging them: one fault in this dataset restart-loops a
+service exactly nine times, which makes the number of namespaces a service occupies a
+signal in its own right.
 
 \subsection{Modelling Normal Behaviour}
 \label{sec:model}
 
-The model's task is to predict what the next window will look like, for every container,
-given recent history. Prediction error is then the signal: a system behaving as it
-usually does is predictable, and a system departing from habit is not.
+The model's task is to predict what the next window will look like, for every
+container, given recent history. Prediction error is then the signal we want: a system
+behaving as it usually does is predictable, and a system departing from habit is not.
 
-Crucially, the model is trained \emph{only on fault-free windows}. It never sees an
-injected fault during training. It is a density model of normal behaviour rather than a
-classifier of faults, which is what allows it to flag failure modes absent from any
-training catalogue---and what makes the evaluation honest, since there is no fault label
-for it to overfit.
+The model is trained \emph{only on fault-free windows}. It never sees an injected fault
+during training. It is a density model of normal behaviour rather than a classifier of
+faults, and that distinction does two jobs at once. It lets the controller react to
+failure modes absent from any training catalogue, which is the situation an operator is
+actually in. And it keeps the evaluation honest, because there is no fault label for the
+model to overfit.
 
-The architecture reflects a structural fact about microservice faults: they are rarely
-confined to one service. A saturated disk slows everything that touches it; an
+The architecture follows from a structural fact about microservice faults: they are
+rarely confined to one service. A saturated disk slows everything that touches it; an
 overloaded database backs up its callers. A model that scores each container in
-isolation cannot represent that. We therefore process each window along two axes in
-turn.
+isolation cannot represent that, so we process each window along two axes in turn.
 
-\textbf{Per-cell encoding.} A multi-layer perceptron embeds each (window, container)
-measurement vector into a latent representation.
+\textbf{Each measurement first.} A multi-layer perceptron embeds each (window,
+container) vector of 373 numbers into a latent representation.
 
-\textbf{Across containers.} Attention over all containers alive in the same window, so
-that each container is represented \emph{in the context of what its neighbours were
-doing}. Container identity enters as a learned embedding of the service name. We apply
-dropout to that identity during training, which forces the model not to rely on it---and
-is what allows the same model to run on an application whose service names it has never
-seen (Section~\ref{sec:rq5}).
+\textbf{Then across containers.} Attention over every container alive in the same
+window, so that each container is represented \emph{in the context of what its
+neighbours were doing at that moment}. Container identity enters as a learned embedding
+of the service name, and we randomly drop that identity during training. Forcing the
+model not to rely on knowing which service it is looking at is what later allows the
+same model to run on an application whose service names it has never seen
+(Section~\ref{sec:rq5}).
 
-\textbf{Across time.} Causal attention over a rolling window of recent history, per
-container, so the model conditions on trend rather than on a single instant.
+\textbf{Then across time.} Causal attention over a rolling window of recent history,
+per container, so the model conditions on a trend rather than on a single instant.
 
-Four prediction heads then forecast the next window: event counts per type (a Poisson
-objective), the duration histogram per group (multinomial), call outcomes (Poisson),
-and whether the container will still be present. Surprise is the summed negative
-log-likelihood across heads. Including the outcome head matters for the reason given
-above---a failing call still happens, so counts barely move and only the return value
-does.
+Four prediction heads then forecast the next window: event counts per type, the
+duration histogram per family, call outcomes, and whether the container will still be
+present at all. Surprise is the summed negative log-likelihood across the four. The
+outcome head earns its place for the reason given above---a failing call still happens,
+so the counts barely move and only the return value does.
 
-Model capacity was selected by validation loss alone, before any test-set number was
-examined. Three configurations were trained under an identical budget; the largest
+Model capacity was chosen by validation loss alone, before any test-set number was
+looked at. Three configurations were trained under an identical budget; the largest
 (14.95M parameters) won monotonically (0.2353 against 0.2613 and 0.2978), and the
-architecture was then frozen. We report this protocol explicitly because choosing
-capacity on test performance would contaminate every comparison that follows.
+architecture was then frozen. We state the protocol explicitly because selecting
+capacity on test performance would quietly contaminate every comparison that follows.
 
 \subsection{From Surprise to a Decision}
 \label{sec:trigger}
 
-Surprise is not directly actionable. Its scale differs between containers---a quiet
-database and a busy front-end are not comparable---and an operator cannot reason about
-a raw log-likelihood. What an operator can specify is a tolerable false-alarm rate.
+Surprise is not something a controller can act on directly. Its scale differs between
+containers---a quiet database and a busy front end are not comparable---and no operator
+can be asked to reason about a raw log-likelihood. What an operator \emph{can} state is
+how often they are willing to be interrupted by a false alarm.
 
-We therefore convert surprise to a \textbf{conformal $p$-value}~\cite{TODO-conformal}.
-For each container we hold out a reference set of its surprise values on fault-free
-windows that the model never trained on. A new window's $p$-value is its rank within
-that reference: the fraction of fault-free observations at least as surprising. This is
-distribution-free---it assumes nothing about how surprise is distributed---and it
-yields, by construction, a calibrated probability per container. We build the reference
-per container precisely because the scales differ; a single global reference would
-spend the entire false-alarm budget on the noisiest service.
+So we convert surprise into a \textbf{conformal $p$-value}~\cite{vovk2022algorithmic,angelopoulos2021gentle}. For
+each container we keep a reference set of its surprise values on fault-free windows the
+model never trained on. A new window's $p$-value is simply its rank in that set: the
+fraction of fault-free observations at least as surprising as this one. If only three
+in a thousand fault-free windows were ever this strange, the $p$-value is three in a
+thousand. This assumes nothing about how surprise is distributed, and it yields a
+calibrated probability per container by construction. The reference is built per
+container precisely because the scales differ; one global reference would spend the
+entire false-alarm budget on the noisiest service.
 
-A single surprising 100\,ms window is weak evidence, so we accumulate. For each
-container we run a one-sided cumulative sum (CUSUM) over $-\log p$, escalating when it
-exceeds a bound $h$:
+One surprising 100\,ms window is weak evidence, so we accumulate rather than react. For
+each container we run a one-sided cumulative sum (CUSUM) over $-\log p$, escalating
+when it crosses a bound $h$:
 %
 \begin{equation}
 \label{eq:cusum}
@@ -522,53 +569,59 @@ g_t = \max\bigl(0,\; g_{t-1} - \log p_t - k\bigr), \qquad
 \end{equation}
 %
 Both parameters are calibrated on fault-free data rather than chosen by hand. The
-reference value $k$ must sit above the typical fault-free surprise or the statistic
+reference value $k$ has to sit above the typical fault-free surprise, or the sum
 drifts upward even when nothing is wrong; we set it at the fault-free mean plus 1.5
-standard deviations. The bound $h$ is then found by bisection so that the measured
-false-escalation rate on fault-free windows equals a nominal $\alpha$.
+standard deviations. The bound $h$ is then found by bisection, so that the measured
+rate of false escalations on fault-free windows matches a nominal $\alpha$ the operator
+picks.
 
-This replaces the thresholds tuned for detection score that prior adaptive tracing work
-relies on, and it gives an operator-facing guarantee instead. The calibration holds
-tightly in practice: across all nine models we trained---three capacities and three
-seeds on two applications---the achieved false-escalation rate on held-out fault-free
-data lies between 0.0096 and 0.0098 against a nominal 0.01, independent of both
-capacity and seed.
+This is what replaces the detection-score thresholds that prior adaptive tracing work
+tunes by hand, and it gives an operator-facing guarantee in their place. The
+calibration holds tightly in practice: across all nine models we trained---three
+capacities and three seeds, on two applications---the achieved false-escalation rate on
+held-out fault-free data lies between 0.0096 and 0.0098 against a nominal 0.01,
+independent of both capacity and seed.
 
 \subsection{Faults That Move Everything a Little}
 \label{sec:collective}
 
-The per-container test has a blind spot that follows directly from its construction. A
-contended CPU or a saturated disk does not make one container dramatically unusual; it
-makes every container slightly unusual at the same moment. No individual CUSUM
-accumulates enough to cross its bound, and the controller stays quiet while the whole
-machine degrades.
+The per-container test has a blind spot, and it follows directly from how it is built.
+A contended processor or a saturated disk does not make one container dramatically
+unusual. It makes every container slightly unusual at the same moment. No individual
+sum accumulates enough to cross its bound, and the controller stays quiet while the
+whole machine degrades.
 
 We therefore add a second test over the system as a whole, on the mean surprise across
 all containers alive in a window, calibrated by the same procedure at the same
-$\alpha$. The controller escalates when either test fires. When the collective test is
-what fired---or when a large fraction of containers fire together---the diagnosis is
-``the machine'', not ``a service'', and the controller escalates globally rather than
-scoping to a subset. Section~\ref{sec:rq3} shows this is necessary but not sufficient:
-host-wide faults remain the weakest case.
+$\alpha$. The controller escalates when either test fires. When it is the collective
+test that fired---or when a large fraction of containers fire together---the right
+diagnosis is ``the machine'', not ``a service'', so the controller escalates
+everywhere rather than scoping to a subset. Section~\ref{sec:rq3} shows this is
+necessary but not sufficient: host-wide faults remain the weakest case we have.
 
 \subsection{Preserving the Point of Comparison}
 \label{sec:baseline-sampling}
 
-The final component addresses a problem we did not anticipate and report in
-Section~\ref{sec:rq1-finding}: a controller that escalates only during incidents
-retains no high-fidelity record of normal operation, and so leaves nothing for the
-incident to be compared against.
+The last component addresses a problem we did not anticipate, and report in
+Section~\ref{sec:rq1-finding}. A controller that escalates only during incidents keeps
+no high-fidelity record of normal operation---and so leaves the incident with nothing
+to be compared against.
 
 The remedy is simple and cheap. The controller records at its escalation fidelity on a
-fixed schedule---independently of any detection---so the retained trace always contains
-fidelity-matched fault-free samples. We sweep the duty cycle over
-$\{0, 2, 5, 10\}\%$. The schedule is deterministic rather than random so that samples
-are evenly spaced and an operator can reason about retention. These windows are
-bookkept separately from escalations, so that a scheduled sample is never credited as a
-detection.
+fixed schedule, independently of any detection, so that the retained trace always
+contains fault-free samples recorded the same way the incident was. We sweep the duty
+cycle over $\{0, 2, 5, 10\}\%$. The schedule is deterministic rather than random, so
+samples are evenly spaced and an operator can reason about what is retained. These
+windows are bookkept separately from escalations, so a scheduled sample is never
+credited as a detection.
 
-With the controller defined, we turn to the instrument that lets us evaluate it: a way
-to compute what any policy would have captured from an incident recorded only once.
+\medskip
+\noindent
+That completes the controller: it can watch a cheap always-on stream, decide when and
+where to record more, and do so at a false-alarm rate an operator chooses. What we
+cannot yet do is say whether those decisions were any good. Comparing two tracing
+policies honestly means running them against the same incident---and a tracing policy
+changes what gets recorded, so no two live deployments can ever offer that.
 
 % =====================================================================
 \section{The Replay Simulator}
@@ -580,10 +633,12 @@ running policy~A and policy~B means running them during two different incidents-
 no two production incidents are alike. Any measured difference is then confounded by
 whichever incident each policy happened to meet.
 
-Our solution is to record each incident once at full fidelity and then compute, after
+Figure~\ref{fig:replay} sets out the arrangement. Our solution is to record each incident once at full fidelity and then compute, after
 the fact, exactly what each policy \emph{would have} captured. We call this replay. It
 makes every policy in this paper comparable on byte-for-byte identical incidents, which
 no live deployment can offer.
+
+\input{figures/fig1_replay}
 
 Replay is only worth trusting if it is exact rather than approximate, and the
 representation described in Section~\ref{sec:representation} is what makes exactness
@@ -607,7 +662,7 @@ extrapolated, or modelled away. The only quantity we must derive is $s_e$.
 \label{sec:ledger}
 
 Kernel traces in this dataset are stored in the Common Trace Format
-(CTF)~\cite{TODO-ctf}, which separates a trace into data streams and a
+(CTF)~\cite{diamon2024ctf2}, which separates a trace into data streams and a
 \emph{metadata} document declaring the exact binary layout of every record the tracer
 could emit. That declaration is what we need: it lets us compute $s_e$ analytically
 rather than measuring it.
@@ -722,10 +777,12 @@ sound---which is what the next section establishes.
 \label{sec:dataset}
 
 Evaluating a tracing controller requires incidents recorded at full fidelity, because
-replay can only remove detail that was captured. That requirement rules out every
-public microservice incident dataset we are aware of---they carry metrics, logs and
-application traces, but no kernel layer---so we use a corpus collected specifically
-with full kernel capture~\cite{TODO-dataset}.
+replay can only remove detail that was captured. That requirement rules out every public microservice incident dataset we are aware
+of~\cite{pham2025rcaeval,zheng2024lemmarca,yu2023nezha,chen2025aiopslab,jha2025itbench}:
+they carry metrics, logs and application traces, but none carries a kernel layer, so
+none can exercise a kernel-level tracing controller at all. We therefore collected a
+corpus specifically for this work, with full kernel capture throughout; it is released
+with the paper (see Data Availability).
 
 Table~\ref{tab:dataset} lists the fault families used.
 The corpus contains 304 recorded incidents across two microservice applications: a
@@ -827,7 +884,7 @@ receives, at the same $\alpha$. We retain its 5-second sampling interval, which 
 genuine handicap relative to our 100\,ms decisions, because that is the real resolution
 of such a pipeline.
 
-\textbf{Prior language-model-based adaptive tracing}~\cite{TODO-lmat} is the closest
+\textbf{Prior language-model-based adaptive tracing}~\cite{darvishi2026lmat} is the closest
 existing approach and our most important comparison. It models kernel event sequences
 and durations, scores a window by normalised prediction error, and escalates globally
 when that score crosses a threshold. We reimplement it faithfully, including its linger
@@ -858,9 +915,12 @@ comes from spending more.
 
 Table~\ref{tab:headline} gives the central result for both applications. Every figure
 is a mean over three seeds with the standard deviation across seeds; we never report
-the best seed.
+the best seed. Figure~\ref{fig:pareto} plots the same policies against what they
+spend, which makes visible something a table ordered by policy cannot: no single
+outcome orders them the way an operator would.
 
 \input{tables/tab_headline}
+\input{figures/fig3_pareto}
 Three things in that table matter more than the policy ordering.
 
 \textbf{Fixed sampling is a poor way to spend a byte budget.} On the smaller
@@ -915,12 +975,18 @@ between them is dominated by the change in what was being recorded, not by any c
 in the system's behaviour. \textsc{Oracle} ends up holding a perfect record of the
 incident and nothing to contrast it with.
 
+
+\input{figures/fig2_duty}
+Figure~\ref{fig:duty} shows the remedy and its price.
 Adding scheduled full-fidelity sampling at a 5\% duty cycle takes \textsc{Oracle} from
 0\% to \textbf{41.7\%} diagnosable, at a cost of 2.4 percentage points of bytes
 (37.3\% to 39.7\%). The fix is cheap because full fidelity for one window in twenty
 costs about one twentieth of full-fidelity bytes.
 
+\input{figures/fig4_timeline}
+
 \subsubsection*{Why our controller was already partly protected}
+Figure~\ref{fig:timeline} shows what this looks like on a single run.
 The same remedy barely moves our own controller: diagnosability goes from 45.8\% to
 44.8\%, a change well inside the seed-to-seed spread of $\pm5.3$. The explanation is
 instructive. \textsc{Oracle} escalates 0.9 times per run---once, exactly over the
@@ -971,7 +1037,7 @@ $\alpha = 0.05$ its byte cost moves by 0.9 percentage points (77.1\% to 78.0\%).
 no cheap operating point to find.
 
 \textbf{Against the closest prior work, the advantage is cost alone.} At a matched byte
-budget our controller and the prior language-model-based approach~\cite{TODO-lmat} are
+budget our controller and the prior language-model-based approach~\cite{darvishi2026lmat} are
 inside each other's seed-to-seed variation on every measure we report. On the smaller
 application, at 50.3\% versus 54.4\% of bytes: targeting 55.8\% ($\pm1.8$) against
 56.5\% ($\pm1.0$), fault events 67.6\% against 67.8\%, diagnosability 44.8\%

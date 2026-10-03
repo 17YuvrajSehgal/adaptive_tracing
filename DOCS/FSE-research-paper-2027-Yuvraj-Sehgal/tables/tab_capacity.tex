@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Model capacity, selected on validation loss alone.} The
+three configurations were trained under identical budgets and compared on the
+calibration runs; the largest won monotonically and was frozen for every
+experiment that follows. \textbf{This table contains no test-set quantity.}
+The achieved false-escalation rate is unaffected by capacity.}
+\label{tab:capacity}
+\begin{tabular}{l r r r}
+\toprule
+Configuration & Parameters & Validation loss & Achieved $\alpha$ \\
+\midrule
+$d{=}192$, 2 layers & 2.08M & 0.2978 & 0.0097 \\
+$d{=}256$, 3 layers & 5.17M & 0.2613 & 0.0097 \\
+\textbf{$d{=}384$, 4 layers} & \textbf{14.95M} & \textbf{0.2353} & \textbf{0.0097} \\
+\bottomrule
+\end{tabular}
+\footnotesize Nominal $\alpha = 0.01$.
+\end{table}
