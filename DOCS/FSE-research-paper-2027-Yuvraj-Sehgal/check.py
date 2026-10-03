@@ -259,6 +259,14 @@ def main() -> int:
             print("Data Availability section has no prose (comments only) -- "
                   "the CFP requires an actual statement")
             bad += 1
+    # zenodo.org/uploads/NNN is the owner-only editing view: a reviewer following it
+    # gets a 404. The public form is zenodo.org/records/NNN, and it only resolves once
+    # the deposit is published -- a draft is invisible to everyone but its owner.
+    if "zenodo.org/uploads/" in s:
+        print("Data Availability points at zenodo.org/uploads/ -- that URL is "
+              "owner-only; reviewers need zenodo.org/records/")
+        bad += 1
+
     # \balance is a two-column command; acmsmall is single-column, and the package
     # is not loaded, so it is an undefined control sequence at compile time.
     if re.search(r"(?<!%)" + re.escape(chr(92)) + r"balance\b", s) \

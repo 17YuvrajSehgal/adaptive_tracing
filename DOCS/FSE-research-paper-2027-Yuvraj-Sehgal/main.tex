@@ -43,8 +43,10 @@ Byte Budget}}
 \begin{abstract}
 Kernel traces are the richest evidence available when a microservice misbehaves and the
 least affordable to keep: four minutes of a 14-service application costs 24\,GB per
-host. Tracers are therefore made adaptive---record more when something looks wrong, less
-otherwise---and judged on how well they detect. We show that this is the wrong target. A
+host. Almost all of that records a system behaving normally, so the established response
+is \emph{adaptive tracing}: a controller watches a cheap always-on stream and raises
+recording detail only when something looks wrong. Such controllers are judged on how
+well they detect, and we show that this is the wrong target. A
 controller told each fault's exact window and the container responsible retains every
 event inside that window and leaves \textbf{zero} incidents diagnosable, because
 conditioning what you record on what you detect destroys the fault-free baseline that
