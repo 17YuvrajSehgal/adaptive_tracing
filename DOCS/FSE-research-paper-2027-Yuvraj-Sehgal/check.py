@@ -131,6 +131,7 @@ VERIFIED = {
     # --- measured inference cost (artifacts/results/overhead_*.json) ---
     "decision latency H100":           "3.2",
     "decision latency CPU":            "22.7",
+    "decision latency midrange GPU":   "5.0",
     "H100 peak device memory GB":      "6.5",
 
     # --- model / calibration ------------------------------------------

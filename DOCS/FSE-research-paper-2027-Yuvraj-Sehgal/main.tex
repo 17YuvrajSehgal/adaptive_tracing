@@ -534,8 +534,10 @@ capacity and seed.
 A controller that cannot decide within 100\,ms is not a controller, so we measured what
 one decision costs: a forward pass over every container in a window together with its
 history, using the released weights. On an H100 it takes \textbf{3.2\,ms}, 3\% of the
-window, at a peak of 6.5\,GB of device memory. With no accelerator at all it takes
-\textbf{22.7\,ms} on CPU, 23\% of the window. Batched as the offline replay in this
+window, at a peak of 6.5\,GB of device memory; on a laptop-class GPU, \textbf{5.0\,ms};
+and with no accelerator at all, \textbf{22.7\,ms} on CPU, 23\% of the window. A
+seven-fold spread in hardware leaves the budget untouched, because at this size the
+pass is launch-bound rather than compute-bound. Batched as the offline replay in this
 paper does, the same model sustains 1746 windows per second. The budget is met with
 room to spare and met without a GPU, which matters because an operator is unlikely to
 dedicate one to tracing. What this does not measure is the interference the controller
