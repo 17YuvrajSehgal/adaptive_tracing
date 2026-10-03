@@ -56,7 +56,7 @@ lacks: \emph{diagnostic sufficiency}, which asks whether the strongest contrast 
 full trace survives in the retained one with its direction, magnitude and attribution
 intact; and a replay simulator that computes what any policy \emph{would have} captured
 from an incident recorded once, priced by a byte ledger computed from the tracer's own
-format declaration and checked against real on-disk size. Across 258 incidents spanning 22 fault families on two applications, a
+format declaration and checked against real on-disk size. Across 141 held-out incidents, drawn from a corpus of 258 spanning 22 fault families on two applications, a
 controller deciding \emph{where} as well as \emph{when} writes 1.9 to 3.1 times fewer
 bytes than metric-triggered escalation at comparable aim, and which faults it can target
 proves predictable in advance from their mechanism.
@@ -141,7 +141,7 @@ The second is a way to compare tracing policies at all---harder than it sounds, 
 We record each incident once at full fidelity and compute afterwards what any policy \emph{would have} kept and what it would have cost (Section~\ref{sec:replay}); because we retain the count of every event type in every window, that cost is arithmetic over recorded data rather than a model of a tracer, and we check it against real on-disk sizes.
 Every policy here therefore sees the same incidents, byte for byte.
 
-We replay eight policies over \textbf{258 recorded incidents} spanning 22 fault families on two applications: fixed-schedule and random sampling, metric-triggered escalation, the closest prior adaptive tracer~\cite{darvishi2026lmat}, and bounds at both extremes.
+We replay eight policies over the held-out incidents of a corpus of \textbf{258 recorded incidents} spanning 22 fault families on two applications---141 of them enter evaluation across three seeds (Section~\ref{sec:protocol})---comparing against fixed-schedule and random sampling, metric-triggered escalation, the closest prior adaptive tracer~\cite{darvishi2026lmat}, and bounds at both extremes.
 That set is constrained by the data rather than by choice---no public microservice incident dataset carries a kernel layer (Section~\ref{sec:related-works}), so there is no established field of kernel-level adaptive tracers to measure against.
 
 \paragraph*{Contributions.}
@@ -691,7 +691,8 @@ injected, when, and the container targeted.
 
 \input{tables/tab_dataset}
 
-Table~\ref{tab:dataset} lists the 258 incidents we evaluate on. The remaining runs are
+Table~\ref{tab:dataset} lists the 258 fault incidents the corpus contains; the
+held-out subsets evaluated against are described in Section~\ref{sec:protocol}. The remaining runs are
 fault-free, used only for calibration and for measuring false escalation, together with
 five families of injected application-source defects that we exclude throughout. That
 exclusion is a limitation of the data rather than a convenience: the dataset's own
@@ -713,7 +714,10 @@ disjoint held-out set, supplying both the conformal references and the CUSUM par
 testing uses the injection and recovery phases of runs held out from both, plus whole
 fault-free runs for measuring false escalation. No run contributes to more than one.
 Folds are a stratified five-way partition within each family, and we report means over
-three seeds with the standard deviation across seeds.
+three seeds with the standard deviation across seeds. Each seed therefore holds out 30
+incidents on the smaller application and 28 on the larger; because the seeds draw
+overlapping folds, the union that enters evaluation is 71 of 134 eligible incidents and
+70 of 124, or 141 of 258 overall.
 
 Capacity was chosen on validation loss before any test measurement was examined, and
 frozen thereafter---three configurations under an identical budget, compared on the
@@ -1062,8 +1066,10 @@ work.
 \textbf{Protocol and coverage.} Our seeds vary model initialisation \emph{and} fold
 assignment---more conservative than fixing the split, but not directly comparable to
 work varying initialisation alone. Because the seeds draw overlapping folds, their union
-covers 71 of 134 eligible incidents on the primary application, which is partly why we
-present mechanism groups rather than per-family results.
+covers 71 of 134 eligible incidents on the smaller application and 70 of 124 on the
+larger---141 of 258, or 55\%---so slightly over half the corpus is ever scored. That is
+partly why we present mechanism groups rather than per-family results, and it bounds how
+finely the per-family pattern of Section~\ref{sec:rq3} can be read.
 
 \textbf{Scope of the claims.} Two applications, one host, one kernel, one container
 runtime, one tracer; we make no claim about distributed multi-host tracing. The faults
@@ -1091,7 +1097,7 @@ fidelity, with a byte ledger checked against real on-disk size. It makes
 policies comparable on byte-for-byte identical incidents, and it is independent of the
 controller we built with it.
 
-Applying it to 258 incidents produced three results we did not anticipate.
+Applying it to 141 held-out incidents produced three results we did not anticipate.
 \textbf{Adaptive tracing can destroy its own point of comparison}: a controller told
 every fault's exact window retains all the evidence and leaves none of it interpretable,
 and the failure worsens as detection improves. \textbf{Whether per-container control
