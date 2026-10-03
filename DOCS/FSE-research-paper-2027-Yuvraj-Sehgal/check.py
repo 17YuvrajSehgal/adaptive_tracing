@@ -128,6 +128,16 @@ VERIFIED = {
     "linger2 transitions":             "32.9",
     "linger5 bytes":                   "51.7",
 
+    # --- historical healthy reference (artifacts/results/hist-*.csv, 6 folds) ---
+    "hist SS oracle":                  "5.2",
+    "hist TT oracle":                  "15.6",
+    "hist SS full":                    "7.3",
+    "hist TT full":                    "18.9",
+    "hist sign preserved":             "80.7",
+    "hist median effect ratio":        "0.504",
+    "threshold-flat SS full":          "80.0",
+    "threshold-flat TT full":          "58.3",
+
     # --- measured inference cost (artifacts/results/overhead_*.json) ---
     "decision latency H100":           "3.2",
     "decision latency CPU":            "22.7",
@@ -195,6 +205,7 @@ STALE = {
 PARAMETERS = {
     "0.0005", "0.002", "0.01", "0.02", "0.05",   # calibration alpha sweep
     "0.1", "0.25", "0.4", "0.6", "0.8",          # sampling duty cycles; tau = 0.8
+    "0.30", "0.90",                              # ends of the effect-size sweep
     "1.5",                                        # CUSUM drift, in sigma
     "0.3",                                        # the pre-blinding artifact latency
     "100.0",                                      # oracle / full-fidelity, by definition

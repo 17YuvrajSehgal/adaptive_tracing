@@ -158,6 +158,9 @@ def main() -> int:
                     help="also replay the sensing-tier, SNAP(K) and linger sweeps; "
                          "near-free because scoring is shared across policies")
     ap.add_argument("--seed-tag", default="", help="recorded in the seed column")
+    ap.add_argument("--historical", action="store_true",
+                    help="also score sufficiency against a historical healthy "
+                         "reference built from this fold's train+cal runs")
     ap.add_argument("--only", default=None,
                     help="evaluate only run ids containing this substring")
     ap.add_argument("--dump-timeline", type=Path, default=None,
@@ -264,6 +267,23 @@ def main() -> int:
             cusum_thr = 12.0
             print("WARNING: no calibration runs available, falling back to 12.0")
 
+    # ---- historical healthy reference (fold-disjoint) --------------------
+    href = None
+    if a.historical:
+        from analysis.historical import HistoricalReference, sufficiency_historical
+        href = HistoricalReference()
+        hist_ids = list(summ["train_runs"]) + list(summ["cal_runs"])
+        assert not (set(hist_ids) & test_ids), "reference overlaps the test fold"
+        th = time.perf_counter()
+        for i, rid in enumerate(hist_ids, 1):
+            q = a.npz / f"{rid}.npz"
+            if q.is_file():
+                href.add_run(q)
+            if i % 25 == 0:
+                print(f"  reference {i}/{len(hist_ids)}", flush=True)
+        print(f"historical reference: {href.runs} runs, {len(href.n)} services, "
+              f"{(time.perf_counter()-th)/60:.1f} min", flush=True)
+
     rows = []
     t0 = time.perf_counter()
     for n, ri in enumerate(idx):
@@ -358,6 +378,8 @@ def main() -> int:
                 dump_timeline(a.dump_timeline, run_id, tp, d, r)
             s = r.summary()
             s.update(sufficiency(tp, r))
+            if href is not None:
+                s.update(sufficiency_historical(tp, r, href))
             s.update(control_metrics(tp, r))
             s.update({
                 "intensity": tp.info["intensity"],

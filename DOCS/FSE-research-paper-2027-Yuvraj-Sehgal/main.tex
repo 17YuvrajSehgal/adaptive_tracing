@@ -869,6 +869,23 @@ alarms. Recording a small fixed fraction of normal operation at the escalation f
 is therefore not an optimisation but a correctness requirement.
 \end{finding}
 
+\subsubsection*{Historical healthy references}
+An operator need not take the comparison from the incident's own run. Healthy traces
+from earlier executions are usually available, and are already at full fidelity because
+nothing had escalated. We therefore repeated the analysis with the healthy half drawn
+from the training and calibration runs of the same fold---disjoint from the incident
+being scored---and every other part of the criterion unchanged.
+
+It does not rescue the oracle. Diagnosability rises from 0\% only to 5.2\% on the
+smaller application and 15.6\% on the larger, while full fidelity falls from 75.0\% and
+54.4\% against its own baseline to 7.3\% and 18.9\% against a historical one. The
+evidence is not absent: the effect still points the same way in 80.7\% of runs. Its
+measured size is what goes. Pooling healthy windows across roughly 130 runs of differing
+workload and intensity inflates the variance Cohen's $d$ divides by, halving the typical
+effect ratio to 0.504. Finding 1 therefore stands and sharpens---the difficulty is not
+only that an adaptive tracer retains no comparable baseline, but that a substitute drawn
+from other executions is not statistically equivalent to one drawn from the same run.
+
 \noindent
 \textbf{RQ1.} Diagnosability costs roughly half a full-fidelity trace---50.3\% of bytes
 for 44.8\% of incidents on the smaller application, 39.4\% for 32.2\% on the larger---and
@@ -1054,6 +1071,13 @@ useful contribution in its own right.
 
 \subsection{Limitations and Threats to Validity}
 \label{sec:limitations-and-threats-to-validity}
+
+\textbf{The 80\% threshold does no work.} Against a fidelity-matched baseline,
+diagnosability is identical whether the bar is set at 0.90 or at 0.30: 0\% for the
+oracle and 80.0\% and 58.3\% for full fidelity at every value we tried. A matched
+contrast is either preserved nearly intact or destroyed outright, with little in
+between, so the threshold only begins to matter once the baseline is drawn from other
+runs (Section~\ref{sec:rq1-finding}), where the effect ratio clusters near one half.
 
 \textbf{Sufficiency is a proxy} for a question we cannot ask directly---would an engineer
 have diagnosed this from the retained trace? A trace could preserve our statistic and
