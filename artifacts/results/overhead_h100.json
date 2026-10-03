@@ -1,0 +1,21 @@
+{
+  "cuda": {
+    "parameters_M": 14.945654,
+    "containers_in_window": 628,
+    "deployment (batch 1)": {
+      "per_forward_ms": 3.16,
+      "per_window_ms": 3.16,
+      "p95_forward_ms": 3.18,
+      "windows_per_s": 316,
+      "budget_used_pct": 3.16
+    },
+    "replay (batch 256)": {
+      "per_forward_ms": 146.63,
+      "per_window_ms": 0.573,
+      "p95_forward_ms": 147.51,
+      "windows_per_s": 1746,
+      "budget_used_pct": 0.57
+    },
+    "gpu_peak_MB": 6537.4
+  }
+}

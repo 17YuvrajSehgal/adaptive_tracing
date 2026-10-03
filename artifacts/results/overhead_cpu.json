@@ -1,0 +1,21 @@
+{
+  "cpu": {
+    "parameters_M": 14.945654,
+    "containers_in_window": 20,
+    "history_windows_T": 32,
+    "deployment (batch 1)": {
+      "per_forward_ms": 22.66,
+      "per_window_ms": 22.656,
+      "p95_forward_ms": 29.78,
+      "windows_per_s": 44,
+      "budget_used_pct": 22.66
+    },
+    "replay (batch 256)": {
+      "per_forward_ms": 7107.13,
+      "per_window_ms": 27.762,
+      "p95_forward_ms": 7323.47,
+      "windows_per_s": 36,
+      "budget_used_pct": 27.76
+    }
+  }
+}

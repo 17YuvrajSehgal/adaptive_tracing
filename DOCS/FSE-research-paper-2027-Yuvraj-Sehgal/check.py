@@ -128,6 +128,11 @@ VERIFIED = {
     "linger2 transitions":             "32.9",
     "linger5 bytes":                   "51.7",
 
+    # --- measured inference cost (artifacts/results/overhead_*.json) ---
+    "decision latency H100":           "3.2",
+    "decision latency CPU":            "22.7",
+    "H100 peak device memory GB":      "6.5",
+
     # --- model / calibration ------------------------------------------
     "parameters":                      "14.95",
     "val loss large":                  "0.2353",

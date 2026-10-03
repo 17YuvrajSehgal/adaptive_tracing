@@ -530,6 +530,18 @@ across all nine models we trained, the achieved false-escalation rate on held-ou
 fault-free data lies between 0.0096 and 0.0098 against a nominal 0.01, independent of
 capacity and seed.
 
+\subsubsection*{The decision has to fit inside the window}
+A controller that cannot decide within 100\,ms is not a controller, so we measured what
+one decision costs: a forward pass over every container in a window together with its
+history, using the released weights. On an H100 it takes \textbf{3.2\,ms}, 3\% of the
+window, at a peak of 6.5\,GB of device memory. With no accelerator at all it takes
+\textbf{22.7\,ms} on CPU, 23\% of the window. Batched as the offline replay in this
+paper does, the same model sustains 1746 windows per second. The budget is met with
+room to spare and met without a GPU, which matters because an operator is unlikely to
+dedicate one to tracing. What this does not measure is the interference the controller
+causes the application it is watching; Section~\ref{sec:limitations-and-threats-to-validity}
+says what remains open there.
+
 \subsubsection*{Faults that move everything a little}
 \label{sec:collective}
 The per-container test has a blind spot that follows from how it is built. A contended
@@ -1057,11 +1069,16 @@ variable-length fields charged at a nominal width. Because every byte figure we 
 is a ratio of two analytic totals for the same run, this cancels in the comparisons, but
 absolute byte volumes should be read as approximate. The ring-buffer model treats the buffer as
 one shared pool whereas real per-CPU buffers fill unevenly, making our retroactive-depth
-limits optimistic. Most importantly, \textbf{we do not measure the controller's effect
-on the monitored application}---inference consumes CPU and memory alongside the
-workload, and the machines this corpus was collected on no longer exist, so we could not
-measure it and make no claim about it. Closing that gap is the most important follow-up
-work.
+limits optimistic. Most importantly, while Section~\ref{sec:trigger} measures what one
+decision costs in isolation---3.2\,ms on an H100, 22.7\,ms on CPU, against a 100\,ms
+window---\textbf{we do not measure the interference that cost causes the monitored
+application}. Inference competes for CPU and memory with the workload it is watching,
+and the machines this corpus was collected on no longer exist, so we cannot report the
+application-level latency and throughput that would close the question. Prior
+work~\cite{darvishi2026lmat} does report exactly that, finding asynchronous inference
+adds no measurable tail latency beyond tracing; we would expect the same decoupling to
+apply here, but we have not measured it and do not claim it. This is the most important
+follow-up work.
 
 \textbf{Protocol and coverage.} Our seeds vary model initialisation \emph{and} fold
 assignment---more conservative than fixing the split, but not directly comparable to
