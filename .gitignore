@@ -14,3 +14,19 @@ artifacts/logs/
 
 # downloaded source PDFs for reference checking: ~29 MB, not part of the build
 DOCS/FSE-research-paper-2027-Yuvraj-Sehgal/papers/*.pdf
+
+# Spent one-shot edit scripts and superseded section drafts. main.tex is
+# authoritative for every section; see the README in there.
+DOCS/FSE-research-paper-2027-Yuvraj-Sehgal/_scratch/
+
+# Built replication package (regenerate with build_package.py)
+zenodo-package/
+
+# Build outputs of build_package.py -- regenerate, never commit
+replication-package-core.zip
+derived-*.tar
+
+# The prior LMAT project: a separate git repo checked out here for reference
+adaptive_tracer/
+__pycache__/
+*.pyc

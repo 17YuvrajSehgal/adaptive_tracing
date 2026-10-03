@@ -1,0 +1,524 @@
+% ---------------------------------------------------------------------------
+% references.bib
+%
+% EVERY entry below was verified against an authoritative record -- Crossref's
+% API, the arXiv API, or the publisher's own PDF metadata -- NOT reconstructed
+% from memory and NOT copied unchecked from the prior project's bib. The
+% `% VERIFIED:` line on each entry records where the fields came from.
+%
+% The inherited bib from the prior project contained real errors (the Parker
+% book had the wrong publisher and was missing four of its five authors; the
+% SoCC paper was tagged IEEE instead of ACM), which is why nothing here is
+% trusted on inheritance alone.
+%
+% ANONYMITY: darvishi2026lmat and darvishi2024toward are by authors of this
+% paper. They MUST be discussed in the third person throughout. See
+% STRUCTURE.md section 6.
+% ---------------------------------------------------------------------------
+
+
+% ===== Prior adaptive tracing: the closest baseline ========================
+
+% VERIFIED: Crossref 10.1016/j.jss.2026.112890, cross-checked against the
+% publisher's own PDF metadata (/Subject = "The Journal of Systems & Software,
+% 238 (2026) 112890") and against the ScienceDirect PII S0164121226001238.
+@article{darvishi2026lmat,
+  title     = {{LMAT}: An adaptive tracing approach based on efficient system
+               behavior analysis using language models},
+  author    = {Darvishi, Kasra and Noferesti, Morteza and Sehgal, Yuvraj and
+               Ezzati-Jivan, Naser},
+  journal   = {Journal of Systems and Software},
+  volume    = {238},
+  pages     = {112890},
+  year      = {2026},
+  publisher = {Elsevier},
+  doi       = {10.1016/j.jss.2026.112890}
+}
+
+% VERIFIED: Crossref 10.1145/3639476.3639778.
+% NOTE: ACM's own proceedings title says "44th"; ICSE 2024 was in fact the 46th.
+% The string below is reproduced exactly as the DOI record gives it.
+@inproceedings{darvishi2024toward,
+  title     = {Toward Adaptive Tracing: Efficient System Behavior Analysis
+               using Language Models},
+  author    = {Darvishi, Kasra and Noferesti, Morteza and Ezzati-Jivan, Naser},
+  booktitle = {Proceedings of the 2024 ACM/IEEE 44th International Conference
+               on Software Engineering: New Ideas and Emerging Results},
+  pages     = {62--66},
+  year      = {2024},
+  publisher = {ACM},
+  doi       = {10.1145/3639476.3639778}
+}
+
+
+% ===== Adaptive and sampling-based tracing ================================
+
+% VERIFIED: Crossref 10.1145/2815400.2815415.
+@inproceedings{mace2015pivot,
+  title     = {Pivot Tracing: Dynamic Causal Monitoring for Distributed Systems},
+  author    = {Mace, Jonathan and Roelke, Ryan and Fonseca, Rodrigo},
+  booktitle = {Proceedings of the 25th Symposium on Operating Systems
+               Principles (SOSP)},
+  pages     = {378--393},
+  year      = {2015},
+  publisher = {ACM},
+  doi       = {10.1145/2815400.2815415}
+}
+
+% VERIFIED: Crossref 10.1145/3132747.3132749 (13 authors -- an earlier draft of
+% this file dropped the 13th) and the author-hosted camera-ready at
+% https://cs.brown.edu/people/jcmace/papers/kaldor2017canopy.pdf
+@inproceedings{kaldor2017canopy,
+  title     = {Canopy: An End-to-End Performance Tracing and Analysis System},
+  author    = {Kaldor, Jonathan and Mace, Jonathan and Bejda, Micha{\l} and
+               Gao, Edison and Kuropatwa, Wiktor and O'Neill, Joe and
+               Ong, Kian Win and Schaller, Bill and Shan, Pingjia and
+               Viscomi, Brendan and Venkataraman, Vinod and
+               Veeraraghavan, Kaushik and Song, Yee Jiun},
+  booktitle = {Proceedings of the 26th Symposium on Operating Systems
+               Principles (SOSP)},
+  pages     = {34--50},
+  year      = {2017},
+  publisher = {ACM},
+  doi       = {10.1145/3132747.3132749}
+}
+
+% VERIFIED: Crossref 10.1109/ICWS53863.2021.00063.
+@inproceedings{huang2021sieve,
+  title     = {Sieve: Attention-based Sampling of End-to-End Trace Data in
+               Distributed Microservice Systems},
+  author    = {Huang, Zicheng and Chen, Pengfei and Yu, Guangba and
+               Chen, Hongyang and Zheng, Zibin},
+  booktitle = {2021 IEEE International Conference on Web Services (ICWS)},
+  pages     = {436--446},
+  year      = {2021},
+  publisher = {IEEE},
+  doi       = {10.1109/ICWS53863.2021.00063}
+}
+
+% VERIFIED: Crossref 10.1145/3643748. Proc. ACM Softw. Eng. 1(FSE).
+@article{huang2024trastrainer,
+  title     = {TraStrainer: Adaptive Sampling for Distributed Traces with
+               System Runtime State},
+  author    = {Huang, Haiyu and Zhang, Xiaoyu and Chen, Pengfei and
+               He, Zilong and Chen, Zhiming and Yu, Guangba and
+               Chen, Hongyang and Sun, Chen},
+  journal   = {Proceedings of the ACM on Software Engineering},
+  volume    = {1},
+  number    = {FSE},
+  pages     = {473--493},
+  year      = {2024},
+  publisher = {ACM},
+  doi       = {10.1145/3643748}
+}
+
+% VERIFIED: Crossref 10.1145/3357223.3362704.
+% CORRECTION vs inherited bib, which tagged this IEEE. SoCC is ACM.
+@inproceedings{ates2019automated,
+  title     = {An Automated, Cross-Layer Instrumentation Framework for
+               Diagnosing Performance Problems in Distributed Applications},
+  author    = {Ates, Emre and Sturmann, Lily and Toslali, Mert and
+               Krieger, Orran and Megginson, Richard and Coskun, Ayse K. and
+               Sambasivan, Raja R.},
+  booktitle = {Proceedings of the ACM Symposium on Cloud Computing (SoCC)},
+  pages     = {165--170},
+  year      = {2019},
+  publisher = {ACM},
+  doi       = {10.1145/3357223.3362704}
+}
+
+% VERIFIED: Crossref 10.1145/3544497.3544504.
+@article{toslali2022vaif,
+  title     = {{VAIF}: Variance-driven Automated Instrumentation Framework},
+  author    = {Toslali, Mert and Ates, Emre and Huye, Darby and Zhang, Zhaoqi
+               and Liu, Lan and Puterman, Samantha and Coskun, Ayse K. and
+               Sambasivan, Raja R.},
+  journal   = {ACM SIGOPS Operating Systems Review},
+  volume    = {56},
+  number    = {1},
+  pages     = {42--50},
+  year      = {2022},
+  publisher = {ACM},
+  doi       = {10.1145/3544497.3544504}
+}
+
+% VERIFIED: Crossref 10.1007/s10664-021-10063-9.
+@article{li2022observability,
+  title     = {Enjoy your observability: an industrial survey of microservice
+               tracing and analysis},
+  author    = {Li, Bowen and Peng, Xin and Xiang, Qilin and Wang, Hanzhang and
+               Xie, Tao and Sun, Jun and Liu, Xuanzhe},
+  journal   = {Empirical Software Engineering},
+  volume    = {27},
+  number    = {1},
+  year      = {2022},
+  publisher = {Springer},
+  doi       = {10.1007/s10664-021-10063-9}
+}
+
+% VERIFIED: the USENIX programme page below, fetched directly -- it gives the
+% title, both authors (Carnegie Mellon University) and the workshop name.
+% HotCloud papers carry no DOI.
+@inproceedings{sambasivan2012automated,
+  title     = {Automated Diagnosis Without Predictability Is a Recipe for
+               Failure},
+  author    = {Sambasivan, Raja R. and Ganger, Gregory R.},
+  booktitle = {4th USENIX Workshop on Hot Topics in Cloud Computing
+               (HotCloud'12)},
+  year      = {2012},
+  publisher = {USENIX Association},
+  url       = {https://www.usenix.org/conference/hotcloud12/workshop-program/presentation/sambasivan}
+}
+
+% VERIFIED: O'Reilly listing + ISBN 978-1492056638.
+% CORRECTION vs inherited bib, which listed publisher "Van Duuren Media" and
+% only the first of five authors.
+@book{parker2020distributed,
+  title     = {Distributed Tracing in Practice: Instrumenting, Analyzing, and
+               Debugging Microservices},
+  author    = {Parker, Austin and Spoonhower, Daniel and Mace, Jonathan and
+               Sigelman, Ben and Isaacs, Rebecca},
+  publisher = {O'Reilly Media},
+  year      = {2020},
+  isbn      = {978-1492056638}
+}
+
+
+% ===== Kernel tracing: the tracer, its format, its cost ===================
+
+% VERIFIED: kernel.org OLS 2006 proceedings,
+% https://www.kernel.org/doc/ols/2006/ols2006v1-pages-209-224.pdf
+% (the filename fixes both the volume and the page range).
+@inproceedings{desnoyers2006lttng,
+  title     = {The {LTTng} tracer: A low impact performance and behavior
+               monitor for {GNU/Linux}},
+  author    = {Desnoyers, Mathieu and Dagenais, Michel R.},
+  booktitle = {Proceedings of the Ottawa Linux Symposium (OLS)},
+  volume    = {1},
+  pages     = {209--224},
+  year      = {2006},
+  url       = {https://www.kernel.org/doc/ols/2006/ols2006v1-pages-209-224.pdf}
+}
+
+% VERIFIED: Crossref 10.1145/3158644.
+@article{gebai2018survey,
+  title     = {Survey and Analysis of Kernel and Userspace Tracers on {Linux}:
+               Design, Implementation, and Overhead},
+  author    = {Gebai, Mohamad and Dagenais, Michel R.},
+  journal   = {ACM Computing Surveys},
+  volume    = {51},
+  number    = {2},
+  pages     = {1--33},
+  year      = {2018},
+  publisher = {ACM},
+  doi       = {10.1145/3158644}
+}
+
+% VERIFIED: diamon.org/ctf/ -- CTF2-SPEC-2.0, published 26 March 2024 by the
+% DiaMon Workgroup. This is the format the dataset's traces are stored in.
+@misc{diamon2024ctf2,
+  title        = {{CTF2-SPEC-2.0}: Common Trace Format version 2},
+  author       = {{The DiaMon Workgroup}},
+  year         = {2024},
+  howpublished = {\url{https://diamon.org/ctf/CTF2-SPEC-2.0.html}},
+  note         = {Accessed 2026-10-03}
+}
+
+
+% ===== Kernel-level behaviour modelling ===================================
+
+% VERIFIED: Crossref 10.1109/MSR52588.2021.00025.
+@inproceedings{fournier2021improving,
+  title     = {On Improving Deep Learning Trace Analysis with System Call
+               Arguments},
+  author    = {Fournier, Quentin and Aloise, Daniel and Azhari, Seyed Vahid and
+               T{\'e}treault, Fran{\c{c}}ois},
+  booktitle = {2021 IEEE/ACM 18th International Conference on Mining Software
+               Repositories (MSR)},
+  pages     = {120--130},
+  year      = {2021},
+  publisher = {IEEE},
+  doi       = {10.1109/MSR52588.2021.00025}
+}
+
+% VERIFIED: arXiv API, 2309.02206v1, submitted 2023-09-05. arXiv-only, no
+% published version found.
+@misc{fournier2023language,
+  title         = {Language Models for Novelty Detection in System Call Traces},
+  author        = {Fournier, Quentin and Aloise, Daniel and Costa, Leandro R.},
+  year          = {2023},
+  eprint        = {2309.02206},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
+}
+
+
+% ===== Microservice incident datasets and benchmarks ======================
+
+% VERIFIED: Crossref 10.1109/TSE.2018.2887384. This is the Train Ticket
+% benchmark, one of the two applications used here.
+@article{zhou2021fault,
+  title     = {Fault Analysis and Debugging of Microservice Systems:
+               Industrial Survey, Benchmark System, and Empirical Study},
+  author    = {Zhou, Xiang and Peng, Xin and Xie, Tao and Sun, Jun and
+               Ji, Chao and Li, Wenhai and Ding, Dan},
+  journal   = {IEEE Transactions on Software Engineering},
+  volume    = {47},
+  number    = {2},
+  pages     = {243--260},
+  year      = {2021},
+  publisher = {IEEE},
+  doi       = {10.1109/TSE.2018.2887384}
+}
+
+% VERIFIED: Crossref 10.1145/3701716.3715290.
+@inproceedings{pham2025rcaeval,
+  title     = {{RCAEval}: A Benchmark for Root Cause Analysis of Microservice
+               Systems with Telemetry Data},
+  author    = {Pham, Luan and Zhang, Hongyu and Ha, Huong and Salim, Flora and
+               Zhang, Xiuzhen},
+  booktitle = {Companion Proceedings of the ACM on Web Conference 2025},
+  pages     = {777--780},
+  year      = {2025},
+  publisher = {ACM},
+  doi       = {10.1145/3701716.3715290}
+}
+
+% VERIFIED: Crossref 10.1145/3611643.3616249.
+@inproceedings{yu2023nezha,
+  title     = {Nezha: Interpretable Fine-Grained Root Causes Analysis for
+               Microservices on Multi-modal Observability Data},
+  author    = {Yu, Guangba and Chen, Pengfei and Li, Yufeng and
+               Chen, Hongyang and Li, Xiaoyun and Zheng, Zibin},
+  booktitle = {Proceedings of the 31st ACM Joint European Software Engineering
+               Conference and Symposium on the Foundations of Software
+               Engineering (ESEC/FSE)},
+  pages     = {553--565},
+  year      = {2023},
+  publisher = {ACM},
+  doi       = {10.1145/3611643.3616249}
+}
+
+% VERIFIED: arXiv API, 2501.06706v1, submitted 2025-01-12. arXiv preprint.
+@misc{chen2025aiopslab,
+  title         = {{AIOpsLab}: A Holistic Framework to Evaluate AI Agents for
+                   Enabling Autonomous Clouds},
+  author        = {Chen, Yinfang and Shetty, Manish and Somashekar, Gagan and
+                   Ma, Minghua and Simmhan, Yogesh and Mace, Jonathan and
+                   Bansal, Chetan and Wang, Rujia and Rajmohan, Saravan},
+  year          = {2025},
+  eprint        = {2501.06706},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE}
+}
+
+% VERIFIED: arXiv API, 2406.05375v4. The arXiv comment field states
+% "Accepted by CIKM 2026" -- confirm the published version before camera-ready.
+@misc{zheng2024lemmarca,
+  title         = {{LEMMA-RCA}: A Large Multi-modal Multi-domain Dataset for
+                   Root Cause Analysis},
+  author        = {Zheng, Lecheng and Chen, Zhengzhang and Wang, Dongjie and
+                   Deng, Chengyuan and Matsuoka, Reon and Chen, Haifeng},
+  year          = {2024},
+  eprint        = {2406.05375},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
+}
+
+% VERIFIED: arXiv API, 2502.05352v1, submitted 2025-02-07.
+% A four-page version also exists: Clark, Arora and Jha, "Benchmarking AI
+% Agents for IT Automation Tasks with ITBench", DSN-S 2025, pp. 178--179,
+% doi 10.1109/DSN-S65789.2025.00060 (verified via Crossref). Cite whichever
+% matches the claim being made; the arXiv version is the full one.
+@misc{jha2025itbench,
+  title         = {{ITBench}: Evaluating AI Agents across Diverse Real-World
+                   IT Automation Tasks},
+  author        = {Jha, Saurabh and Arora, Rohan and Watanabe, Yuji and
+                   Yanagawa, Takumi and Chen, Yinfang and Clark, Jackson and
+                   Bhavya, Bhavya and Verma, Mudit and Kumar, Harshit and
+                   Kitahara, Hirokuni and Zheutlin, Noah and Takano, Saki and
+                   Pathak, Divya and George, Felix and Wu, Xinbo and
+                   Turkkan, Bekir O. and Vanloo, Gerard and Nidd, Michael and
+                   Dai, Ting and Chatterjee, Oishik and Gupta, Pranjal and
+                   Samanta, Suranjana and Aggarwal, Pooja and Lee, Rong and
+                   Murali, Pavankumar and Ahn, Jae-wook and Kar, Debanjana and
+                   Rahane, Ameet and Fonseca, Carlos and Paradkar, Amit and
+                   Deng, Yu and Moogi, Pratibha and Mohapatra, Prateeti and
+                   Abe, Naoki and Narayanaswami, Chandrasekhar and Xu, Tianyin
+                   and Varshney, Lav R. and Mahindru, Ruchi and Sailer, Anca
+                   and Shwartz, Laura and Sow, Daby and Fuller, Nicholas C. M.
+                   and Puri, Ruchir},
+  year          = {2025},
+  eprint        = {2502.05352},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE}
+}
+
+% VERIFIED: Crossref 10.1145/3297858.3304013. Not used as a subject system
+% here, but the standard reference for microservice benchmark suites.
+@inproceedings{gan2019open,
+  title     = {An Open-Source Benchmark Suite for Microservices and Their
+               Hardware-Software Implications for Cloud and Edge Systems},
+  author    = {Gan, Yu and Zhang, Yanqi and Cheng, Dailun and Shetty, Ankitha
+               and Rathi, Priyal and Katarki, Nayan and Bruno, Ariana and
+               Hu, Justin and Ritchken, Brian and Jackson, Brendon and
+               Hu, Kelvin and Pancholi, Meghna},
+  booktitle = {Proceedings of the Twenty-Fourth International Conference on
+               Architectural Support for Programming Languages and Operating
+               Systems (ASPLOS)},
+  pages     = {3--18},
+  year      = {2019},
+  publisher = {ACM},
+  doi       = {10.1145/3297858.3304013}
+}
+
+
+% ===== Calibrated detection ===============================================
+
+% VERIFIED: Crossref 10.1093/biomet/41.1-2.100 (the OUP record carries the
+% full page range; a JSTOR record for the same paper gives only the start
+% page).
+@article{page1954continuous,
+  title     = {Continuous Inspection Schemes},
+  author    = {Page, E. S.},
+  journal   = {Biometrika},
+  volume    = {41},
+  number    = {1-2},
+  pages     = {100--115},
+  year      = {1954},
+  publisher = {Oxford University Press},
+  doi       = {10.1093/biomet/41.1-2.100}
+}
+
+% VERIFIED: Crossref, Springer, 2nd edition 2022.
+@book{vovk2022algorithmic,
+  title     = {Algorithmic Learning in a Random World},
+  author    = {Vovk, Vladimir and Gammerman, Alexander and Shafer, Glenn},
+  edition   = {2nd},
+  publisher = {Springer},
+  year      = {2022},
+  doi       = {10.1007/978-3-031-06649-8}
+}
+
+% VERIFIED: arXiv API, 2107.07511v6.
+@misc{angelopoulos2021gentle,
+  title         = {A Gentle Introduction to Conformal Prediction and
+                   Distribution-Free Uncertainty Quantification},
+  author        = {Angelopoulos, Anastasios N. and Bates, Stephen},
+  year          = {2021},
+  eprint        = {2107.07511},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
+}
+
+
+% ===== Added after adversarial web verification ===========================
+% These three change how section 2 must be written -- see STRUCTURE.md.
+
+% VERIFIED: https://research.google.com/archive/papers/dapper-2010-1.pdf and
+% https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/
+% No DOI and no peer-reviewed version exists; it is a Google technical report.
+% NOTE: Dapper's own Section 4.4 is titled "Adaptive sampling", so "adaptive
+% sampling" cannot be claimed as novel. Its Table 2 gives the canonical measured
+% overhead-vs-fidelity tradeoff, and it asserts that aggressive sampling does not
+% harm analyses while supporting that only with experience reports -- which is the
+% absence this paper's evaluation fills.
+@techreport{sigelman2010dapper,
+  title       = {Dapper, a Large-Scale Distributed Systems Tracing Infrastructure},
+  author      = {Sigelman, Benjamin H. and Barroso, Luiz Andr{\'e} and
+                 Burrows, Mike and Stephenson, Pat and Plakal, Manoj and
+                 Beaver, Donald and Jaspan, Saul and Shanbhag, Chandan},
+  institution = {Google, Inc.},
+  number      = {dapper-2010-1},
+  year        = {2010},
+  url         = {https://research.google.com/archive/papers/dapper-2010-1.pdf}
+}
+
+% VERIFIED: https://www.usenix.org/conference/nsdi23/presentation/zhang-lei
+% USENIX papers carry no DOI; cite the stable USENIX URL.
+% Hindsight introduces RETROACTIVE SAMPLING -- trace data is always generated into
+% local memory and ingested only once a symptom is detected. That is the closest
+% published relative of this paper's SNAP(K) retroactive flush, and it is also the
+% best peer-reviewed source for the limits of tail-based sampling.
+@inproceedings{zhang2023hindsight,
+  title     = {The Benefit of Hindsight: Tracing Edge-Cases in Distributed Systems},
+  author    = {Zhang, Lei and Xie, Zhiqiang and Anand, Vaastav and
+               Vigfusson, Ymir and Mace, Jonathan},
+  booktitle = {20th USENIX Symposium on Networked Systems Design and
+               Implementation (NSDI 23)},
+  pages     = {321--339},
+  year      = {2023},
+  publisher = {USENIX Association},
+  isbn      = {978-1-939133-33-5},
+  url       = {https://www.usenix.org/conference/nsdi23/presentation/zhang-lei}
+}
+
+% VERIFIED: https://arxiv.org/abs/2509.26336 (v1 30 Sep 2025, v2 4 Feb 2026).
+% arXiv-ONLY -- no peer-reviewed venue found. Check for a published version before
+% camera-ready.
+% THIS IS THE CLOSEST RELATED WORK, not background. UniSage explicitly names the
+% problem that sampling frameworks discard data before its diagnostic value is
+% known, and evaluates downstream RCA accuracy on what it retained. The remaining
+% distinction is real but narrower than the current draft assumes: UniSage runs
+% detection and RCA over the FULL ingested stream and then reduces storage, on
+% application-level OpenTelemetry traces and logs, in 20-minute blocks at service
+% scope. It never changes instrumentation fidelity at the source.
+@misc{zhu2025unisage,
+  title         = {{UniSage}: A Unified and Post-Analysis-Aware Sampling for
+                   Microservices},
+  author        = {Zhu, Zhouruixing and Jiang, Zhihan and Yang, Tianyi and
+                   He, Pinjia},
+  year          = {2025},
+  eprint        = {2509.26336},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE}
+}
+
+% VERIFIED: Crossref 10.4324/9780203771587 -- Routledge's reissue of the second
+% edition, which is the edition the effect-size convention comes from. Crossref
+% also holds a 1977 Academic Press edition (ISBN 9780121790608). The widely used
+% "2nd ed., Lawrence Erlbaum, 1988" imprint was NOT confirmed from a page, so the
+% verified Routledge record is used here instead of the remembered one.
+@book{cohen1988statistical,
+  title     = {Statistical Power Analysis for the Behavioral Sciences},
+  author    = {Cohen, Jacob},
+  edition   = {2nd},
+  publisher = {Routledge},
+  year      = {2013},
+  doi       = {10.4324/9780203771587}
+}
+
+% ===== Added after reading the full texts =================================
+
+% VERIFIED: Crossref 10.1145/3669940.3707287 for the bibliographic fields; author list
+% and the 2.7%/4.2% figures read from the paper itself (papers/UNCITED-mint-*.pdf).
+% A third way of cutting trace volume: not sampling and not fidelity control, but
+% parsing traces into common patterns plus variable parameters on the agent so that
+% every request is still recorded. Deployed at Alibaba for over two months.
+@inproceedings{huang2025mint,
+  title     = {Mint: Cost-Efficient Tracing with All Requests Collection via
+               Commonality and Variability Analysis},
+  author    = {Huang, Haiyu and Chen, Cheng and Chen, Kunyi and Chen, Pengfei and
+               Yu, Guangba and He, Zilong and Wang, Yilun and Zhang, Huxing and
+               Zhou, Qi},
+  booktitle = {Proceedings of the 30th ACM International Conference on Architectural
+               Support for Programming Languages and Operating Systems (ASPLOS),
+               Volume 1},
+  pages     = {683--697},
+  year      = {2025},
+  publisher = {ACM},
+  doi       = {10.1145/3669940.3707287}
+}
+
+% VERIFIED: read from the JMLR PDF title page -- "Journal of Machine Learning Research
+% 9 (2008) 371-421 ... A Tutorial on Conformal Prediction", Glenn Shafer (Rutgers) and
+% Vladimir Vovk (Royal Holloway). Kept alongside the book: this is the citation
+% applied work conventionally uses for the construction itself.
+@article{shafer2008tutorial,
+  title   = {A Tutorial on Conformal Prediction},
+  author  = {Shafer, Glenn and Vovk, Vladimir},
+  journal = {Journal of Machine Learning Research},
+  volume  = {9},
+  pages   = {371--421},
+  year    = {2008}
+}

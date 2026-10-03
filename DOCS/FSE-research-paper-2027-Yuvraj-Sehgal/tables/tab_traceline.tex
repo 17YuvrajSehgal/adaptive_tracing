@@ -1,0 +1,22 @@
+% Hand-written: this is an illustration of the trace format, not a measurement.
+% Kept in its own file so check.py does not read the timestamp as a quoted figure.
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+\begin{verbatim}
+[11:19:07.388730461] sched_switch:
+  { cpu_id = 3 }, { pid_ns = 4026532614, tid = 1842 },
+  { prev_comm = "node",      prev_tid = 1842,  prev_prio = 20, prev_state = 0,
+    next_comm = "catalogue", next_tid = 52809, next_prio = 20 }
+\end{verbatim}
+\end{minipage}
+\caption{\textbf{A kernel event in the form these traces record it}, shown with
+representative field values. Here the kernel has taken a processor away from a thread of
+the \texttt{node} process and given it to one of \texttt{catalogue}.
+\texttt{prev\_state~=~0} means the first thread was still ready to run, so it was pushed
+off rather than having stopped on its own---a sign that something else wanted the
+processor. \texttt{pid\_ns} identifies the container. A run contains roughly 314 million
+lines like this one.}
+\label{fig:traceline}
+\end{figure}

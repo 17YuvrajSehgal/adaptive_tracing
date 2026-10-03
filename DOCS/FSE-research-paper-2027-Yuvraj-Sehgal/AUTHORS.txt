@@ -1,0 +1,23 @@
+Real author block. Paste back into main.tex for the camera-ready, replacing the
+anonymous block. Kept out of main.tex because FSE 2027 uses HEAVY double-anonymous
+review -- anonymity holds through all reviewing AND any major-revision response letter.
+
+\author{Yuvraj Sehgal}
+\email{ys19rk@brocku.ca}
+\orcid{TODO-get-an-orcid}        % ACM requires one from every author before camera-ready
+\affiliation{
+  \institution{Department of Computer Science, Brock University}
+  \city{St. Catharines}
+  \state{Ontario}
+  \country{Canada}
+}
+
+\author{Naser Ezzati-Jivan}
+\email{nezzatijivan@brocku.ca}
+\orcid{0000-0003-1435-6297}
+\affiliation{
+  \institution{Department of Computer Science, Brock University}
+  \city{St. Catharines}
+  \state{Ontario}
+  \country{Canada}
+}
