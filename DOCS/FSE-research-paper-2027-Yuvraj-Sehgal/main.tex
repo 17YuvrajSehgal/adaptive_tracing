@@ -5,6 +5,9 @@
 \usepackage{enumitem}
 \usepackage[most]{tcolorbox}
 \usepackage{booktabs}
+% needed for the >{\raggedright\arraybackslash} column in tab_dataset: justifying a
+% column of long \texttt tokens stretches the inter-word space into visible gaps
+\usepackage{array}
 \usepackage{siunitx}
 
 % TODO(venue): confirm the target track and cycle before submission. These are
@@ -38,24 +41,32 @@ Byte Budget}}
 }
 
 \begin{abstract}
-% TODO(abstract): write last, once Section 7 numbers are final.
-% Must contain, in this order:
-%   (1) full kernel tracing costs ~20 GB per 240 s per host; adaptive tracing is the
-%       standard answer, and it is evaluated on detection accuracy
-%   (2) detection accuracy does not imply the RETAINED trace can still diagnose the
-%       incident -- nobody measures that
-%   (3) we define diagnostic sufficiency and build an exact-byte-ledger replay
-%       simulator (+4.4% vs real on-disk size) so any policy is comparable on
-%       identical recorded incidents
-%   (4) on 304 recorded incidents across two microservice applications, a
-%       kernel-level controller aims as well as metric-triggered escalation at a
-%       third of its byte cost -- but at MATCHED budget it only ties prior work
-%   (5) the finding: adaptive tracing destroys its own point of comparison. A
-%       perfect oracle keeps 100% of fault events and leaves 0% of incidents
-%       diagnosable. 5% scheduled full-fidelity sampling costs 2.4 points of bytes
-%       and recovers it
-%   (6) two negative results and an evaluation hazard that affects every
-%       fault-injection dataset
+Kernel traces are the richest evidence available when a microservice misbehaves and the
+least affordable to keep---four minutes of a 14-service application costs 24\,GB per
+host---so tracers are made adaptive: record more when something looks wrong, less
+otherwise. Such controllers are judged on how well they detect. We show that this is the
+wrong target. An adaptive tracer's output is a trace, not a verdict, and a controller
+given perfect knowledge of every fault, told each fault's exact window and the container
+responsible, retains every event inside that window and leaves \textbf{zero} incidents
+diagnosable: conditioning what you record on what you detect destroys the fault-free
+baseline that diagnosis compares against. The failure worsens as detection improves, and
+costs 2.4 percentage points of bytes to repair.
+
+Showing this needed two instruments. \emph{Diagnostic sufficiency} asks whether the
+strongest contrast in the full trace survives in the retained one with its direction,
+magnitude and attribution intact. A \emph{replay simulator} computes what any policy
+\emph{would have} captured from an incident recorded once, priced by a byte ledger
+derived from the tracer's own format declaration and validated to 3.80\% against real
+on-disk size, so policies compete on identical incidents rather than on whichever
+incident each happened to meet.
+
+Across 258 incidents spanning 22 fault families on two applications, a controller
+deciding \emph{where} as well as \emph{when} writes 1.9 to 3.1 times fewer bytes than
+metric-triggered escalation at comparable aim---though at a matched budget it only draws
+level with the closest prior adaptive tracer, so the gain is cost, not accuracy. Which
+faults it can target is predictable in advance from how they act on the kernel. And even
+unrestricted tracing leaves a quarter to a half of incidents undiagnosable, a ceiling no
+adaptive tracer can exceed.
 \end{abstract}
 
 % ---------- CCS Concepts / Keywords ----------
@@ -93,122 +104,192 @@ diagnostic sufficiency, conformal prediction, microservices}
 \label{sec:intro}
 
 When a microservice slows down at three in the morning, the engineer on call needs to know which service is at fault and why.
-The richest evidence available is a \emph{kernel trace}: a timestamped log of everything the operating system did on that machine---every request a program made to the kernel to read a file, send a packet, or wait on a lock, together with every decision the kernel made about which thread to run next.
-Unlike application logs, a kernel trace needs no code changes and sees every process on the host, including the ones nobody thought to instrument.
+The richest evidence available is a \emph{kernel trace}: a timestamped log of everything the operating system did on that machine---every request a program made to read a file, send a packet, or wait on a lock, and every decision about which thread to run next.
+Unlike application logs, it needs no code changes and sees every process on the host.
 
 The problem is volume.
-In the dataset used in this paper, tracing a 14-service application for four minutes produces \textbf{20\,GB} of kernel trace per host.
-The tracer writes roughly 53\,MB/s continuously, which is enough to compete with the application itself for disk bandwidth.
-Nobody can afford to record this all the time, and nobody needs to: almost all of it describes a system behaving normally.
-
-\emph{Adaptive tracing} is the standard answer.
-A controller watches a cheap, always-on stream of events, and when the system starts behaving unusually it raises the recording detail, then lowers it again afterward.
-Pay for high fidelity only when high fidelity is worth something.
+Tracing a 14-service application for four minutes produces \textbf{24\,GB} per host, written at roughly 98\,MB/s---enough to compete with the application for disk bandwidth.
+Nobody can afford to record that continuously, and nobody needs to: almost all of it describes a system behaving normally.
+\emph{Adaptive tracing} is the standard answer: a controller watches a cheap, always-on stream, raises the recording detail when the system starts behaving unusually, and lowers it again afterwards.
 
 \paragraph*{Deciding \emph{when} is not enough; a tracer must also decide \emph{where}.}
-Existing controllers answer one question: is something wrong right now?
-Having answered yes, they have nowhere to put the answer except a global switch, and the whole machine goes to full fidelity.
-On a host running fourteen services, a fault in one of them is paid for by recording all fourteen.
+Existing controllers answer one question---is something wrong right now?---and having answered yes, they have nowhere to put the answer except a global switch.
+On a host running fourteen services, a fault in one is paid for by recording all fourteen.
+The escalate-on-metric-alert strategy production systems actually use spends \textbf{78\% of a full-fidelity trace} in our experiments.
+It fires accurately, but each time it fires it cannot record less than everything, and this is structural rather than a matter of tuning: making it a hundred times stricter changes its byte cost by less than one percentage point, because strictness changes \emph{how often} it records, never \emph{how much}.
 
-The cost of that is easy to underestimate.
-The escalate-on-metric-alert strategy that production systems actually use spends \textbf{78\% of a full-fidelity trace} in our experiments---it fires accurately, but each time it fires it has no way to record less than everything.
-We confirmed this is structural rather than a matter of tuning: making it a hundred times stricter changes its byte cost by less than one percentage point, because strictness changes \emph{how often} it records, never \emph{how much}.
-
-A controller that could name the suspect service would not have this problem.
-That is the system we build.
-It watches kernel activity per container, and every 100\,ms it decides both whether to raise fidelity and \emph{for which services}---so a fault in one service is paid for by recording one service.
-Across two microservice applications it aims its bytes at least as well as metric-triggered escalation while writing \textbf{1.9 to 3.1 times fewer} of them, and it dominates the closest prior adaptive tracer at every budget we measured on the larger application.
+A controller that could name the suspect service would not have this problem, and that is the system we build.
+It watches kernel activity per container and every 100\,ms decides both whether to raise fidelity and \emph{for which services}, so a fault in one service is paid for by recording one service.
+Across two applications it writes \textbf{1.9 to 3.1 times fewer bytes} than metric-triggered escalation for comparable aim---better on one application, somewhat worse on the other---and leaves substantially more incidents diagnosable on both.
 
 \paragraph*{Building it exposed a problem with how these systems are judged.}
-Adaptive tracers are evaluated on how well they detect.
-That seemed reasonable to us too, until we looked at what our controller was actually leaving behind.
+Adaptive tracers are evaluated on how well they detect, which seemed reasonable to us too until we looked at what ours was leaving behind.
 
-Consider what the engineer does with the trace that was saved.
-They do not read 20\,GB of kernel events.
-They look for something \emph{out of the ordinary}: a service whose requests are suddenly waiting ten times longer than usual, a thread blocked on disk that normally never blocks, a process pushed off the CPU far more often than an hour ago.
+An engineer does not read the saved trace end to end.
+They look for something \emph{out of the ordinary}: a service whose requests are suddenly waiting ten times longer than usual, a thread blocked on disk that normally never blocks.
 Every one of those is a \emph{comparison}, and a comparison needs both of its halves.
-For the retained trace to support a diagnosis it must contain the incident \emph{and} a comparable record of normality---and a controller that raises fidelity only during incidents is, by construction, keeping only one of the two.
-
-Nothing in the usual measures would reveal this.
-They ask whether the controller spotted the fault, and how much was saved; neither question opens the trace that was kept, and neither looks at the long stretches when nothing was wrong, which is exactly where the missing half lives.
+A retained trace supports a diagnosis only if it holds the incident \emph{and} a comparable record of normality---and a controller that raises fidelity only during incidents is, by construction, keeping one of the two.
+The usual measures cannot reveal this: they ask whether the fault was spotted and how much was saved, and neither opens the trace that was kept.
 
 How far can the two drift apart?
-Consider the most favourable case imaginable: a controller that cannot detect anything incorrectly, because it is told the answer in advance.
-We evaluate exactly that, giving it the precise window during which each fault was active and the precise service responsible, both from ground truth.
-No false alarms, no missed onsets, no wasted bytes.
+Take the most favourable case imaginable---a controller told the answer in advance.
+We evaluate exactly that, giving it the precise window each fault was active and the precise service responsible, both from ground truth.
 On any detection measure it is perfect, and it keeps \textbf{every single event} inside the fault window.
-
 From the traces it saves, \textbf{not one incident can be diagnosed}---zero, on every run of both applications (Section~\ref{sec:rq1-finding}).
-Every detailed record it owns was taken during a fault; the healthy periods were recorded at the cheap setting.
-The engineer holding that trace cannot ask whether the database was slower than usual, because the two periods were not recorded the same way and the difference between them says more about the tracer's settings than about the database.
-Nothing here is specific to that one policy: it follows from deciding what to record \emph{on the basis of} what you detect, which is what adaptive tracing is.
-We find our own controller is partly shielded from this by its \emph{mistakes}, and that a version making fewer of them would preserve less.
+Every detailed record it owns was taken during a fault, while the healthy periods were recorded at the cheap setting, so the engineer cannot ask whether the database was slower than usual: the two periods were not recorded the same way, and the difference between them says more about the tracer's settings than about the database.
+This is not specific to that policy.
+It follows from deciding what to record \emph{on the basis of} what you detect, which is what adaptive tracing is.
+We find our own controller is partly shielded from it by its \emph{mistakes}, and that a version making fewer of them would preserve less.
 
 \paragraph*{Measuring what a tracer leaves behind.}
-To report any of this we needed two things the field does not provide.
-
+Reporting any of this needed two things the field does not provide.
 The first is a computable definition of whether a retained trace still supports a diagnosis (Section~\ref{sec:sufficiency}).
 The second is a way to compare tracing policies at all---harder than it sounds, because a policy \emph{changes what gets recorded}, so running two of them means running them during two different incidents, and no two production incidents are alike.
-We record each incident once at full fidelity and compute afterwards what any policy \emph{would have} kept and what it would have cost (Section~\ref{sec:replay}).
-Because we retain the count of every event type in every time window, that cost is arithmetic over recorded data rather than a model of a tracer; we validate it against real on-disk trace sizes and agree to within \textbf{3.8\%}.
-Every policy in this paper therefore sees the same incidents, byte for byte, which no live deployment can offer.
+We record each incident once at full fidelity and compute afterwards what any policy \emph{would have} kept and what it would have cost (Section~\ref{sec:replay}); because we retain the count of every event type in every window, that cost is arithmetic over recorded data rather than a model of a tracer, and we validate it against real on-disk sizes to within \textbf{3.8\%}.
+Every policy here therefore sees the same incidents, byte for byte.
 
-\paragraph*{Scope of the evaluation.}
-We replay eight tracing policies over \textbf{304 recorded incidents} spanning 22 fault families on two microservice applications, including fixed-schedule and random sampling, metric-triggered escalation, the closest prior adaptive tracer~\cite{darvishi2026lmat}, and bounds at both extremes.
-We note that the comparison set is constrained by the data rather than by choice: no public microservice incident dataset carries a kernel layer (Section~\ref{sec:related-works}), so there is no established field of kernel-level adaptive tracers to measure against.
-What exists is production practice, which we implement faithfully against the same metric data an operator would have, and the one prior system that models kernel traces directly, which we reimplement and give the identical calibration treatment.
+We replay eight policies over \textbf{258 recorded incidents} spanning 22 fault families on two applications: fixed-schedule and random sampling, metric-triggered escalation, the closest prior adaptive tracer~\cite{darvishi2026lmat}, and bounds at both extremes.
+That set is constrained by the data rather than by choice---no public microservice incident dataset carries a kernel layer (Section~\ref{sec:related-works}), so there is no established field of kernel-level adaptive tracers to measure against.
 
 \paragraph*{Contributions.}
-This paper makes five contributions.
-\begin{itemize}[leftmargin=*,itemsep=2pt]
-\item \textbf{A per-container adaptive tracer} that decides where as well as when, reaching the aim of metric-triggered escalation at between a half and a third of its byte cost, on two applications and 304 incidents (Sections~\ref{sec:approach} and~\ref{sec:rq1}).
-
-\item \textbf{A trace replay simulator with an exact byte ledger}, validated to 3.8\% against real on-disk trace size, which makes arbitrary tracing policies comparable on identical recorded incidents and is reusable beyond this paper (Section~\ref{sec:replay}).
-
-\item \textbf{Diagnostic sufficiency} as an outcome measure for adaptive tracing, with two independent instruments, replacing detection accuracy as the target (Sections~\ref{sec:sufficiency} and~\ref{sec:rq1}).
-
-\item \textbf{The baseline-destruction finding}: adaptive tracing removes the fault-free reference that diagnosis depends on, it worsens as detection improves, and the remedy costs little (Section~\ref{sec:rq1-finding}).
-
-\item \textbf{A mechanism-level account} of which faults a per-container controller can target and which it cannot, predictable in advance from how the fault acts on the kernel, including two negative results we had predicted would go the other way (Sections~\ref{sec:rq3} and~\ref{sec:discussion}).
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item A per-container adaptive tracer that decides where as well as when (Sections~\ref{sec:approach},~\ref{sec:rq1}).
+\item A replay simulator with a byte ledger validated to 3.8\%, making policies comparable on identical incidents and reusable beyond this paper (Section~\ref{sec:replay}).
+\item Diagnostic sufficiency as an outcome measure, replacing detection accuracy as the target (Sections~\ref{sec:sufficiency},~\ref{sec:rq1}).
+\item The baseline-destruction finding, which worsens as detection improves (Section~\ref{sec:rq1-finding}).
+\item A mechanism-level account of which faults per-container control can target, including two negative results (Sections~\ref{sec:rq3},~\ref{sec:discussion}).
 \end{itemize}
 
 \noindent
-We release the controller, the simulator, and the derived per-window measurements for all 304 incidents, so that every comparison in this paper can be reproduced without redistributing the 8\,TB of raw traces behind it.
-
-Section~\ref{sec:related-works} places this work against existing adaptive tracing, kernel behaviour modelling, and incident datasets, and explains why no public dataset could previously support the question we ask.
+We release the controller, the simulator, and the derived per-window measurements for all 304 recorded runs, so every comparison here can be reproduced without redistributing the 8\,TB of raw traces behind it.
 
 % =====================================================================
 \section{Related Work}
 \label{sec:related-works}
 
+The introduction claimed that tracing is budgeted, that adaptive tracers decide
+\emph{when} rather than \emph{where}, and that nobody checks whether the trace that
+survives is still usable. The first is uncontroversial; the second and third need
+qualifying against what has already been built.
+
 \subsection{Adaptive and Sampling-Based Tracing}
 \label{subsec:adaptive-and-sampling-based-tracing}
-% TODO: Sieve, TraStrainer, tail-based sampling, Canopy, Pivot Tracing.
-% Position: these optimise representativeness or anomaly recall. None measures
-% whether the retained trace still supports a diagnosis under a byte budget.
+
+That full-fidelity tracing cannot be left on is an industrial finding, not an
+assumption: Canopy rate-limits traces through a token bucket because tracing every
+request is infeasible at scale~\cite{kaldor2017canopy}, and Dapper reports that sampling
+every request on a production cluster cost 16.3\% average
+latency~\cite{sigelman2010dapper}. Both already vary how much they record---Dapper
+through adaptive sampling, Canopy by letting a policy declare different levels of trace
+detail---so varying fidelity at run time is not a new idea and we do not claim it as
+one.
+
+What has developed since is a line of work on \emph{which} traces to keep. Sieve biases
+an online sampler towards uncommon traces~\cite{huang2021sieve}, TraStrainer argues
+rarity alone is the wrong criterion and adds the system's runtime
+state~\cite{huang2024trastrainer}, and Hindsight inverts the ordering, buffering trace
+data locally and ingesting it only once a symptom appears~\cite{zhang2023hindsight}---the
+published relative of the lookback mechanism we evaluate in Section~\ref{sec:rq4}. Mint
+rejects the keep-or-discard framing altogether, parsing traces on the agent into common
+patterns and variable parameters so that every request is recorded while storage falls
+to 2.7\% of its original cost~\cite{huang2025mint}. A
+separate line asks where instrumentation should be \emph{added}, letting users define
+metrics at run time~\cite{mace2015pivot} or searching the space of instrumentation
+options to explain an observed problem~\cite{ates2019automated,toslali2022vaif}; these
+adapt instrumentation to diagnose a problem already seen, not to control an ongoing
+budget.
+
+Two systems weaken the strong form of our third claim, and we state the qualification
+rather than let a reader find it. TraStrainer evaluates retained traces by their effect
+on downstream root cause analysis~\cite{huang2024trastrainer}, and UniSage names the
+problem directly---sampling frameworks must discard data before its diagnostic value is
+known---responding by scanning the full stream with a lightweight anomaly and root-cause
+module \emph{before} deciding what to retain~\cite{zhu2025unisage}.
+
+What survives is narrower but distinct, and it is a difference in where the decision
+acts. Every system above operates on application-level traces or logs already produced
+and chooses what to \emph{keep}; UniSage in particular must ingest and analyse the full
+stream before it can reduce it, so the data has already been collected and paid for. Our
+controller changes what the kernel tracer \emph{records}, per 100\,ms window and per
+container, so data it declines is never produced. The second difference is the one
+Section~\ref{sec:sufficiency} develops: none of this work asks whether the kept trace
+still contains the fault-free half of the comparison diagnosis needs.
 
 \subsection{Kernel-Level Behaviour Modelling}
 \label{subsec:kernel-level-behaviour-modelling}
-% TODO: Fournier et al., language models over kernel traces; then LMAT, the closest
-% baseline, reimplemented here faithfully including its linger window and
-% MAD-normalised scoring.
-%
-% ANONYMITY: LMAT is by this paper's authors. Write it in the THIRD PERSON throughout
-% -- "the approach of X", "that work" -- never the first person. Heavy
-% double-anonymous review makes a slip here a desk-reject risk, and this subsection
-% is where it is most likely to happen.
 
-\subsection{Microservice Incident Datasets}
+Working below the application needs a tracer that can afford to run. LTTng is the
+standard Linux kernel tracer; low system disturbance is a stated design goal, and among
+its facilities is the flight-recorder mode our retroactive capture depends
+on~\cite{desnoyers2006lttng}. What that disturbance actually costs, and how far
+configuration changes it, has been measured across the Linux tracers
+directly~\cite{gebai2018survey}. Treating kernel streams as a language has
+a short history: Fournier et al. show that the arguments kernel events carry, which
+sequence-only models discard, improve both an LSTM and a
+Transformer~\cite{fournier2021improving}, then frame novelty detection as a probability
+distribution over system-call sequences~\cite{fournier2023language}. Both model kernel
+behaviour; neither acts on the tracer.
+
+The closest work closes that loop. LMAT predicts kernel event sequences and classifies
+event durations jointly, compares live traces against those predictions, and raises
+granularity when they disagree~\cite{darvishi2026lmat}, building on an earlier
+formulation~\cite{darvishi2024toward}. Its controller is deliberately damped: decisions
+are aggregated over a rolling window and tracing escalates only when the proportion of
+abnormal sequences exceeds a threshold, after which recording lingers briefly. It
+reports a 70.6\% reduction in trace volume on an Apache stack and Sock Shop, on a single
+host, and we reimplement it faithfully, including its linger behaviour, as the closest
+baseline available. Three things separate this work from it. That approach does narrow
+what it records---its root-cause module names the resource subsystem responsible, one
+of CPU, disk, memory or network, and tracing is then targeted accordingly---but the
+axis is the resource class and the framework is host-level by design; ours narrows by
+service instead, which is the dimension that matters when fourteen of them share a
+host. Its threshold is chosen on a validation set to maximise F1-score, whereas ours
+is calibrated distribution-free on fault-free data alone. And it is evaluated on
+detection accuracy and volume saved, not on whether the retained trace supports a
+diagnosis.
+
+\subsection{Datasets and Calibration}
 \label{subsec:microservice-incident-datasets}
-% TODO: RCAEval, LEMMA-RCA, OpenRCA, Nezha, AIOpsLab, ITBench.
-% The point that matters here: none carries a kernel layer, so none can exercise a
-% kernel-level tracing controller at all.
 
-\subsection{Calibrated Detection}
+Asking our question needs incidents recorded at full fidelity, since replay can only
+remove detail that was captured, and the available corpora do not supply that. RCAEval
+assembles 735 failure cases, 375 of them carrying metrics alone and the remaining 360
+adding logs and application traces~\cite{pham2025rcaeval}; LEMMA-RCA spans
+information- and operational-technology
+systems~\cite{zheng2024lemmarca}; Nezha pairs all three modalities and most resembles
+our sufficiency test in spirit, localising root causes by comparing event patterns mined
+from a fault-free phase against a fault-suffering one~\cite{yu2023nezha}; and AIOpsLab
+and ITBench are environments rather than archives, injecting faults and exporting
+telemetry so agents can be scored~\cite{chen2025aiopslab,jha2025itbench}. All of them
+record above the kernel, and we found no kernel-level or system-call trace data in
+any. The need is recognised, though: AIOpsLab notes that a developer could expose
+low-level information such as syscall logs through its interface, while shipping
+none~\cite{chen2025aiopslab}. None can therefore exercise a controller whose decisions
+are \emph{about} kernel tracing. That is
+why the evaluation here uses a corpus collected for the purpose, on Sock Shop and on
+Train Ticket, the latter built alongside an industrial survey of microservice
+faults~\cite{zhou2021fault}.
+
 \label{subsec:calibrated-detection}
-% TODO: conformal prediction; why a distribution-free p-value is preferable to a
-% threshold tuned on validation to maximise F1 (which is what LMAT does, and which
-% its own threats section concedes).
+A tracing controller also fires on a threshold, and how it is set decides what the
+tracer costs. The usual practice tunes it on labelled validation data for a detection
+score, as LMAT does in maximising F1~\cite{darvishi2026lmat}, which requires labelled
+faults and ties the operating point to the fault mix those labels contained. Conformal
+prediction offers the alternative we use, converting any model's score into a $p$-value
+whose error rate holds without assuming a distribution for
+it~\cite{shafer2008tutorial,vovk2022algorithmic,angelopoulos2021gentle}, so the escalation rate during
+normal operation---what the operator pays for---can be fixed in advance and calibrated
+on fault-free data alone. We pair it with the cumulative sum
+procedure~\cite{page1954continuous}, which accumulates evidence rather than reacting to
+a single sample.
+
+\medskip
+\noindent
+The gap this leaves is specific. Fidelity has been varied at run time before, and
+retained data has been judged by downstream analysis before, but not for a controller
+acting on the kernel tracer itself, and not against a measure of whether the surviving
+trace still supports a diagnosis. Defining that measure precisely enough for a program
+to evaluate is the subject of the next section.
 
 % =====================================================================
 \section{Problem Formulation}
@@ -217,79 +298,56 @@ Section~\ref{sec:related-works} places this work against existing adaptive traci
 The introduction claimed two things that now need to be made precise: that a tracing
 controller should decide \emph{where} as well as \emph{when}, and that it should be
 judged on whether the trace it keeps can still be used.
-This section defines both---first the decisions a controller is physically able to
-make, then two measures of what those decisions produce.
 
 \subsection{What a tracer can actually be told to do}
 \label{sec:action-space}
 
-A kernel tracer is configured rather than programmed.
-We use \textsc{LTTng}~\cite{desnoyers2006lttng}, the standard Linux kernel tracer and
-representative of the class.
-Its configuration is a set of \emph{event rules}: patterns naming which kinds of kernel
-activity to record, such as every system call, or every scheduling decision.
-Two further facilities matter here.
-Recording can be restricted to a chosen set of processes, which is how a tracer is told
-to watch one service and not its neighbours.
-And the tracer can be run in \emph{snapshot mode}, where events accumulate in a
-fixed-size region of memory called a \emph{ring buffer}---continuously overwritten, so
-it always holds the most recent few seconds---and are written to disk only when asked.
+A kernel tracer is configured, not programmed. We use
+\textsc{LTTng}~\cite{desnoyers2006lttng}, whose configuration is a set of \emph{event
+rules}: patterns naming which kinds of kernel activity to record. Two further facilities
+matter. Recording can be restricted to a chosen set of processes, which is how a tracer
+is told to watch one service and not its neighbours. And it can run in \emph{snapshot
+mode}, where events accumulate in a fixed-size region of memory---a \emph{ring buffer},
+continuously overwritten so it always holds the most recent few seconds---and reach disk
+only when asked. Those three facilities bound what any controller can do: a decision
+that does not reduce to enabling rules, restricting processes, or dumping the buffer is
+not a tracing policy.
 
-Those three facilities bound what any controller can do.
-A decision that does not reduce to enabling rules, restricting processes, or dumping
-the buffer is not a tracing policy; it is a wish.
-Table~\ref{tab:action-space} lists the choices we allow and the operation each one
-corresponds to.
-\input{tables/tab_action_space}
+The choice we allow a controller is \emph{fidelity}, a four-rung ladder. At $L_0$
+nothing is written. $L_1$ is the \emph{sensing tier}: a small, always-on rule set that
+is the only thing the controller itself ever sees, and the overhead paid even when
+nothing is wrong. We do not fix it---its cost turns out to dominate the budget, so we
+define four nested candidates and sweep them in Section~\ref{sec:rq4}. The two upper
+rungs record everything and differ only in \emph{where}: $L_2$ covers a chosen set of
+services, $L_3$ the whole host. $L_3$ is the configuration the dataset was collected
+under, which is why replay can reconstruct any of the others from it. Three further
+settings are fixed before deployment rather than chosen per window---which sensing tier
+to run, how many seconds of history a snapshot reaches back ($K$), and how long to keep
+recording after the signal clears---and Section~\ref{sec:rq4} measures what each
+costs.
 
-The central choice is \emph{fidelity}, a four-rung ladder.
-At the bottom nothing is recorded.
-One rung up is the \emph{sensing tier}: a small, always-on set of rules that runs
-continuously and is the only thing the controller itself ever sees.
-It is the overhead paid even when nothing is wrong, and we do not fix it---its cost
-turns out to dominate the budget, so we define four nested candidates and treat the
-choice as an experimental variable in Section~\ref{sec:rq4}.
-The two upper rungs record everything, differing only in \emph{where}: one restricted
-to a chosen set of services, one across the whole host.
-The top rung is exactly the configuration the dataset was collected under, which is why
-replay can reconstruct any of the others from it.
+That restriction is the dimension the introduction argued for. A controller limited to
+the bottom and top rungs can say \emph{something is wrong} and nothing more, so every
+escalation costs the whole machine. Scope is what turns a time decision into a
+time-and-place decision.
 
-That restriction is the dimension the introduction argued for.
-A controller limited to the bottom and top rungs can say \emph{something is wrong} and
-nothing more, so every escalation costs the whole machine.
-Scope is what turns a time decision into a time-and-place decision.
-
-A policy $\pi$ is then a rule that maps each window $w$ to a fidelity level and, when
-that level is $L_2$, a set of services:
-%
-\begin{equation}
-\pi: w \;\longmapsto\; (\ell_w,\; S_w), \qquad \ell_w \in \{L_0, L_1, L_2, L_3\},
-\quad S_w \subseteq C ,
-\end{equation}
-%
-where $C$ is the set of services on the host.
-The policy sees only what the sensing tier recorded---it cannot condition on data it
-chose not to collect---and must satisfy a byte budget, $\mathrm{bytes}(\pi) \le B$,
-with the cost function defined in Section~\ref{sec:ledger}.
+A policy $\pi$ therefore maps each window to a fidelity level $\ell \in \{L_0, \ldots,
+L_3\}$ and, at $L_2$, a set of services $S \subseteq C$. It sees only what the sensing
+tier recorded---it cannot condition on data it chose not to collect---and must satisfy a
+byte budget, with the cost function of Section~\ref{sec:ledger}.
 
 \subsection{Deciding whether the kept trace is still usable}
 \label{sec:sufficiency}
 
-Now the harder definition.
 We want to know whether the trace a policy kept still supports the diagnosis the full
-trace supports, and we need that as a property a program can evaluate---otherwise the
-measurement cannot be repeated or checked.
+trace supports, as a property a program can evaluate---otherwise the measurement cannot
+be repeated or checked.
 
-The intuition comes from the introduction: diagnosis is a comparison.
-Somebody notices that a service is behaving unlike it normally does.
-So for each incident we first ask the \emph{complete} trace which comparison is the
-telling one.
-
-Write $\mathcal{B}$ for the windows in which no fault was active and $\mathcal{I}$ for
-those in which one was.
-For every service $c$ and every quantity $j$ we can measure---how many times a system
-call was made, how long it took, how long threads waited for a processor---we compute
-how far apart the two periods are, in units of that quantity's own variability:
+Diagnosis is a comparison, so for each incident we first ask the \emph{complete} trace
+which comparison is the telling one. Write $\mathcal{B}$ for the windows in which no
+fault was active and $\mathcal{I}$ for those in which one was. For every service $c$ and
+every quantity $j$ we measure, we compute how far apart the two periods are, in units of
+that quantity's own variability:
 %
 \begin{equation}
 \label{eq:effect}
@@ -298,61 +356,46 @@ d_{c,j}
       {\sigma^{\mathrm{pooled}}_{c,j}} .
 \end{equation}
 %
-This is Cohen's $d$, a standardised difference of means: it says how large a change is
-relative to the noise in that measurement, so quantities on different scales can be
-compared.
-The pair $(c^\dagger, j^\dagger)$ with the largest $|d|$ is the incident's
-\textbf{diagnostic statistic}---the single clearest piece of evidence the full trace
-contains.
-Note that the data chooses it, not us.
+This is Cohen's $d$~\cite{cohen1988statistical}, a standardised difference of means: it
+says how large a change is relative to the noise in that measurement, so quantities on
+different scales can be compared. The pair $(c^\dagger, j^\dagger)$ with the largest
+$|d|$ is the incident's \textbf{diagnostic statistic}---the clearest single piece of
+evidence the full trace contains, chosen by the data rather than by us.
 
-We then recompute that same statistic on the trace the policy actually kept, and ask
-three questions of it.
-Does the effect still point the same way?
-Does most of its size survive---at least 80\%, a threshold we fix in advance rather
-than tune?
-And does the service that now looks most abnormal match the one ground truth blames?
-Retention is \textbf{sufficient} when all three hold.
-The third is the one an operator would care about: a trace that still shows
-\emph{something} is wrong but now points at the wrong service has not preserved the
-diagnosis.
-For faults injected at the host level no single service is the right answer, so we drop
-that condition rather than score it arbitrarily.
+We recompute that statistic on the trace the policy kept and ask three questions. Does
+the effect still point the same way? Does most of its size survive---at least 80\%,
+fixed in advance rather than tuned? And does the service that now looks most abnormal
+match the one ground truth blames? Retention is \textbf{sufficient} when all three hold.
+The third is what an operator would care about: a trace still showing that
+\emph{something} is wrong but pointing at the wrong service has not preserved the
+diagnosis. For host-level faults no single service is the right answer, so we drop that
+condition rather than score it arbitrarily.
 
-\subsubsection*{Both halves must be recorded the same way}
-One requirement deserves emphasis, because overlooking it produces a measurement that
-looks like a defect and is in fact the paper's main finding.
-Equation~\ref{eq:effect} contrasts fault windows against fault-free ones.
-That contrast means nothing unless both were recorded at the \emph{same fidelity}.
-A controller that keeps a thin stream normally and a rich one during incidents has no
-comparable pair: the difference between its two periods is mostly the change in
-recording, not a change in the system.
-We therefore compute sufficiency only over fidelity-matched windows, and a policy that
-kept no fault-free data at its escalation fidelity is scored insufficient---correctly,
-because such a trace genuinely cannot support the comparison.
-Section~\ref{sec:rq1-finding} shows this is the normal case, not a corner case.
+One requirement deserves emphasis, because overlooking it produces what looks like a
+defect and is in fact this paper's main finding. Equation~\ref{eq:effect} contrasts
+fault windows against fault-free ones, and that contrast means nothing unless both were
+recorded at the \emph{same fidelity}. A controller keeping a thin stream normally and a
+rich one during incidents has no comparable pair. We therefore compute sufficiency only
+over fidelity-matched windows, and a policy that kept no fault-free data at its
+escalation fidelity is scored insufficient---correctly, because such a trace genuinely
+cannot support the comparison. Section~\ref{sec:rq1-finding} shows this is the normal
+case, not a corner case.
 
-\subsubsection*{A second measure that assumes nothing}
 Sufficiency involves choosing a statistic, so we pair it with one that does not.
-\textbf{Critical-event recall} is simply the fraction of events that occurred inside
-the fault window, in the service that caused it, which the retained trace still
-contains.
-No model, no threshold, no statistical assumption---it is the first number a sceptical
-reader should check.
-The two measures fail differently, and the case where they disagree most sharply is
-precisely the one we report in Section~\ref{sec:rq1-finding}.
+\textbf{Critical-event recall} is the fraction of events that occurred inside the fault
+window, in the service that caused it, which the retained trace still contains. No
+model, no threshold, no statistical assumption. The two measures fail differently, and
+where they disagree most sharply is precisely what we report in
+Section~\ref{sec:rq1-finding}.
 
 \subsection{Deciding whether the bytes went to the right place}
 \label{sec:targeting}
 
-Sufficiency judges the trace. A separate question is whether the controller spent its
-budget well, and answering it isolates the quality of the \emph{decisions} from
-everything else.
-
-Some bytes are unavoidable: the sensing tier runs whatever happens.
-What a controller actually chooses is the spending \emph{above} that floor.
-\textbf{Targeting efficiency} is the share of that discretionary spending which landed
-inside the fault window:
+Sufficiency judges the trace. Whether the controller spent its budget well is a separate
+question, and answering it isolates the quality of the \emph{decisions}. Some bytes are
+unavoidable, because the sensing tier runs whatever happens; what a controller actually
+chooses is the spending \emph{above} that floor. \textbf{Targeting efficiency} is the
+share of it that landed inside the fault window:
 %
 \begin{equation}
 \label{eq:targeting}
@@ -364,203 +407,127 @@ T(\pi) \;=\;
 where $b_w(\pi)$ is what the policy wrote in window $w$ and $b_w^{\mathrm{floor}}$ what
 the sensing tier alone would have written.
 
-The measure has a natural zero, which is what makes it readable.
-A policy that cannot discriminate---one recording on a fixed schedule, or recording
-everything---spends in proportion to elapsed time, so its targeting efficiency is just
-the fault's share of the run.
-In our incidents a fault occupies the middle 120 of 240 seconds, and the measured floor
-is about 44\%.
-Every targeting number in this paper should be read against that 44\%: it is what a
-controller scores by making no decisions at all, and only the margin above it is
-attributable to control.
+The measure has a natural zero, which is what makes it readable. A policy that cannot
+discriminate spends in proportion to elapsed time, so its targeting efficiency is just
+the fault's share of the run. Our faults occupy the middle 120 of 240 seconds and the
+measured floor is about 44\%. Every targeting number in this paper should be read
+against that 44\%: only the margin above it is attributable to control.
 
 \medskip
 \noindent
-We now have the decisions a controller may make and three ways to judge the result.
-What we do not yet have is a controller that can make those decisions from the sensing
-tier alone, without ever having been shown a fault.
+We now have the decisions a controller may make and three ways to judge the result. What
+we do not have is a controller that can make those decisions from the sensing tier
+alone, without ever having been shown a fault.
 
 % =====================================================================
 \section{The Controller}
 \label{sec:approach}
 
 The controller's job is narrow. Watching only the sensing tier, it decides for each
-100\,ms window whether to raise fidelity and for which containers. It must decide in
-real time, and it must decide without ever having been shown a fault---because an
-operator deploying it has no catalogue of the failures their system has not yet had.
-
-We build it in four parts: a representation that turns raw kernel events into
-something a model can read, a model that learns what normal looks like, a statistical
-test that turns the model's surprise into an escalation with a false-alarm rate an
-operator can choose, and one small addition that stops the controller from undermining
-itself.
+100\,ms window whether to raise fidelity and for which containers---in real time, and
+without ever having been shown a fault, because an operator deploying it has no
+catalogue of the failures their system has not yet had.
 
 \subsection{From Events to Measurements}
 \label{sec:representation}
 
-Start with the raw material. A kernel trace is a timestamped log of things the
-operating system did: a thread was given a processor, a file was opened, a packet was
-queued. Each such entry is an \emph{event}. A four-minute run of the smaller
-application produces about 314 million of them.
+A kernel trace is a timestamped log of things the operating system did: a thread was
+given a processor, a file was opened, a packet was queued. Each entry is an
+\emph{event}, and Figure~\ref{fig:traceline} shows one.
 
-Nothing consumes that directly, so the first question is what to keep. It helps to
-separate two ideas that the word ``event'' blurs.
+\input{tables/tab_traceline}
 
-\subsubsection*{An event and an event type}
-Think of a shop till. Every sale prints a receipt: that is an event. The receipt says
-\texttt{bread}: that is the event \emph{type}. A shop prints thousands of receipts a
-day while selling a few hundred distinct products.
+Two properties of that log shape everything downstream. It is enormous---a four-minute
+run produces about 314 million events---and it is repetitive: the tracer declares 1564
+kinds of event it can emit, but only 474 ever occur here and a typical run sees around
+414.
 
-Kernel traces work the same way. In one run the single type
-\texttt{sched\_switch}---recorded whenever the kernel takes a processor away from one
-thread and gives it to another---fires about 25 million times. All 25 million are
-events; they share one type.
+So we aggregate. Each run is cut into 100\,ms windows, and within a window events are
+grouped by the container that produced them. One (window, container) pair is one
+measurement of 373 numbers: how often each kind of event fired, how long calls took,
+how they ended, why threads stopped running, and a handful of derived quantities.
+Because we store an exact count per event type rather than a sample, the byte ledger of
+Section~\ref{sec:ledger} is later arithmetic rather than estimation.
 
-The tracer declares 1564 types it is capable of producing. Only 474 ever occur
-anywhere in this dataset, and a typical run sees around 414 of them; the rest are
-system calls Linux supports but these applications never make. The working vocabulary
-is therefore 474, not 1564, and this matters later: because we store an exact count
-for every type rather than a sampled summary, the byte ledger of
-Section~\ref{sec:ledger} can be arithmetic rather than estimation.
-
-\subsubsection*{One measurement}
-We cut each run into 100\,ms windows and, inside each window, group events by the
-container that produced them. One (window, container) pair is one measurement. The
-window length is a compromise we return to in
-Section~\ref{sec:limitations-and-threats-to-validity}: short enough
-that the controller can react within a fault, long enough that the counts inside it
-are not noise.
-
-Table~\ref{tab:features} lists what each measurement contains---373 numbers,
-in seven blocks.
-
-\input{tables/tab_features}
-
-The first two blocks are counts, and counts are what a conventional trace summary
-would stop at. The remaining five exist because of a measurement we did not expect.
-
-\subsubsection*{Why counts are not enough}
-We took one service---the web front end of the smaller application---during a fault
-that starves the host of processor time, and compared how it behaved normally against
-how it behaved while the fault was active. Table~\ref{tab:contrast} gives the result.
+\subsubsection*{Why counting is not enough}
+Counts are where a conventional trace summary stops. Table~\ref{tab:contrast} shows why
+ours does not: it compares one service against itself, normally and while a fault
+starves the host of processor time.
 
 \input{tables/tab_contrast}
 
-Read the top two rows first. The number of events barely moves, and the number of
-system calls moves even less. The service is doing the same work, making the same
-requests, in the same order.
+The service does the same work---events and system calls barely move. What changes is
+waiting. Time spent ready to run but not running rises more than fourfold, and threads
+are pushed off a processor nearly nine times as often. A controller watching only how
+many events occurred would see a five percent dip and conclude nothing was happening.
 
-Now read the bottom two. The time each thread spends \emph{ready to run but not
-running} rises more than fourfold, and the number of times a thread is pushed off a
-processor before it finished rises nearly ninefold.
+That is the argument for everything we keep beyond counts. Durations come from pairing
+each system call's entry and exit and binning the gap logarithmically; run-queue delay,
+from matching wake-up events to scheduling switches, is the quantity that moved fourfold
+above. Two further blocks catch what timing misses. Call outcomes register faults that
+are mechanically failures---a file-descriptor limit shows up as \texttt{openat}
+returning \texttt{EMFILE}, and counting that call tells you nothing because the call
+still happened---and scheduler state separates contention from waiting on a disk, which
+look identical in a count.
 
-This is the whole argument for the representation. The fault is real, it is severe,
-and it is invisible to counting. A controller watching only how many events occurred
-would see a five percent dip and conclude that nothing was happening. What changed was
-not what the service did but how long it waited, so that is what we have to measure.
-
-Two of the blocks in Table~\ref{tab:features} follow directly. \emph{Duration
-histograms} record how long calls took: a system call appears in the trace twice, once
-on entry and once on exit, and the gap between them is its duration. We match those
-pairs per thread and bin the result logarithmically into 16 buckets spanning 100\,ns
-to 10\,s, separately for six families of call (file, network, synchronisation,
-process, memory, other). And \emph{run-queue delay}---the single most useful derived
-quantity---is the time between a thread becoming ready to run and actually being given
-a processor, which we obtain by matching wake-up events to scheduling switches. That
-is the quantity that moved fourfold in Table~\ref{tab:contrast}.
-
-Two further blocks answer failures rather than slowness. A system call reports failure
-through its return value, and several faults here are mechanically failures: a
-file-descriptor limit shows up as \texttt{openat} returning \texttt{EMFILE}, an
-exhausted connection pool as \texttt{connect} refusing. Counting such a call tells you
-nothing, because the call still happened. We therefore count failures per family and
-tally thirteen specific error codes. Finally, \emph{scheduler state} records why each
-thread stopped running, which separates two situations that look identical in a count:
-being preempted while still runnable means something else wanted the processor,
-whereas blocking in an uninterruptible state means waiting on a disk.
-
-\subsubsection*{Knowing which container an event came from}
-Every decision about \emph{where} depends on attributing each event to a service, and
-this is less automatic than it sounds. Linux gives each container a private process
-namespace, and the tracer stamps every event with a namespace identifier, so that
-identifier is a reliable key for grouping. Turning a key into a service \emph{name}
-needs a lookup, which we build from periodic snapshots of each container's process
-list taken during collection. This resolves 16 of 21 namespaces on the smaller
-application and 44 of 49 on the larger; the unresolved remainder are observability
-sidecars that are never fault targets.
-
-One detail matters for anyone reproducing this. A single container may legitimately
-occupy several namespaces during one run, because restarting it creates a new one. We
-keep those separate rather than merging them: one fault in this dataset restart-loops a
-service exactly nine times, which makes the number of namespaces a service occupies a
-signal in its own right.
+\subsubsection*{Attributing events to containers}
+Every decision about \emph{where} needs each event attributed to a service. Linux gives
+each container a private process namespace and the tracer stamps every event with its
+identifier, so grouping is reliable; naming needs a lookup, which we build from periodic
+snapshots of each container's process list, resolving 16 of 21 namespaces on the smaller
+application and 44 of 49 on the larger---the rest being observability sidecars that are
+never fault targets. We do not merge the several namespaces a restarting container
+occupies, because one fault here restart-loops a service nine times, making that count a
+signal in itself.
 
 \subsection{Modelling Normal Behaviour}
 \label{sec:model}
 
-The model's task is to predict what the next window will look like, for every
-container, given recent history. Prediction error is then the signal we want: a system
-behaving as it usually does is predictable, and a system departing from habit is not.
+The model predicts what the next window will look like, for every container, given
+recent history. Prediction error is the signal: a system behaving as it usually does is
+predictable, and one departing from habit is not.
 
-The model is trained \emph{only on fault-free windows}. It never sees an injected fault
-during training. It is a density model of normal behaviour rather than a classifier of
-faults, and that distinction does two jobs at once. It lets the controller react to
-failure modes absent from any training catalogue, which is the situation an operator is
-actually in. And it keeps the evaluation honest, because there is no fault label for the
-model to overfit.
+It trains \emph{only on fault-free windows} and never sees an injected fault. Being a
+density model of normal rather than a classifier of faults does two jobs at once: it
+lets the controller react to failure modes absent from any catalogue, which is the
+situation an operator is actually in, and it keeps the evaluation honest, because there
+is no fault label to overfit.
 
-The architecture follows from a structural fact about microservice faults: they are
-rarely confined to one service. A saturated disk slows everything that touches it; an
-overloaded database backs up its callers. A model that scores each container in
-isolation cannot represent that, so we process each window along two axes in turn.
+The architecture follows from a structural fact: microservice faults are rarely confined
+to one service, since a saturated disk slows everything that touches it. Each window is
+therefore processed along two axes---attention across containers, so each is represented
+in the context of what its neighbours were doing, and attention across time, so the
+model conditions on a trend rather than an instant. Container identity enters as a
+learned embedding that we randomly drop during training, which is what later lets the
+same model run on an application whose service names it has never seen
+(Section~\ref{sec:rq5}). Four heads forecast the next window, and surprise is the summed
+negative log-likelihood.
 
-\textbf{Each measurement first.} A multi-layer perceptron embeds each (window,
-container) vector of 373 numbers into a latent representation.
-
-\textbf{Then across containers.} Attention over every container alive in the same
-window, so that each container is represented \emph{in the context of what its
-neighbours were doing at that moment}. Container identity enters as a learned embedding
-of the service name, and we randomly drop that identity during training. Forcing the
-model not to rely on knowing which service it is looking at is what later allows the
-same model to run on an application whose service names it has never seen
-(Section~\ref{sec:rq5}).
-
-\textbf{Then across time.} Causal attention over a rolling window of recent history,
-per container, so the model conditions on a trend rather than on a single instant.
-
-Four prediction heads then forecast the next window: event counts per type, the
-duration histogram per family, call outcomes, and whether the container will still be
-present at all. Surprise is the summed negative log-likelihood across the four. The
-outcome head earns its place for the reason given above---a failing call still happens,
-so the counts barely move and only the return value does.
-
-Model capacity was chosen by validation loss alone, before any test-set number was
-looked at. Three configurations were trained under an identical budget; the largest
-(14.95M parameters) won monotonically (0.2353 against 0.2613 and 0.2978), and the
-architecture was then frozen. We state the protocol explicitly because selecting
-capacity on test performance would quietly contaminate every comparison that follows.
+Capacity was chosen on validation loss alone, before any test number was examined:
+three configurations under an identical budget, the largest (14.95M parameters) winning
+monotonically (0.2353 against 0.2613 and 0.2978), after which the architecture was
+frozen.
 
 \subsection{From Surprise to a Decision}
 \label{sec:trigger}
 
-Surprise is not something a controller can act on directly. Its scale differs between
-containers---a quiet database and a busy front end are not comparable---and no operator
-can be asked to reason about a raw log-likelihood. What an operator \emph{can} state is
-how often they are willing to be interrupted by a false alarm.
+Surprise is not directly actionable. Its scale differs between containers---a quiet
+database and a busy front end are not comparable---and no operator can be asked to
+reason about a log-likelihood. What an operator can state is how often they are willing
+to be interrupted by a false alarm.
 
-So we convert surprise into a \textbf{conformal $p$-value}~\cite{vovk2022algorithmic,angelopoulos2021gentle}. For
-each container we keep a reference set of its surprise values on fault-free windows the
-model never trained on. A new window's $p$-value is simply its rank in that set: the
-fraction of fault-free observations at least as surprising as this one. If only three
-in a thousand fault-free windows were ever this strange, the $p$-value is three in a
-thousand. This assumes nothing about how surprise is distributed, and it yields a
-calibrated probability per container by construction. The reference is built per
-container precisely because the scales differ; one global reference would spend the
-entire false-alarm budget on the noisiest service.
+So we convert surprise into a \textbf{conformal
+$p$-value}~\cite{vovk2022algorithmic,angelopoulos2021gentle}. For each container we keep
+a reference set of its surprise values on fault-free windows the model never trained on,
+and a new window's $p$-value is its rank in that set: if only three in a thousand
+fault-free windows were ever this strange, the $p$-value is three in a thousand. This
+assumes nothing about how surprise is distributed. The reference is per container
+because the scales differ---one global reference would spend the whole false-alarm
+budget on the noisiest service.
 
-One surprising 100\,ms window is weak evidence, so we accumulate rather than react. For
-each container we run a one-sided cumulative sum (CUSUM) over $-\log p$, escalating
-when it crosses a bound $h$:
+One surprising window is weak evidence, so we accumulate rather than react. For each
+container we run a one-sided cumulative sum over $-\log p$, escalating when it crosses a
+bound $h$:
 %
 \begin{equation}
 \label{eq:cusum}
@@ -568,84 +535,61 @@ g_t = \max\bigl(0,\; g_{t-1} - \log p_t - k\bigr), \qquad
 \text{escalate when } g_t > h .
 \end{equation}
 %
-Both parameters are calibrated on fault-free data rather than chosen by hand. The
-reference value $k$ has to sit above the typical fault-free surprise, or the sum
-drifts upward even when nothing is wrong; we set it at the fault-free mean plus 1.5
-standard deviations. The bound $h$ is then found by bisection, so that the measured
-rate of false escalations on fault-free windows matches a nominal $\alpha$ the operator
-picks.
+Both parameters are calibrated on fault-free data, not chosen by hand. The reference
+value $k$ must sit above typical fault-free surprise or the sum drifts upward when
+nothing is wrong; we set it at the fault-free mean plus 1.5 standard deviations. The
+bound $h$ is then found by bisection so the measured false-escalation rate matches a
+nominal $\alpha$. This replaces the hand-tuned detection thresholds of prior adaptive
+tracing~\cite{darvishi2026lmat} with an operator-facing guarantee, and it holds tightly:
+across all nine models we trained, the achieved false-escalation rate on held-out
+fault-free data lies between 0.0096 and 0.0098 against a nominal 0.01, independent of
+capacity and seed.
 
-This is what replaces the detection-score thresholds that prior adaptive tracing work
-tunes by hand, and it gives an operator-facing guarantee in their place. The
-calibration holds tightly in practice: across all nine models we trained---three
-capacities and three seeds, on two applications---the achieved false-escalation rate on
-held-out fault-free data lies between 0.0096 and 0.0098 against a nominal 0.01,
-independent of both capacity and seed.
-
-\subsection{Faults That Move Everything a Little}
+\subsubsection*{Faults that move everything a little}
 \label{sec:collective}
+The per-container test has a blind spot that follows from how it is built. A contended
+processor or saturated disk does not make one container dramatically unusual; it makes
+every container slightly unusual at once, so no individual sum crosses its bound and the
+controller stays quiet while the machine degrades. We therefore add a second test over
+the system as a whole, on the mean surprise across all live containers, calibrated by
+the same procedure at the same $\alpha$, and escalate when either fires. When it is the
+collective test that fired, the right diagnosis is ``the machine'' rather than ``a
+service'', so the controller escalates everywhere instead of scoping.
+Section~\ref{sec:rq3} shows this is necessary but not sufficient.
 
-The per-container test has a blind spot, and it follows directly from how it is built.
-A contended processor or a saturated disk does not make one container dramatically
-unusual. It makes every container slightly unusual at the same moment. No individual
-sum accumulates enough to cross its bound, and the controller stays quiet while the
-whole machine degrades.
-
-We therefore add a second test over the system as a whole, on the mean surprise across
-all containers alive in a window, calibrated by the same procedure at the same
-$\alpha$. The controller escalates when either test fires. When it is the collective
-test that fired---or when a large fraction of containers fire together---the right
-diagnosis is ``the machine'', not ``a service'', so the controller escalates
-everywhere rather than scoping to a subset. Section~\ref{sec:rq3} shows this is
-necessary but not sufficient: host-wide faults remain the weakest case we have.
-
-\subsection{Preserving the Point of Comparison}
+\subsubsection*{Preserving the point of comparison}
 \label{sec:baseline-sampling}
-
-The last component addresses a problem we did not anticipate, and report in
-Section~\ref{sec:rq1-finding}. A controller that escalates only during incidents keeps
-no high-fidelity record of normal operation---and so leaves the incident with nothing
-to be compared against.
-
-The remedy is simple and cheap. The controller records at its escalation fidelity on a
-fixed schedule, independently of any detection, so that the retained trace always
-contains fault-free samples recorded the same way the incident was. We sweep the duty
-cycle over $\{0, 2, 5, 10\}\%$. The schedule is deterministic rather than random, so
-samples are evenly spaced and an operator can reason about what is retained. These
-windows are bookkept separately from escalations, so a scheduled sample is never
-credited as a detection.
+One component remains, addressing a problem we did not anticipate and report in
+Section~\ref{sec:rq1-finding}: a controller that escalates only during incidents keeps
+no high-fidelity record of normal operation, leaving the incident with nothing to be
+compared against. The remedy is cheap---record at the escalation fidelity on a fixed
+schedule, independently of detection, so the retained trace always holds fault-free
+samples taken the same way the incident was. We sweep the duty cycle over
+$\{0, 2, 5, 10\}\%$, keep the schedule deterministic so samples are evenly spaced, and
+bookkeep these windows separately so a scheduled sample is never credited as a
+detection.
 
 \medskip
 \noindent
-That completes the controller: it can watch a cheap always-on stream, decide when and
-where to record more, and do so at a false-alarm rate an operator chooses. What we
-cannot yet do is say whether those decisions were any good. Comparing two tracing
-policies honestly means running them against the same incident---and a tracing policy
-changes what gets recorded, so no two live deployments can ever offer that.
+That completes the controller. What we cannot yet do is say whether its decisions were
+any good---because comparing two tracing policies means running them against the same
+incident, and a policy changes what gets recorded.
 
 % =====================================================================
 \section{The Replay Simulator}
 \label{sec:replay}
 
 Comparing tracing policies is harder than comparing detectors. A detector can be run
-twice on the same recording. A tracing policy \emph{changes what gets recorded}, so
-running policy~A and policy~B means running them during two different incidents---and
-no two production incidents are alike. Any measured difference is then confounded by
-whichever incident each policy happened to meet.
+twice on the same recording, but a tracing policy \emph{changes what gets recorded}, so
+running policy~A and policy~B means running them during two different incidents---and no
+two production incidents are alike. We therefore record each incident once at full
+fidelity and compute, after the fact, exactly what each policy \emph{would have}
+captured, which makes every policy here comparable on byte-for-byte identical incidents.
 
-Figure~\ref{fig:replay} sets out the arrangement. Our solution is to record each incident once at full fidelity and then compute, after
-the fact, exactly what each policy \emph{would have} captured. We call this replay. It
-makes every policy in this paper comparable on byte-for-byte identical incidents, which
-no live deployment can offer.
-
-\input{figures/fig1_replay}
-
-Replay is only worth trusting if it is exact rather than approximate, and the
-representation described in Section~\ref{sec:representation} is what makes exactness
-possible. For every 100\,ms window and every container we stored the \emph{count} of
-each event type that fired, over the complete event-type vocabulary. If we also know
-how many bytes one record of each type occupies on disk, then the cost of any subset of
-the trace is arithmetic over recorded data:
+Replay is only worth trusting if it is exact. Because the representation of
+Section~\ref{sec:representation} stores the \emph{count} of every event type in every
+(window, container) cell, the cost of any subset of the trace is arithmetic over
+recorded data:
 %
 \begin{equation}
 \label{eq:ledger}
@@ -653,121 +597,76 @@ the trace is arithmetic over recorded data:
 \sum_{(w,c)}\;\sum_{e \,\in\, \mathcal{E}_\pi(w,c)} n_{w,c,e} \cdot s_e ,
 \end{equation}
 %
-where $n_{w,c,e}$ is the recorded count of event type $e$ in window $w$ for container
-$c$, $s_e$ is that type's on-disk size, and $\mathcal{E}_\pi(w,c)$ is the set of event
-types policy $\pi$ would have had enabled at that moment. Nothing is sampled,
-extrapolated, or modelled away. The only quantity we must derive is $s_e$.
+where $n_{w,c,e}$ is the recorded count of event type $e$, $s_e$ is that type's on-disk
+size, and $\mathcal{E}_\pi(w,c)$ is the set of types $\pi$ would have had enabled.
+Nothing is sampled, extrapolated or modelled away; the only quantity we must derive is
+$s_e$.
 
-\subsection{Deriving the Byte Ledger}
+\subsection{The Byte Ledger}
 \label{sec:ledger}
 
-Kernel traces in this dataset are stored in the Common Trace Format
-(CTF)~\cite{diamon2024ctf2}, which separates a trace into data streams and a
-\emph{metadata} document declaring the exact binary layout of every record the tracer
-could emit. That declaration is what we need: it lets us compute $s_e$ analytically
-rather than measuring it.
+These traces are stored in the Common Trace Format~\cite{diamon2024ctf2}, which pairs
+the data streams with a \emph{metadata} document declaring the binary layout of every
+record class the tracer could emit, so $s_e$ can be computed analytically rather than
+measured: a fixed event header, a fixed common context carrying the identifiers attached
+to every event, and a payload whose declared field widths we sum. For 1334 of the 1564
+declared types this is exact. The remaining 230 contain a variable-length member, such
+as a filename, whose length the declaration does not fix; for those we assign a nominal
+width and declare it rather than silently guessing.
 
-Each record consists of three parts, and we size each from the metadata. The
-\emph{event header} carries the event type and a timestamp (6 bytes in the compact
-encoding these traces use). The \emph{common context} carries the fields the tracer was
-configured to attach to every event---here the process and thread identifiers, the
-process name, and six namespace identifiers---totalling a fixed 44 bytes. The
-\emph{payload} is specific to the event type, and we sum the declared width of its
-fields.
-
-For 1334 of the 1564 declared event types this yields an exact size. The remaining 230
-contain a variable-length member---a null-terminated string such as a filename, or a
-dynamically sized array---whose length is not knowable from the declaration. For these
-we assign a fixed nominal width and declare it, rather than silently guessing: a
-null-terminated string is charged 16 bytes and a dynamic array 32.
-
-\subsection{Validating the Ledger}
 \label{sec:ledger-validation}
+Those nominals are the only inexact part of the model, so we check it two ways. An
+\textbf{identity check}---replaying the policy that records everything must reproduce
+the trace we started from---holds exactly, at 100.0\% of bytes and events on every run;
+that validates the bookkeeping rather than the sizes, but it catches an off-by-one in
+the filtering logic. More importantly, we compare the analytic total against the bytes
+the tracer actually wrote to disk: across 40 runs the ledger \textbf{overestimates by
+3.80\% on average}, with a standard deviation of 0.33 points.
 
-Those 230 nominals are the only inexact part of the cost model, so the ledger must be
-checked against reality before any result rests on it. We apply two tests.
+That error is \emph{tight}---a 0.33-point spread across runs differing in event rate by
+more than a factor of two indicates a systematic offset rather than noise, as expected
+if the nominal widths are slightly generous---and consistently \emph{positive}, so every
+byte figure we report is a mild overestimate. Since what we care about is the
+\emph{ratio} between policies and the offset applies equally to all, it favours none.
 
-The first is an \textbf{identity check}. Replaying the policy that records everything
-must reproduce the trace we started from. It does, exactly: full-fidelity replay
-retains 100.0\% of bytes and 100.0\% of events on every run. This is a weaker test than
-it sounds---it validates the bookkeeping, not the sizes---but it is the test that
-catches an off-by-one in the filtering logic, and we ran it continuously during
-development.
-
-The second is the one that matters. We compare the analytic total from
-Equation~\ref{eq:ledger}, with every event type enabled, against the actual number of
-bytes the tracer wrote to disk for that run. Across 40 runs the ledger
-\textbf{overestimates by 3.80\% on average}, ranging from 3.33\% to 4.46\% with a
-standard deviation of 0.33 percentage points.
-
-Two things about that result are worth stating. First, the error is \emph{tight}: a
-0.33-point spread across runs that differ in event rate by more than a factor of two
-indicates a systematic offset rather than noise, which is what we would expect if the
-nominal widths are slightly generous and everything else is right. Second, the error is
-consistently \emph{positive}, so every byte figure we report is a mild overestimate of
-what a real tracer would write. Since the quantity we care about is the \emph{ratio}
-between policies, and the offset applies equally to all of them, it does not favour any
-policy over another.
-
-\subsection{What Replay Filters}
-\label{sec:replay-filters}
-
-Given a policy's decision for each window, replay applies five filters in sequence. The
-first three are direct consequences of Equation~\ref{eq:ledger}. The
-\emph{event-type mask} drops types the policy had disabled. The \emph{container scope}
-drops containers outside the policy's chosen subset, using the container attribution of
-Section~\ref{sec:representation}. The \emph{temporal gate} drops windows in which the
-policy was not recording at all.
-
-The fourth filter is retroactive capture, and it is the one that needs care. Real
-tracers can keep a \emph{ring buffer}---a fixed-size region of memory holding the most
-recent events, continuously overwritten---and dump it on demand. This lets a controller
-recover the seconds \emph{before} it decided to escalate, which matters because a
-controller necessarily decides after the fault has begun. When a policy escalates at
-window $t$ with a retroactive depth of $K$ seconds, replay marks the preceding $K$
-seconds as retained at full fidelity.
-
-\subsection{Why the Ring Buffer Must Be Modelled}
+\subsection{What Replay Computes}
 \label{sec:ringbuffer}
 
-Treating retroactive capture as free would make deep flushes look better than they can
-be, so the fifth filter is a model of the buffer itself. A buffer cannot return history
-it has already overwritten. The tracer in this dataset was configured with 32 sub-buffers
-of 8\,MiB per CPU across 12 CPUs---roughly 3\,GiB of recent history---and at the
-measured event rates that holds about 36 seconds. Replay therefore caps $K$ at the
-depth the buffer could actually have supplied at that moment's event rate, and reports
-how often the cap bound.
+Given a policy's decision for each window, replay applies five filters. Three follow
+directly from Equation~\ref{eq:ledger}: an event-type mask drops types the policy had
+disabled, a container scope drops containers outside its chosen subset, and a temporal
+gate drops windows in which it was not recording.
 
-This is not a hypothetical correction. At $K \le 2$\,s the buffer is never the
-limit. At $K = 5$\,s it binds on 0.49 escalations per run, and at $K = 10$\,s on 0.84
-per run---so the deepest configuration we evaluate is, in practice, frequently
-unable to deliver its nominal depth. Reporting $K=10$\,s results without this
-constraint would credit the controller with evidence no real tracer could have kept.
+The fourth is retroactive capture. A real tracer can hold a \emph{ring buffer}---a
+fixed-size region of memory keeping the most recent events, continuously
+overwritten---and dump it on demand, which lets a controller recover the seconds
+\emph{before} it escalated; that matters because a controller necessarily decides after
+the fault has begun. When a policy escalates at window $t$ with retroactive depth $K$,
+replay marks the preceding $K$ seconds as retained at full fidelity.
 
-One simplification remains, and it runs in the tracer's favour. We model the buffer as a
-single shared pool, whereas a real per-CPU buffer fills unevenly: one busy CPU can
-exhaust its share while others sit idle. The dataset's own collection notes record
-exactly this failure, with 27 million events lost on one application until the per-CPU
-allocation was tripled. Our model is therefore \emph{optimistic} about retroactive
-depth, and the true limit is at least as restrictive as what we report.
+The fifth filter exists because treating that capture as free would make deep flushes
+look better than they can be, since a buffer cannot return history it has already
+overwritten. The tracer here held roughly 3\,GiB of recent events, about 36 seconds at
+the measured rates, so replay caps $K$ at the depth the buffer could actually have
+supplied and reports how often the cap bound. This is not a hypothetical correction: at
+$K \le 2$\,s the buffer is never the limit, but at $K = 5$\,s it binds on 0.49
+escalations per run and at $K = 10$\,s on 0.84, so reporting the deepest setting without
+this constraint would credit the controller with evidence no real tracer could have
+kept. One simplification remains and it runs in the tracer's favour: we model the buffer
+as a single shared pool, whereas real per-CPU buffers fill unevenly, so our limits are
+\emph{optimistic} and the true constraint is at least as restrictive.
 
-\subsection{What Replay Produces}
-\label{sec:replay-output}
-
-For each (incident, policy) pair, replay emits the retained byte and event counts broken
-down by window, container and event type; the sequence of fidelity decisions, which we
-use for the qualitative behaviour figure in Section~\ref{sec:rq4}; and---critically---a
+Replay then emits, for each (incident, policy) pair, the retained byte and event counts
+by window, container and type, the sequence of fidelity decisions, and---critically---a
 retained measurement set \emph{in the same schema as the full one}. That last point is
-what lets the sufficiency instruments of Section~\ref{sec:sufficiency} be computed
-identically on full and retained traces, with no special-casing that could bias one
-against the other.
+what lets the sufficiency instruments be computed identically on full and retained
+traces, with no special-casing that could bias one against the other.
 
-% TODO: Figure 1 -- policy -> replay (5 filters) -> retained trace -> the two
-% sufficiency instruments. Should make the "same schema both sides" point visually.
-
-Replay gives us an instrument. What it does not give us is an incident to point it at,
-a set of policies to compare, or a reason to believe the measurement protocol is
-sound---which is what the next section establishes.
+\medskip
+\noindent
+Replay gives us an instrument. What it does not give us is an incident to point it at, a
+set of policies to compare, or a reason to believe the protocol is sound---which is what
+the next section establishes.
 
 % =====================================================================
 \section{Evaluation Setup}
@@ -776,135 +675,127 @@ sound---which is what the next section establishes.
 \subsection{Dataset}
 \label{sec:dataset}
 
-Evaluating a tracing controller requires incidents recorded at full fidelity, because
-replay can only remove detail that was captured. That requirement rules out every public microservice incident dataset we are aware
+Evaluating a tracing controller needs incidents recorded at full fidelity, because
+replay can only remove detail that was captured. That rules out every public
+microservice incident dataset we are aware
 of~\cite{pham2025rcaeval,zheng2024lemmarca,yu2023nezha,chen2025aiopslab,jha2025itbench}:
-they carry metrics, logs and application traces, but none carries a kernel layer, so
-none can exercise a kernel-level tracing controller at all. We therefore collected a
-corpus specifically for this work, with full kernel capture throughout; it is released
-with the paper (see Data Availability).
+they carry metrics, logs and application traces---RCAEval's largest dataset carries
+metrics alone---but none carries a kernel layer, so none can exercise a kernel-level
+controller at all. We therefore collected a corpus for
+this work, with full kernel capture throughout, released with the paper.
 
-Table~\ref{tab:dataset} lists the fault families used.
-The corpus contains 304 recorded incidents across two microservice applications: a
-14-service e-commerce benchmark and a 49-service train-booking system, both widely used
-in microservice research. Each incident is a 240-second run with a fixed internal
-structure: 60 seconds of normal operation, 120 seconds with a fault injected, then 60
-seconds of recovery. That structure matters for our purposes because it makes every run
-its own control---the fault-free baseline needed by
-Equation~\ref{eq:effect} comes from the same machine, the same workload and the same
-minute as the fault.
+It holds 304 recorded runs across two applications---a 14-service e-commerce benchmark
+and a 49-service train-booking system, both widely used in microservice research. Each
+run is 240 seconds with a fixed structure: 60 seconds of normal operation, 120 with a
+fault injected, then 60 of recovery. That structure makes every run its own control, so
+the fault-free baseline Equation~\ref{eq:effect} needs comes from the same machine, the
+same workload and the same minute as the fault.
 
-Tracing is continuous and complete throughout each run: every system call on entry and
-exit, plus twelve families of kernel tracepoints covering scheduling, block I/O,
-network, interrupts and power management. Every event carries the originating process
-and thread identifiers, the process name, and six namespace identifiers. A typical run
-produces 276 million events occupying 21\,GB. Of the 304 runs, 303 recorded without
-losing a single event; the one exception discarded 0.25\% and we retain it.
-
-Each incident ships with ground truth recording what was injected, the exact
-injection and removal timestamps, and the container targeted. Faults span resource
-exhaustion, per-service resource caps, network degradation, dependency failures, lock
-and deadlock conditions, connection-pool and file-descriptor exhaustion, and others.
+Tracing is continuous and complete: every system call on entry and exit, plus twelve
+families of kernel tracepoints covering scheduling, block I/O, network, interrupts and
+power management. Every event carries the originating process and thread identifiers,
+the process name, and six namespace identifiers. A typical run produces 314 million
+events occupying 24\,GB. Of the 304 runs, 303 recorded without losing a single event;
+the one exception discarded 0.25\% and we retain it. Each run ships with ground truth:
+what was injected, the exact injection and removal timestamps, and the container
+targeted.
 
 \input{tables/tab_dataset}
-\subsubsection*{An exclusion we make explicit}
-We exclude five families of injected application-source defects from all results, and
-state the reason because it is a limitation of the available data rather than a choice
-of convenience. The dataset's own verification measurements show that for three of
-those five, the injection and recovery periods are statistically indistinguishable: the
-defect was present in the code but did not measurably change the system's behaviour.
-Including runs in which no fault effect occurred would measure our controller's response
-to an absence. The remaining two are visible but are intra-container event-loop
-stalls, which Section~\ref{sec:rq3} identifies as outside what per-container sensing can
-target; retaining two of five would bias the group rather than represent it.
 
-After this exclusion the evaluation covers \textbf{134 incidents across 22 families} on
-the smaller application and \textbf{124 incidents across 20 families} on the larger,
-plus 20 fault-free runs used to measure false escalation. Roughly half of the
-remaining incidents are host-scope---the fault degrades the whole machine rather than
-one service---which is the case our approach handles worst, so the split does not favour
-us.
+Table~\ref{tab:dataset} lists the 258 incidents we evaluate on. The remaining runs are
+fault-free, used only for calibration and for measuring false escalation, together with
+five families of injected application-source defects that we exclude throughout. That
+exclusion is a limitation of the data rather than a convenience: the dataset's own
+verification shows that for three of the five, the injection and recovery periods are
+statistically indistinguishable---the defect was in the code but did not measurably
+change behaviour---and including runs where no fault effect occurred would measure our
+controller's response to an absence. The other two are intra-container event-loop
+stalls, which Section~\ref{sec:rq3} identifies as outside what per-container sensing can
+target; keeping two of five would bias the group rather than represent it. Roughly half
+of what remains is host-scope, the case our approach handles worst, so the split does
+not favour us.
 
 \subsection{Protocol}
 \label{sec:protocol}
 
-\subsubsection*{Splits}
-The model trains only on fault-free windows, so the split is over runs rather than
-windows. Training uses the fault-free phases of runs in the training fold. Calibration
-uses the fault-free phases of a disjoint set of held-out runs, and supplies both the
-conformal references and the CUSUM parameters. Testing uses the injection and recovery
-phases of runs held out from both, plus whole fault-free runs for measuring false
-escalation. No run contributes to more than one of the three.
+The model trains only on fault-free windows, so splits are over runs, not windows.
+Training uses the fault-free phases of runs in the training fold; calibration uses the
+fault-free phases of a disjoint held-out set, supplying both the conformal references
+and the CUSUM parameters; testing uses the injection and recovery phases of runs held
+out from both, plus whole fault-free runs for measuring false escalation. No run
+contributes to more than one. Folds are a stratified five-way partition within each
+family, so every family appears in every fold, and we report means over three seeds with
+the standard deviation across seeds.
 
-Folds are assigned by stratified five-way partition within each family, so each family
-is represented in every fold. We report means over three seeds with the standard
-deviation across seeds.
-
-One property of our seeding is worth stating because it makes our error bars
-conservative rather than optimistic: the seed controls both model initialisation
-\emph{and} the fold assignment. The spread we report therefore includes variation from
-which runs happened to be held out, not only from training randomness. Fixing the split
-and varying only initialisation would produce tighter intervals that understate the
-uncertainty a practitioner faces.
-
-\subsubsection*{Model selection}
-Capacity was chosen by validation loss before any test-set measurement was examined.
-Three configurations were trained under identical budgets and compared on the
-calibration runs only; the largest won monotonically and was then frozen for all
-subsequent experiments.
-
-\input{tables/tab_capacity}
-Table~\ref{tab:capacity} reports that comparison.
-We report this table because the alternative---selecting capacity after seeing test
-results---would contaminate every comparison in Section~\ref{sec:results}, and a reader
-has no way to verify from the outside that we did not. The table contains no test-set
-quantity.
+Capacity was chosen on validation loss before any test measurement was examined, and
+frozen thereafter---three configurations under an identical budget, compared on the
+calibration runs only, the largest winning monotonically
+(Section~\ref{sec:model}). The full comparison is in the replication package; it
+contains no test-set quantity. We state the protocol explicitly because selecting
+capacity after seeing test results would contaminate every comparison in
+Section~\ref{sec:results}, and a reader has no way to verify from the outside that we
+did not.
 
 \subsection{Baselines}
 \label{sec:baselines}
 
-We compare against seven alternatives, each given a byte-budget control so that
-comparisons can be made at matched cost rather than at whichever cost each baseline
-happens to produce.
+We compare against seven alternatives, each given a byte-budget control so comparisons
+can be made at matched cost.
 
-\textbf{Full fidelity} records everything, bounding both cost and retention.
-\textbf{Sensing tier only} records just the always-on stream, bounding the other end.
-\textbf{Periodic} and \textbf{random} sampling escalate on a fixed schedule or at
-random, with the duty cycle as their budget control; they represent the common practice
-of simply recording less, and they establish what a policy achieves with no ability to
-discriminate.
+\textbf{Full fidelity} records everything and \textbf{sensing tier only} records just
+the always-on stream, bounding the two ends. \textbf{Periodic} and \textbf{random}
+sampling escalate on a fixed schedule or at random, with the duty cycle as their budget
+control; they represent the common practice of simply recording less, and establish what
+a policy achieves with no ability to discriminate.
 
-\textbf{Metric-triggered escalation} is the strategy production systems actually use:
-watch the metrics pipeline and raise tracing detail when something looks wrong. We
-implement it against the same metric data an operator would have---around 440 exported
-series per run at 5-second resolution---reduce them to a single deviation score per
-sample, and threshold that score at the $(1-\alpha)$ quantile of the run's own
-fault-free period. It receives exactly the calibration protocol our controller
-receives, at the same $\alpha$. We retain its 5-second sampling interval, which is a
-genuine handicap relative to our 100\,ms decisions, because that is the real resolution
-of such a pipeline.
+\textbf{Metric-triggered escalation} is what production systems actually do: watch the
+metrics pipeline and raise detail when something looks wrong. We implement it against
+the same metric data an operator would have---around 440 exported series per run at
+5-second resolution---reduce them to one deviation score per sample, and threshold it at
+the $(1-\alpha)$ quantile of the run's own fault-free period, under exactly the
+calibration protocol our controller receives. We keep its 5-second interval, a genuine
+handicap against our 100\,ms decisions, because that is the real resolution of such a
+pipeline.
 
-\textbf{Prior language-model-based adaptive tracing}~\cite{darvishi2026lmat} is the closest
-existing approach and our most important comparison. It models kernel event sequences
-and durations, scores a window by normalised prediction error, and escalates globally
-when that score crosses a threshold. We reimplement it faithfully, including its linger
-behaviour, and give it the same calibration treatment, so the comparison isolates the
-difference that matters: it produces one global verdict, whereas our controller decides
-per container.
+\textbf{Prior language-model-based adaptive tracing}~\cite{darvishi2026lmat} is the
+closest existing approach and our most important comparison. It models kernel event
+sequences and durations, scores a window by normalised prediction error, and escalates
+globally when that score crosses a threshold. We reimplement it faithfully, including
+its linger behaviour, and give it the same calibration, so the comparison isolates the
+difference that matters: one global verdict against a per-container decision.
 
 \textbf{Oracle} is told the injection window and target container from ground truth. It
-is not implementable and serves to bound what perfect triggering achieves---a role it
-turns out to play in an unexpected way (Section~\ref{sec:rq1-finding}).
+is not implementable and bounds what perfect triggering achieves---a role it plays in an
+unexpected way (Section~\ref{sec:rq1-finding}).
 
-\subsubsection*{Matching budgets, and one baseline that resists it}
-Comparing policies at different byte costs is not informative, so each baseline is
-swept over its budget control and compared at the nearest matching cost. One baseline
-resists this. Sweeping the metric trigger's sensitivity across two orders of magnitude
-($\alpha$ from 0.0005 to 0.05) moves its byte cost by 0.9 percentage points, from
-77.1\% to 78.0\%. It has no cheap operating point, because a global on/off decision with
-no container scope records everything whenever it fires. We therefore report it at its
-natural cost and exclude it from matched-budget verdicts, noting where its advantage
-comes from spending more.
+One baseline resists budget matching. Sweeping the metric trigger's sensitivity across
+two orders of magnitude ($\alpha$ from 0.0005 to 0.05) moves its byte cost by 0.9
+percentage points, from 77.1\% to 78.0\%: it has no cheap operating point, because a
+global on/off decision with no container scope records everything whenever it fires. We
+report it at its natural cost, exclude it from matched-budget verdicts, and note where
+its advantage comes from spending more.
+
+\subsection{Use of AI Tools}
+\label{sec:ai-tools}
+
+% REQUIRED by the FSE 2027 CFP, which adopts the ACM Policy on Authorship and the Use
+% of Generative AI Tools: research uses (coding, analysis, validating results) must be
+% described in the methods section. Writing assistance is explicitly exempt and is not
+% claimed here either way.
+A large-language-model coding assistant was used to implement software for this study:
+the trace extractor, the replay simulator and its byte ledger, the controller's model
+and training loop, and the analysis scripts that generate every table and figure. It was
+also used to review that code, which is how several defects reported here were
+found---including the fault-injector leak of Section~\ref{sec:hazard} and an error in
+the byte accounting corrected before the ledger validation of
+Section~\ref{sec:ledger-validation}.
+
+Experimental design was not delegated. The research questions, the sufficiency criterion
+and its threshold, the mechanism grouping, the capacity-selection protocol, and the
+exclusion of the application-source defect families were decided by the authors and
+fixed before the corresponding results were examined. Every number reported here is
+regenerated from the released data by the released scripts, so the results can be
+checked independently of how that code was produced.
 
 % =====================================================================
 \section{Results}
@@ -913,96 +804,68 @@ comes from spending more.
 \subsection{RQ1: What does it cost to keep an incident diagnosable?}
 \label{sec:rq1}
 
-Table~\ref{tab:headline} gives the central result for both applications. Every figure
-is a mean over three seeds with the standard deviation across seeds; we never report
-the best seed. Figure~\ref{fig:pareto} plots the same policies against what they
-spend, which makes visible something a table ordered by policy cannot: no single
-outcome orders them the way an operator would.
+Table~\ref{tab:headline} gives the central result for both applications. Every figure is
+a mean over three seeds with the standard deviation across seeds; we never report the
+best seed.
 
 \input{tables/tab_headline}
-\input{figures/fig3_pareto}
+
 Three things in that table matter more than the policy ordering.
 
 \textbf{Fixed sampling is a poor way to spend a byte budget.} On the smaller
 application, recording one window in four retains 38.3\% of the events inside fault
-windows and leaves 5.2\% of incidents diagnosable, for 40.0\% of the full byte cost.
-Our controller spends essentially the same budget---40.7\%---and retains 56.7\% of
-fault events with 36.5\% of incidents diagnosable. The comparison is stark because a
-fixed schedule has no way to concentrate its spending where the evidence is.
+windows and leaves 5.2\% of incidents diagnosable, for 40.0\% of the full byte cost. Our
+controller spends essentially the same budget---40.7\%---and retains 56.7\% of fault
+events with 36.5\% of incidents diagnosable. A fixed schedule has no way to concentrate
+spending where the evidence is.
 
 \textbf{The always-on sensing tier is not free, and its cost depends on the
 application.} Running only the cheap tier costs 19.9\% of full-fidelity bytes on the
-14-service application but 4.9\% on the 49-service one. The tier records
-scheduler activity, which scales with CPU count rather than with service count, so
-spreading the same work across more containers dilutes its relative cost. An operator
-sizing an adaptive tracer cannot assume the floor is negligible.
+14-service application but 4.9\% on the 49-service one. The tier records scheduler
+activity, which scales with CPU count rather than service count, so spreading the same
+work across more containers dilutes its relative cost. An operator sizing an adaptive
+tracer cannot assume the floor is negligible.
 
-\textbf{Diagnosability is low everywhere, including at full fidelity.} Unrestricted
-full-fidelity tracing---which by definition discards nothing---leaves 75.0\% of
-incidents diagnosable on the smaller application and 54.4\% on the larger. Our best
-configuration reaches 44.8\% and 32.2\%. We return to this in
-Section~\ref{sec:discussion}, because it is the result that most changes how the
-problem should be understood: keeping a trace diagnosable is harder than keeping it
-small.
-
-Note also that full-fidelity tracing has the \emph{worst} targeting efficiency of any
-policy (44.1\% and 48.1\%, essentially the no-decision floor established in
-Section~\ref{sec:targeting}). This is not a defect of the measure but its definition
-working correctly: a policy that records everything spends in proportion to elapsed
-time and cannot, even in principle, aim.
+\textbf{Diagnosability is low everywhere, including at full fidelity}---low enough that
+it changes how the problem should be understood, and we take it up in
+Section~\ref{sec:negative-diagnosable}.
 
 \subsection{Adaptive tracing destroys its own point of comparison}
 \label{sec:rq1-finding}
 
-The most consequential result in this paper came from a policy we included only as an
-upper bound.
+The most consequential result here came from \textsc{Oracle}, the bound described in
+Section~\ref{sec:baselines}: told the exact fault window and container in advance, it
+escalates over precisely that window and nothing else. It retains \textbf{100\% of the
+events inside the fault window} and leaves \textbf{0\% of incidents diagnosable}---not a
+low percentage, but zero, on every run of both applications.
 
-The \textsc{Oracle} policy is told, in advance, the exact window during which each
-fault was active and the exact container responsible. It escalates over precisely that
-window and nothing else. It is not implementable---it uses ground truth---and exists
-only to bound what perfect triggering could achieve.
+The cause is structural rather than incidental. Diagnosis compares a fault period
+against normal operation (Section~\ref{sec:sufficiency}). \textsc{Oracle} records at
+high fidelity only during faults, so the only normal-operation data it keeps comes from
+the cheap sensing tier. The two periods are not comparable: the difference between them
+is dominated by the change in what was being recorded, not by any change in the system.
+It holds a perfect record of the incident and nothing to contrast it with.
 
-It retains \textbf{100\% of the events inside the fault window}. It leaves
-\textbf{0\% of incidents diagnosable}. Not a low percentage: zero, on every run of
-both applications.
-
-The cause is the fidelity-matching requirement of
-Section~\ref{sec:sufficiency}, and it is structural rather than incidental. Diagnosis
-compares a fault period against normal operation. \textsc{Oracle} records at high
-fidelity only during faults, so the only normal-operation data it retains is from the
-cheap sensing tier. The two periods are therefore not comparable: the difference
-between them is dominated by the change in what was being recorded, not by any change
-in the system's behaviour. \textsc{Oracle} ends up holding a perfect record of the
-incident and nothing to contrast it with.
-
-
-\input{figures/fig2_duty}
-Figure~\ref{fig:duty} shows the remedy and its price.
 Adding scheduled full-fidelity sampling at a 5\% duty cycle takes \textsc{Oracle} from
-0\% to \textbf{41.7\%} diagnosable, at a cost of 2.4 percentage points of bytes
-(37.3\% to 39.7\%). The fix is cheap because full fidelity for one window in twenty
-costs about one twentieth of full-fidelity bytes.
+0\% to \textbf{41.7\%} diagnosable, for 2.4 percentage points of bytes. The fix is cheap
+because full fidelity for one window in twenty costs about one twentieth of
+full-fidelity bytes.
 
 \input{figures/fig4_timeline}
 
 \subsubsection*{Why our controller was already partly protected}
-Figure~\ref{fig:timeline} shows what this looks like on a single run.
 The same remedy barely moves our own controller: diagnosability goes from 45.8\% to
-44.8\%, a change well inside the seed-to-seed spread of $\pm5.3$. The explanation is
-instructive. \textsc{Oracle} escalates 0.9 times per run---once, exactly over the
-fault. Our controller escalates 7.2 times per run, and the extra escalations are false
-alarms during fault-free periods. Those false alarms leave behind 5406 fidelity-matched
+44.8\%, well inside the seed-to-seed spread of $\pm5.3$. The explanation is instructive.
+\textsc{Oracle} escalates 0.9 times per run---once, exactly over the fault. Ours
+escalates 7.2 times, and the extra escalations are false alarms during fault-free
+periods, visible in Figure~\ref{fig:timeline}. They leave behind 5406 fidelity-matched
 fault-free measurement rows per run, against \textsc{Oracle}'s zero.
 
-In other words, our controller was accidentally insured against this failure mode by
-being imperfect. A controller that became \emph{better} at suppressing false alarms
-would, without scheduled sampling, become worse at leaving a diagnosable trace. We
-think this is the sharpest form of the finding: the property is not a side effect of
-weak detection but a direct consequence of conditioning what you record on what you
-detect.
-
-% TODO: Figure 2 -- diagnosability vs baseline duty cycle, with ORACLE and ours as two
-% lines. ORACLE rises 0 -> 41.7; ours is flat near 45. The crossing is the point.
+Our controller was accidentally insured against this failure by being imperfect. A
+controller that became \emph{better} at suppressing false alarms would, without
+scheduled sampling, become worse at leaving a diagnosable trace. That is the sharpest
+form of the finding: the property is not a side effect of weak detection but a direct
+consequence of conditioning what you record on what you detect.
 
 \begin{finding}
 \textbf{Finding 1.} A controller that escalates only during incidents destroys its own
@@ -1015,71 +878,56 @@ is therefore not an optimisation but a correctness requirement.
 \subsection{RQ2: Does kernel-level control aim better per byte?}
 \label{sec:rq2}
 
-We report this result in two parts, because the two parts point in different
-directions.
+Two parts, pointing in different directions.
 
-\textbf{Against metric-triggered escalation, the cost advantage is large.} On the
-smaller application our controller reaches 61.5\% targeting efficiency while spending
-40.7\% of full-fidelity bytes; escalating on metric alerts reaches 57.0\% while
-spending 78.1\%. Slightly better aim for roughly half the bytes. On the larger
-application the pattern repeats with the sign of the aim comparison reversed: 55.0\%
-targeting at 25.0\% of bytes against 60.3\% at 77.0\%, so somewhat worse aim at
-\emph{one third} of the cost. In both cases the controller delivers substantially more
-diagnosable incidents than the metric trigger does (44.8\% versus 32.3\%; 32.2\% versus
+\textbf{Against metric-triggered escalation the cost advantage is large.} On the smaller
+application our controller reaches 61.5\% targeting while spending 40.7\% of
+full-fidelity bytes; escalating on metric alerts reaches 57.0\% while spending 78.1\%.
+Slightly better aim for roughly half the bytes. On the larger application the aim
+comparison reverses---55.0\% targeting at 25.0\% of bytes against 60.3\% at
+77.0\%---so somewhat worse aim at one third of the cost. In both cases the controller
+leaves substantially more incidents diagnosable (44.8\% against 32.3\%; 32.2\% against
 13.3\%).
 
-The reason the metric trigger is expensive is structural, and worth stating because it
-generalises. Metric-based escalation observes aggregate time series and produces a
-single global verdict; it has no notion of \emph{which} service is implicated, so when
-it fires it must record everything. We confirmed this is not a tuning artefact by
-sweeping its sensitivity over two orders of magnitude: from $\alpha = 0.0005$ to
-$\alpha = 0.05$ its byte cost moves by 0.9 percentage points (77.1\% to 78.0\%). It has
-no cheap operating point to find.
+Why the metric trigger is expensive generalises beyond this dataset. It observes
+aggregate time series and produces one global verdict, with no notion of \emph{which}
+service is implicated, so when it fires it must record everything. Sweeping its
+sensitivity over two orders of magnitude moves its byte cost by 0.9 percentage points:
+there is no cheap operating point to find.
 
-\textbf{Against the closest prior work, the advantage is cost alone.} At a matched byte
-budget our controller and the prior language-model-based approach~\cite{darvishi2026lmat} are
-inside each other's seed-to-seed variation on every measure we report. On the smaller
-application, at 50.3\% versus 54.4\% of bytes: targeting 55.8\% ($\pm1.8$) against
-56.5\% ($\pm1.0$), fault events 67.6\% against 67.8\%, diagnosability 44.8\%
-($\pm5.3$) against 46.9\% ($\pm2.6$). None of these differences is meaningful at three
-seeds.
-
-Our controller does reach a cheaper operating point---61.5\% targeting at 40.7\% of
-bytes, where the prior approach needs 54.4\% to reach 56.5\%---and on the larger
-application it dominates at every budget we measured. But we state plainly that we do
-not demonstrate better control quality at equal cost against that baseline, and we
-report the matched-budget comparison rather than selecting the budget at which our
-numbers look best.
-
-% TODO: Figure 3 -- targeting vs bytes, Pareto frontier, both applications as panels.
-% Show the seed spread as error bars so the LMAT tie is visually honest.
+\textbf{Against the closest prior work the advantage is cost alone.} At a matched byte
+budget our controller and the prior language-model-based
+approach~\cite{darvishi2026lmat} are inside each other's seed-to-seed variation on every
+measure: at 50.3\% against 54.4\% of bytes, targeting 55.8\% ($\pm1.8$) against 56.5\%
+($\pm1.0$), fault events 67.6\% against 67.8\%, diagnosability 44.8\% ($\pm5.3$) against
+46.9\% ($\pm2.6$). None of those differences is meaningful at three seeds. We do reach a
+cheaper operating point, and on the larger application we dominate at every budget
+measured---but we state plainly that we do not demonstrate better control quality at
+equal cost, and we report the matched-budget comparison rather than the budget at which
+our numbers look best.
 
 \subsection{RQ3: Which fault mechanisms can it target?}
 \label{sec:rq3}
 
-The aggregate comparison hides a strong and predictable structure
-(Table~\ref{tab:mechanism}). Grouping fault
-families by \emph{mechanism}---what the fault does to the kernel, declared before
-examining the results---separates the cases cleanly.
+The aggregate comparison hides a strong and predictable structure. Grouping families by
+\emph{mechanism}---what the fault does to the kernel, declared before results were
+examined---separates the cases cleanly. Budget-matched group figures are in the
+replication package; the pattern is what matters here.
 
-\input{tables/tab_mechanism}
 Where the controller is strongest, the fault \emph{relocates} abnormal behaviour to a
-particular container. A memory limit throttling one service is our single best family
-(80.7\% targeting against 66.4\% for the prior approach). Network and dependency
-faults on the larger application---a timing-out dependency, an exhausted connection
-pool, a saturated message queue---give a 9.4-point advantage as a group, which is the
-clearest win we measure anywhere.
+particular container. A memory limit throttling one service is our best family (80.7\%
+targeting against 66.4\% for the prior approach). Network and dependency faults on the
+larger application---a timing-out dependency, an exhausted connection pool, a saturated
+queue---give a 9.4-point group advantage, the clearest win we measure.
 
-Where it is weakest, the fault does not relocate anything. Host-wide resource
-exhaustion degrades every container at once; our worst case is a co-tenant CPU
-contention fault at 36.5\% against 48.3\%. A per-container test has nothing to
-discriminate, and while the collective trigger of Section~\ref{sec:collective} recovers
-some of this, it does not close the gap.
-
-The same boundary explains a result we initially read as a defect. Faults internal to a
-single container---a thread stalling an event loop, a lock held across I/O---are not
-targeted well either, because the container that misbehaves is the same container that
-was already busy. Nothing moves between containers for the model to notice.
+Where it is weakest, nothing relocates. Host-wide exhaustion degrades every container at
+once, and our worst case is co-tenant CPU contention at 36.5\% against 48.3\%. A
+per-container test has nothing to discriminate, and the collective trigger of
+Section~\ref{sec:collective} recovers only some of it. The same boundary explains a
+result we first read as a defect: faults internal to one container---a thread stalling
+an event loop, a lock held across I/O---are not targeted well either, because the
+container that misbehaves is the one that was already busy. Nothing moves for the model
+to notice.
 
 \begin{finding}
 \textbf{Finding 2.} Per-container kernel sensing targets faults that relocate
@@ -1091,74 +939,52 @@ mechanism and was not changed by increasing model capacity sevenfold.
 \subsection{RQ4: What do the controller's knobs cost?}
 \label{sec:rq4}
 
-Three configuration parameters remain (Table~\ref{tab:knobs}), and each turns out to
-behave in a way an operator would not guess.
+Each of the three remaining parameters behaves in a way an operator would not guess, and
+each resolves into a setting we would ship. Full sweeps are in the replication package.
 
-\subsubsection*{The sensing tier is a cost knob, not an accuracy knob}
-Varying the always-on tier from scheduler-switches-only to one including file and lock
-operations moves the always-on floor from 11.0\% to 50.2\% of full-fidelity bytes---a
-factor of 4.6. Targeting efficiency over the same range moves from 55.6\% to 55.9\%:
-essentially not at all.
+\textbf{The sensing tier is a cost knob, not an accuracy knob.} Across a 4.6-fold range
+of always-on cost---11.0\% to 50.2\% of full-fidelity bytes---targeting moves from
+55.6\% to 55.9\%, which is to say not at all. Diagnosability does improve with a richer
+tier, but by retaining more evidence everywhere rather than by deciding better. Choose
+the tier on budget alone.
 
-\input{tables/tab_knobs}
-This is a useful negative dependence: the controller's ability to aim does not depend
-on how rich its input stream is, so the tier can be chosen on budget alone. What
-\emph{does} improve with a richer tier is diagnosability---45.8\% at the two cheapest
-tiers, rising to 66.7\% and 71.9\% at the two richest---but that is because a richer
-tier retains more evidence everywhere, not because the controller makes better
-decisions.
+\textbf{Retroactive capture buys evidence and costs aim.} Deepening the flush from 0 to
+10 seconds raises diagnosability from 36.5\% to 53.1\% while targeting falls from 61.5\%
+to 48.8\%: a deeper flush necessarily records time before anything was wrong, poorly
+targeted by definition but containing the fault's onset. The ring-buffer model of
+Section~\ref{sec:ringbuffer} settles the trade. Up to $K = 2$\,s the buffer always holds
+the requested history; at $K = 10$\,s it fails on 0.84 escalations per run, so the
+deepest setting cannot deliver its nominal depth roughly once per incident while costing
+18.6 more points of bytes for 7.3 more points of diagnosability. Configure $K = 2$\,s.
 
-\subsubsection*{Retroactive capture buys evidence and costs aim}
-Deepening the retroactive flush from 0 to 10 seconds raises fault-event retention from
-56.7\% to 76.9\% and diagnosability from 36.5\% to 53.1\%, while targeting efficiency
-falls from 61.5\% to 48.8\% and bytes rise from 40.7\% to 67.1\%. The trade is
-intelligible: a deeper flush necessarily records time before anything was wrong, which
-is by definition poorly targeted, but which contains the fault's onset.
+\textbf{Hysteresis pays for itself.} Recording for 2 seconds after the signal clears
+costs \emph{fewer} bytes (48.5\%) than not lingering at all (57.3\%), while improving
+targeting. Without linger the controller oscillates---58.0 fidelity transitions per run
+against 32.9---and every re-escalation triggers a fresh retroactive flush of seconds
+already recorded. Suppressing chatter is usually a stability concern; here it is also
+cheaper.
 
-
-The ring-buffer model of Section~\ref{sec:ringbuffer} sharpens this into a practical
-recommendation. Up to $K = 2$\,s the buffer always holds the requested history. At
-$K = 5$\,s it fails to on 0.49 escalations per run, and at $K = 10$\,s on 0.84 per
-run. The deepest setting is therefore unable to deliver its nominal depth roughly once
-per incident, while costing 18.6 more percentage points of bytes than $K = 2$\,s for 7.3
-more points of diagnosability. We would configure $K = 2$\,s.
-
-\subsubsection*{Hysteresis pays for itself}
-The linger parameter behaves non-monotonically in cost, which we did not expect.
-Recording for 2 seconds after the escalation signal clears costs \emph{fewer} bytes
-(48.5\%) than not lingering at all (57.3\%), while also improving targeting (55.6\%
-against 51.8\%).
-
-
-The mechanism is the interaction with retroactive capture. Without linger the
-controller oscillates---58.0 fidelity transitions per run---and every re-escalation
-triggers a fresh retroactive flush of the preceding seconds, much of which was already
-recorded. Lingering suppresses the oscillation (32.9 transitions) and with it the
-redundant flushes. Suppressing chatter is usually framed as a stability concern; here it
-is also the cheaper option.
+A fourth setting is not a knob but a requirement, and we repeat it because an operator
+would otherwise treat it as optional: spend 5\% of the budget on scheduled full-fidelity
+samples, never conditional on detection (Section~\ref{sec:rq1-finding}).
 
 \subsection{RQ5: Does it transfer to an unseen application?}
 \label{sec:rq5}
 
-Finally we test whether a controller trained on one application can be deployed on
-another. We take the model trained on the 14-service application, do not retrain or
-fine-tune it, and apply it to all 134 incidents from the 49-service application. The
-container-identity embeddings are set to unknown, because the service names genuinely
-are unseen---this is what the identity dropout of Section~\ref{sec:model} was for. The
-conformal references are rebuilt from the target application's own fault-free windows,
-which is the one thing an operator deploying to a new system would have.
-
-It transfers, and it degrades. Targeting efficiency is 57.7\% against a no-decision
-floor of 48.4\% for that application, so the controller is still making useful
-decisions, and it still beats the prior approach's 51.2\%. But it becomes markedly more
-conservative: it spends 10.7\% of full-fidelity bytes where a natively trained model
-spends 25.0\%, and retains 14.6\% of fault events where the native model retains
-38.6\%. An unfamiliar application looks less surprising to it, so it escalates less.
-
-Both halves of that are the result. The approach does not require per-application
-retraining to function, which is the practical claim; but a model trained in place
-recovers more than twice as much of the incident, which is the honest qualification.
-This experiment uses a single seed and we label it as such.
+Finally, whether a controller trained on one application can be deployed on another. We
+apply the model trained on the 14-service application, without retraining, to all 134
+incidents of the 49-service one, setting container-identity embeddings to unknown
+because the service names genuinely are unseen---this is what the identity dropout of
+Section~\ref{sec:model} was for---and rebuilding the conformal references from the
+target's own fault-free windows, the one thing an operator deploying to a new system
+would have. It transfers, and it degrades. Targeting is 57.7\% against a no-decision
+floor of 48.4\%, still beating the prior approach's 51.2\%, so the controller is making
+useful decisions; but it becomes markedly more conservative, spending 10.7\% of
+full-fidelity bytes where a natively trained model spends 25.0\% and retaining 14.6\% of
+fault events against 38.6\%, because an unfamiliar application looks less surprising to
+it. Both halves are the result---no per-application retraining is needed to function,
+but a model trained in place recovers more than twice as much of the incident. This
+experiment uses a single seed and we label it as such.
 
 % =====================================================================
 \section{Discussion}
@@ -1167,315 +993,181 @@ This experiment uses a single seed and we label it as such.
 \subsection{An Evaluation Hazard for Fault-Injection Datasets}
 \label{sec:hazard}
 
-We begin with a methodological problem we created for ourselves, because it very nearly
-produced a strong result that was not real, and because it applies to any dataset
-constructed the way this one is.
+We begin with a problem we created for ourselves, because it nearly produced a strong
+result that was not real, and because it applies to any dataset built the way this one
+is.
 
-Most faults in this dataset are injected from a dedicated container. CPU exhaustion is
-produced by running a load generator in a container named for that purpose; the same
-holds for memory pressure, lock contention, process-table exhaustion, and eight other
-families. Reading the ground-truth records across all families, twelve inject from a
-purpose-built sidecar and only three target an actual application service.
+Of the families we use, twelve inject the fault from a purpose-built sidecar---a load
+generator in a container named for the purpose---and only three target a real
+application service. That sidecar is trivially detectable, and for the worst possible
+reason: it does not exist during the fault-free period but appears the instant the fault
+begins, so a model of normal behaviour finds it immediately, a container never seen
+before being maximally surprising by construction. Before we accounted for this, our
+surprise score for the injector saturated while the services it was actually degrading
+sat in their normal range: targeting read about 19 percentage points too high and
+detection latency read 0.3\,s, an excellent-looking result that was the apparatus
+leaking the answer.
 
-That sidecar is trivially detectable, and for the worst possible reason: it does not
-exist during the fault-free period. It appears the instant the fault begins. A density
-model of normal behaviour finds it immediately, because a container that has never been
-seen before is maximally surprising by construction.
+We therefore blind the controller to any container that cannot be identified as a real
+application service or a known observability sidecar---rather than the simpler
+``exclude containers absent from the baseline'', because one fault family works by
+restarting a service, and those restarts are the fault's signature, not an artefact.
 
-The effect on our measurements was large. Before accounting for it, our controller's
-surprise for the injector container saturated at the maximum the conformal reference
-can express, while the application services it was actually degrading sat near their
-normal range. Targeting efficiency read approximately 19 percentage points higher than
-it should, and detection latency read 0.3\,s---which looked like an excellent result and
-was in fact the experimental apparatus leaking the answer.
-
-Our remedy is to blind the controller to any container that cannot be identified as a
-genuine application service or a known observability sidecar: those that remain
-unresolved after the attribution procedure of Section~\ref{sec:representation} are
-excluded from its input. We chose this rule rather than excluding containers absent from
-the baseline, because one fault family in this dataset works precisely by restarting a
-service, which also creates containers mid-run---and those restarts are the fault's
-signature, not an artefact.
-
-We report this at length because it is not specific to us. Injecting faults from a
-sidecar is the standard construction for microservice fault datasets, and any detector
-that reasons over per-process or per-container activity will find the sidecar before it
-finds the fault. Published results on such datasets that do not describe a blinding
-procedure should be read with this in mind.
-
-\subsection{A Prediction That Did Not Hold}
-\label{sec:negative-metric}
-
-We expected kernel-level sensing to show its clearest advantage on faults that metric
-pipelines cannot see, and designed a test for it. The dataset verifies every injected
-fault against a metric target declared before collection, recording whether that target
-actually moved. Runs whose metric check failed are, by the dataset's own measurement,
-runs where a metrics-driven tracer has nothing to trigger on. Our prediction was that
-our controller's advantage over metric-triggered escalation would widen there.
-
-It did not. Among the held-out runs, the metric trigger's targeting efficiency degrades
-by 1.7 percentage points on the metric-blind subset while ours degrades by 6.8 and the
-prior approach's by 16.2. The ordering is the opposite of what we predicted for the
-comparison that mattered.
-
-We are, however, unwilling to call this a refutation, because the test is badly
-underpowered. After excluding the code-defect families
-(Section~\ref{sec:dataset}), only \textbf{7 of 71} held-out fault runs carry a failed
-metric verdict, drawn from three families. Seven runs cannot establish a difference in
-either direction, and we report the numbers only to document that we looked and found no
-support for the hypothesis.
-
-What the exercise did clarify is why the subset is unsuitable. A failed metric check
-does not mean ``the fault is visible only in the kernel''. It mostly means the fault was
-weak. Across the full dataset, 16 of the 64 runs with a failed metric verdict belong to
-the three code-defect families whose injection and recovery periods the dataset's own
-measurements cannot distinguish---faults that did not measurably happen. Testing
-whether kernel tracing beats metrics on faults that barely occurred answers a different
-question than the one we asked.
-
-The honest conclusion is that this dataset does not contain enough faults that are
-genuinely kernel-visible-but-metric-invisible to settle the matter, and that building
-such a set deliberately would be a useful contribution in itself.
+This is not specific to us. Injecting faults from a sidecar is the standard construction
+for microservice fault datasets, and any detector reasoning over per-container activity
+will find the sidecar before it finds the fault. Results on such datasets that do not
+describe a blinding step should be read with that in mind.
 
 \subsection{Most Incidents Do Not Stay Diagnosable}
 \label{sec:negative-diagnosable}
 
-The second result we did not expect is the absolute level of diagnosability.
-Unrestricted full-fidelity tracing---a policy that discards nothing at all---leaves
-75.0\% of incidents diagnosable on the smaller application and 54.4\% on the larger.
-Our best configuration reaches 44.8\% and 32.2\%.
+The second surprise is the absolute level. Tracing everything and discarding nothing
+leaves 75.0\% of incidents diagnosable on the smaller application and 54.4\% on the
+larger; our best configuration reaches 44.8\% and 32.2\%.
 
-The full-fidelity figure is the more interesting one, because nothing was thrown away.
-It means that for a quarter to a half of these incidents, the strongest statistical
-contrast available in a complete kernel trace either does not survive our criterion or
-points at the wrong container. Some of this is the criterion being strict: requiring
-80\% of the effect size \emph{and} correct attribution is demanding. But some of it is
-real, and it bounds what any adaptive tracer can achieve---a controller cannot preserve
-a diagnosis that the full trace does not support.
+The full-fidelity figure is the striking one, because nothing was thrown away. For a
+quarter to a half of these incidents, the strongest contrast a complete kernel trace
+contains either fails our criterion or points at the wrong container. Some of that is
+the criterion being strict; some is real, and it bounds every adaptive tracer, since no
+policy can preserve a diagnosis the full trace does not support.
 
-We draw two conclusions. First, reporting volume reduction without a sufficiency
-measure can make an adaptive tracer look far more successful than it is: a policy
-retaining 70\% of fault events may still leave two thirds of incidents undiagnosable,
-and the two numbers are only loosely coupled. Second, the headroom in this problem is
-not mainly in better triggering. Even perfect triggering, as
-Section~\ref{sec:rq1-finding} shows, achieves nothing without a fidelity-matched
-reference, and even complete retention leaves a substantial fraction of incidents
-beyond reach.
+Two things follow. Reporting volume reduction without a sufficiency measure can make an
+adaptive tracer look far better than it is---a policy retaining 70\% of fault events may
+still leave two thirds of incidents undiagnosable. And the headroom here is not mainly
+in better triggering, since even perfect triggering achieves nothing without a
+fidelity-matched reference (Section~\ref{sec:rq1-finding}).
 
-\subsection{Operational Guardrails}
-\label{sec:guardrails}
+\subsection{A Prediction That Did Not Hold}
+\label{sec:negative-metric}
 
-For practitioners deploying an adaptive tracer, our measurements support four concrete
-settings.
+We expected kernel-level sensing to show its clearest advantage on faults metric
+pipelines cannot see. The dataset verifies each injected fault against a metric target
+declared before collection, so runs whose metric check failed are, by the dataset's own
+measurement, runs where a metrics-driven tracer has nothing to fire on. We predicted our
+margin would widen there. It did not: on that subset the metric trigger's targeting
+degrades by 1.7 percentage points, ours by 6.8, and the prior approach's by 16.2.
 
-\textbf{Spend a fixed 5\% of the budget on scheduled full-fidelity samples.} This is
-the one setting we would call mandatory rather than advisable. It costs 2.4 percentage
-points of bytes and is the difference between a trace that can be reasoned about and
-one that cannot (Section~\ref{sec:rq1-finding}). Do not make it conditional on
-detection; that is the error it exists to prevent.
-
-\textbf{Set the retroactive flush to about 2 seconds.} Beyond that the ring buffer
-frequently cannot supply the requested history---0.84 times per incident at 10
-seconds---while the byte cost continues to rise. Two seconds is the last depth that is
-always achievable (Section~\ref{sec:rq4}).
-
-\textbf{Use a linger of at least 2 seconds.} It reduces byte cost rather than
-increasing it, because suppressing oscillation also suppresses redundant retroactive
-flushes.
-
-\textbf{Choose the sensing tier on budget, not on expected accuracy.} Targeting
-efficiency is flat across a 4.6-fold range of tier cost. A richer tier does improve
-diagnosability, but through retention rather than through better decisions---so the
-choice is a straightforward cost/evidence trade with no control-quality term.
-
-Finally, a scoping guardrail. Our mechanism analysis (Section~\ref{sec:rq3}) predicts in
-advance where per-container control will help: faults that relocate abnormal behaviour
-between services. For host-wide saturation, or for faults internal to a single service,
-a cheaper global policy will do roughly as well, and the budget is better spent on the
-sensing tier than on the controller.
+We will not call this a refutation, because the test is badly underpowered---after
+excluding the code-defect families, only \textbf{7 of 71} held-out runs carry a failed
+metric verdict. The exercise did clarify why the subset is unsuitable: a failed metric
+check does not mean ``visible only in the kernel'', it mostly means the fault was weak.
+Across the full dataset, 16 of the 64 runs with a failed verdict belong to the three
+code-defect families whose injection and recovery periods the dataset itself cannot tell
+apart. Building a set of genuinely kernel-visible-but-metric-invisible faults would be a
+useful contribution in its own right.
 
 \subsection{Limitations and Threats to Validity}
 \label{sec:limitations-and-threats-to-validity}
 
-\subsubsection*{Construct validity: sufficiency is an operationalisation}
-Our central measure stands in for a question we cannot ask directly---would an engineer
-have diagnosed this incident from the retained trace? We approximate it by requiring
-that the strongest statistical contrast in the full trace survives in the retained one,
-with its direction, most of its magnitude, and correct attribution. That is a
-defensible proxy, but it is a proxy. A trace could preserve our statistic and still be
-unhelpful to a human, or lose it and still contain a decisive clue elsewhere.
+\textbf{Sufficiency is a proxy.} Our central measure stands in for a question we cannot
+ask directly---would an engineer have diagnosed this from the retained trace? A trace
+could preserve our statistic and still be unhelpful, or lose it and still hold a
+decisive clue. We mitigate this three ways: the statistic is chosen by the data rather
+than by us, the threshold is fixed in advance, and we report a second
+instrument---critical-event recall---involving no statistical choice at all. Our
+conclusions hold under both. Attribution is scored against the container the fault was
+injected into; for host-scope faults no single container is correct, so we drop that
+condition rather than score it arbitrarily.
 
-We mitigate this in three ways. The statistic is chosen by the data rather than by us,
-so we cannot pick one that flatters our controller. The threshold is declared in advance
-rather than fitted. And we report a second instrument---critical-event recall---that
-involves no statistical choice at all, and note where the two diverge
-(Section~\ref{sec:rq1-finding}). Readers who distrust the first measure can read the
-paper through the second; our main conclusions hold under both.
+\textbf{What replay does not model.} The byte ledger overestimates by 3.80\% on average
+(Section~\ref{sec:ledger-validation}) because 230 of 1564 event types carry
+variable-length fields charged at a nominal; the error is tight and uniform across
+policies, so it does not distort comparisons. The ring-buffer model treats the buffer as
+one shared pool whereas real per-CPU buffers fill unevenly, making our retroactive-depth
+limits optimistic. Most importantly, \textbf{we do not measure the controller's effect
+on the monitored application}---inference consumes CPU and memory alongside the
+workload, and the machines this corpus was collected on no longer exist, so we could not
+measure it and make no claim about it. Closing that gap is the most important follow-up
+work.
 
-A sharper version of this threat is that our measure inherits the dataset's notion of
-``the right answer''. Attribution is scored against the container the fault was
-injected into. For host-scope faults no single container is correct, and we exclude the
-attribution condition there rather than score it arbitrarily.
+\textbf{Protocol and coverage.} Capacity was chosen on validation loss before any test
+quantity was examined and frozen thereafter; every figure is a mean over three seeds,
+never a best seed. Our seeds vary model initialisation \emph{and} fold assignment, so
+our intervals include variance from which runs were held out---more conservative than
+fixing the split, but not directly comparable to work varying initialisation alone.
+Because the three seeds draw overlapping folds, their union covers 71 of 134 eligible
+incidents on the primary application, which affects the per-family breakdown most and is
+partly why we present mechanism groups instead.
 
-\subsubsection*{Internal validity: what replay does and does not model}
-Replay computes what a policy would have captured, not what a deployed system would
-have experienced. Three gaps follow.
+\textbf{Scope of the claims.} Two applications, one host, one kernel, one container
+runtime, one tracer. We make no claim about distributed multi-host tracing, which raises
+clock-synchronisation problems we do not address. The faults are injected rather than
+natural: they start at a known instant, persist, and do not interact, whereas real
+incidents are often compound, and Section~\ref{sec:rq3} gives no guidance on faults that
+are two kinds at once. We exclude five families of application-source defects because
+the dataset's own verification shows three produced no measurable effect; that removes
+the class our approach handles worst, so the results are favourable to us in that
+respect.
 
-First, the byte ledger overestimates by 3.80\% on average
-(Section~\ref{sec:ledger-validation}) because 230 of 1564 event types contain
-variable-length fields charged at a declared nominal. The error is tight
-($\sigma = 0.33$) and applies uniformly across policies, so it does not distort
-comparisons, but absolute byte figures are mild overestimates.
-
-Second, the ring-buffer model treats the buffer as one shared pool, whereas real
-per-CPU buffers fill unevenly. Our model is therefore \emph{optimistic} about
-retroactive depth, and the limits reported in Section~\ref{sec:rq4} are if anything
-understated.
-
-Third, and most importantly: \textbf{we do not measure the controller's effect on the
-monitored application}. Running inference alongside a workload consumes CPU and memory
-and may perturb the system being observed. The machines on which this corpus was
-collected no longer exist, so we could not re-measure this, and we make no claim about
-it. Our results characterise what a policy retains and what it costs in bytes, not what
-it costs in application latency. We regard closing this gap as the most important piece
-of follow-up work.
-
-\subsubsection*{Internal validity: evaluation protocol}
-Model capacity was chosen on validation loss before any test quantity was examined
-(Table~\ref{tab:capacity}), and the architecture was frozen thereafter. All reported
-figures are means over three seeds with across-seed standard deviations; we never
-report a best seed.
-
-Our seeds vary both model initialisation \emph{and} the fold assignment, so the
-intervals we report include variance from which runs were held out. This is more
-conservative than the usual practice of fixing the split, and we prefer it, but it
-means our error bars are not directly comparable to work that varies initialisation
-alone.
-
-Each seed tests one fifth of the available runs, and because the three seeds draw
-overlapping folds, the union covers 71 of 134 eligible incidents on the primary
-application---roughly half. The aggregate measures are therefore estimated from 53\% of
-the corpus. This matters most for the per-family breakdown
-(Table~\ref{tab:mechanism}), where some families contribute few runs; the mechanism
-groups are more robust than individual families, which is partly why we present them
-that way.
-
-\subsubsection*{External validity: scope of the claims}
-This study covers two applications on a single host. We make no claim about
-distributed, multi-host tracing, which raises clock-synchronisation and trace-merging
-problems we do not address. Both applications run under one container runtime on one
-kernel version, with one tracer.
-
-The faults are injected rather than naturally occurring. They are drawn from a
-pre-registered catalogue spanning resource exhaustion, per-service limits, network
-degradation, dependency failure, lock pathologies and descriptor exhaustion, which is
-broad, but injected faults are cleaner than production ones: they start at a known
-instant, persist, and do not interact. Real incidents are frequently compound, and our
-mechanism analysis (Section~\ref{sec:rq3}) gives no guidance on faults that are
-simultaneously of two kinds.
-
-We exclude five families of application-source defects
-(Section~\ref{sec:dataset}) because the dataset's own verification shows three of them
-produced no measurable effect. Their exclusion removes the class of fault our approach
-is least suited to---intra-container slowdowns---so the reported results are, in that
-respect, favourable to us. Section~\ref{sec:rq3} states the boundary explicitly rather
-than letting the exclusion conceal it.
-
-\subsubsection*{Conclusion validity}
-The matched-budget comparison against prior model-based tracing is a null result, and
-null results from three seeds are weak evidence of equivalence rather than evidence of
-no difference. We report the overlap and do not claim superiority
-(Section~\ref{sec:rq2}).
-
-The metric-blindness analysis (Section~\ref{sec:negative-metric}) rests on 7 eligible
-runs and is underpowered; we report it as a hypothesis we could not test rather than
-as a refutation. The cross-application transfer experiment
-(Section~\ref{sec:rq5}) uses a single seed.
+\textbf{Strength of the conclusions.} The matched-budget comparison against prior
+model-based tracing is a null result, and a null result from three seeds is weak
+evidence of equivalence rather than evidence of no difference; we report the overlap and
+claim no superiority. The metric-blindness analysis rests on 7 runs and is underpowered.
+The transfer experiment uses a single seed.
 
 % =====================================================================
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
 
 Adaptive tracing is evaluated on how well it detects. We argued that this is the wrong
-target, because an adaptive tracer's output is a trace rather than a verdict, and
-proposed that it be judged instead on whether the trace it keeps still supports a
-diagnosis, per byte spent.
+target---an adaptive tracer's output is a trace, not a verdict---and proposed that it be
+judged on whether the trace it keeps still supports a diagnosis, per byte spent.
+Answering that needed an instrument, so we built a replay simulator that computes
+exactly what any policy would have captured from an incident recorded once at full
+fidelity, with a byte ledger validated to 3.80\% against real on-disk size. It makes
+policies comparable on byte-for-byte identical incidents, and it is independent of the
+controller we built with it.
 
-Making that question answerable required an instrument. The replay simulator computes
-exactly what any tracing policy would have captured from an incident recorded once at
-full fidelity, with a byte ledger validated to 3.80\% against real on-disk trace size.
-It makes policies comparable on byte-for-byte identical incidents, which no live
-deployment can offer, and it is independent of the controller we built with it.
+Applying it to 258 incidents produced three results we did not anticipate. First,
+\textbf{adaptive tracing can destroy its own point of comparison}: a controller given
+perfect knowledge of every fault retains all the evidence and leaves none of it
+interpretable, because conditioning what you record on what you detect leaves no
+comparable record of normal operation---and our own controller was accidentally insured
+against this by its false alarms, a property that would disappear as detection improved.
+Second, \textbf{whether kernel-level control helps is predictable from the fault's
+mechanism}: faults that relocate abnormal behaviour between services are targeted well,
+while those internal to one service or simultaneous across all are not, a boundary that
+did not move when we increased model capacity sevenfold. Third, there is a ceiling---
+\textbf{even unrestricted full-fidelity tracing leaves a quarter to a half of incidents
+undiagnosable}, so reporting volume reduction without a sufficiency measure will
+systematically overstate how well these systems work. Against existing baselines our
+controller aims as well as metric-triggered escalation at a third to a half of its cost;
+against the closest prior work it reaches a cheaper operating point but ties at matched
+budget, and we report it as a tie.
 
-Applying that instrument to 304 recorded incidents produced three results we did not
-anticipate.
-
-The first is that \textbf{adaptive tracing can destroy its own point of comparison}. A
-controller given perfect knowledge of every fault retains all of the evidence and leaves
-none of it interpretable, because conditioning what you record on what you detect leaves
-no comparable record of normal operation. Our own controller was accidentally insured
-against this by its false alarms---a property that would disappear as detection
-improved. Spending a small fixed fraction of the budget on scheduled samples is
-therefore a correctness requirement, not an optimisation.
-
-The second is that \textbf{whether kernel-level control helps is predictable from the
-fault's mechanism}. Faults that relocate abnormal behaviour between services are
-targeted well; faults internal to one service, or simultaneous across all of them, are
-not. This boundary did not move when we increased model capacity sevenfold, which
-suggests it is a property of per-container observation rather than of our particular
-model.
-
-The third is a ceiling. \textbf{Even unrestricted full-fidelity tracing leaves a quarter
-to a half of incidents undiagnosable} by our criterion. No adaptive tracer can preserve
-a diagnosis the complete trace does not support, so the headroom in this problem is
-smaller than volume-reduction figures imply---and reporting volume reduction without a
-sufficiency measure will systematically overstate how well these systems work.
-
-Against existing baselines our controller aims its bytes as well as metric-triggered
-escalation at a third to a half of its cost. Against the closest prior work it reaches a
-cheaper operating point but does not demonstrate better control quality at matched
-budget, and we report that comparison as a tie.
-
-\subsection*{Future work}
-
-The most important gap is one we could not close: \textbf{the controller's effect on the
-monitored application}. Replay measures what a policy retains, not what running it costs
-the system being observed. A live deployment measuring request latency and throughput
-with the controller enabled and disabled would complete the cost picture.
-
-Three further directions follow from the results. The faults we target poorly are
-precisely those where \textbf{the unit of observation is wrong}---a container is too
-coarse for an event-loop stall and too fine for host-wide saturation. A controller
-reasoning over threads for the first case and over the host for the second may close
-both gaps, and our mechanism taxonomy predicts in advance which case applies.
-
-\textbf{Diagnostic sufficiency should be validated against human judgement.} Our measure
-is a proxy chosen for reproducibility; an expert study asking whether engineers can
-actually diagnose incidents from retained traces would establish how good a proxy it is.
-
-Finally, the question we could not answer for want of data: \textbf{are there faults
-that kernel tracing sees and metric pipelines genuinely cannot?} The subset available to
-us was too small and too weak to settle it. A corpus built deliberately around that
-contrast---faults verified to be invisible in metrics and visible in the kernel---would
-answer a question that recurs whenever observability layers are compared, and it is a
-contribution we would value more than another increment on the controller.
+The most important gap is one we could not close: replay measures what a policy retains,
+not what running it costs the system being observed, and a live deployment measuring
+latency with the controller enabled and disabled would complete that picture. Three
+further directions follow from the results. (1) The faults we target poorly are those
+where the unit of observation is wrong---a container is too coarse for an event-loop
+stall and too fine for host-wide saturation---and our mechanism taxonomy predicts in
+advance which applies. (2) Diagnostic sufficiency is a proxy chosen for
+reproducibility; an expert study asking whether engineers can actually diagnose
+incidents from retained traces would establish how good a proxy it is. (3) The subset
+available to us was too small to settle whether faults exist that kernel tracing sees
+and metric pipelines genuinely cannot; a corpus built deliberately around that contrast
+would answer a question that recurs whenever observability layers are compared.
 
 % =====================================================================
 \section*{Data Availability}
 % MANDATORY per the FSE 2027 CFP: a statement after the Conclusion saying whether a
 % replication package exists. Does NOT count toward the 18-page limit.
-%
-% We have a strong story here and the CFP explicitly encourages it:
-%   - the replay simulator, the controller, and every analysis script
-%   - the derived per-(window, container) extractions for all 304 incidents
-%     (~22 GB), which is what makes the replay reproducible WITHOUT redistributing
-%     8 TB of raw kernel traces
-%   - the 14 results CSVs (9 MB), from which every table here is regenerated by one
-%     script
-% Anonymised archive for review; de-anonymised repository on acceptance.
-% NO author-revealing URLs at submission -- use an anonymous archive service.
+% NO author-revealing URLs at submission -- anonymous archive only.
 
-\balance
+A replication package is available to the program committee through an anonymous
+archive, and we intend to release it publicly on acceptance. It contains the controller,
+the replay simulator, and every analysis script, together with the derived
+per-(window, container) measurements for all 304 recorded runs. Those derived
+measurements are what make replay reproducible without redistributing the 8\,TB of raw
+kernel traces behind them: every policy comparison, table and figure in this paper is
+regenerated from them by a single script, and the results files from which the tables are
+built are included directly.
+
+We also release the trace corpus itself. No public microservice incident dataset carries
+a kernel layer (Section~\ref{sec:related-works}), which is what prevented the question
+in this paper from being asked before, so we regard the corpus as a contribution
+independent of the controller built on it.
+
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
 

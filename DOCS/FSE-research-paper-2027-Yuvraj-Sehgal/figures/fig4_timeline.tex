@@ -4,16 +4,15 @@
 \centering
 \includegraphics[width=\linewidth]{figures/fig4_timeline.pdf}
 \caption{\textbf{The controller following two held-out incidents.} Both are Sock Shop
-runs replayed with the same model, calibration and injector blinding that produce the
+runs, replayed with the same model, calibration and injector blinding that produce the
 results tables; one is a fault the controller handles and one it misses, and both were
 chosen before the figure was drawn. \emph{Left:} a database slows down. The controller
 reaches full fidelity within the first seconds of the fault and holds it for the whole
-window, widening coverage to the entire host rather than to the single blamed service.
-\emph{Right:} a process storm raises every container at once, the comparison the
-controller depends on flattens, and it never locks on---the failure mode
-Section~\ref{sec:rq3} quantifies. \emph{Note the left panel before the fault begins:}
-the controller also escalates when nothing is wrong. Those are false alarms, and they
-are the reason it retains a fidelity-matched fault-free period at all
+window, then steps back down. \emph{Right:} a process storm raises every container at
+once, the comparison the controller depends on flattens, and it never locks
+on---the failure mode Section~\ref{sec:rq3} quantifies. \emph{Note the left panel before
+the fault begins:} the controller also escalates when nothing is wrong. Those are false
+alarms, and they are the reason it retains a fidelity-matched fault-free period at all
 (Section~\ref{sec:rq1-finding}).}
 \label{fig:timeline}
 \end{figure}

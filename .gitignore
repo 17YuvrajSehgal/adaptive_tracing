@@ -11,3 +11,6 @@ artifacts/logs/
 *.npz
 *.npy
 !artifacts/models/*/conformal.npz
+
+# downloaded source PDFs for reference checking: ~29 MB, not part of the build
+DOCS/FSE-research-paper-2027-Yuvraj-Sehgal/papers/*.pdf

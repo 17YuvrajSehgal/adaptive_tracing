@@ -1,42 +1,27 @@
 \begin{table}[t]
 \centering
 \small
-\caption{\textbf{Fault families used in the evaluation}, grouped by mechanism.
-$n$ is the number of recorded incidents. \emph{Scope} distinguishes faults
-targeting one service from those degrading the whole host. The five
-application-source defect families are excluded and are not shown
-(Section~\ref{sec:dataset}).}
+\caption{\textbf{Fault families used in the evaluation}, grouped by the
+mechanism each fault works through. 258 incidents across
+22 families and two applications. The five application-source defect
+families are excluded throughout and are not shown
+(Section~\ref{sec:dataset}). Families are named for what the fault does;
+the corpus identifier for each is given in the replication package.}
 \label{tab:dataset}
-\begin{tabular}{l l rr}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{0.52\linewidth} rr@{}}
 \toprule
-Mechanism & Family & \multicolumn{1}{c}{SS} & \multicolumn{1}{c}{TT} \\
+\textbf{Mechanism} & \textbf{Families} & \textbf{SS} & \textbf{TT} \\
 \midrule
-Network / dependency & \texttt{anomaly\_net} & 8 & 8 \\
- & \texttt{svc\_net} & 5 & 5 \\
- & \texttt{dns\_delay} & 5 & -- \\
- & \texttt{nagle\_delayed\_ack} & 5 & 5 \\
- & \texttt{dependency\_outage} & 5 & 5 \\
- & \texttt{conn\_pool\_exhaustion} & 5 & 5 \\
- & \texttt{error\_storm} & 8 & 8 \\
- & \texttt{slow\_db} & 11 & 11 \\
- & \texttt{queue\_backlog} & 5 & -- \\
-\addlinespace
-Per-service limit & \texttt{svc\_cpu\_cap} & 8 & 8 \\
- & \texttt{svc\_mem\_cap} & 8 & 8 \\
-\addlinespace
-Thread / process churn & \texttt{fork\_storm} & 5 & 5 \\
- & \texttt{lock\_contention} & 5 & 5 \\
- & \texttt{deadlock} & 5 & 5 \\
- & \texttt{priority\_inversion} & 5 & 5 \\
- & \texttt{fd\_exhaustion} & 5 & 5 \\
-\addlinespace
-Host-wide resource & \texttt{anomaly\_cpu} & 5 & 5 \\
- & \texttt{anomaly\_disk} & 5 & 5 \\
- & \texttt{anomaly\_mem} & 8 & 8 \\
- & \texttt{noisy\_neighbor} & 8 & 8 \\
- & \texttt{resource\_abuse} & 5 & 5 \\
- & \texttt{data\_exfiltration} & 5 & 5 \\
-\addlinespace
+Network / dependency & \footnotesize network degradation, per-service bandwidth cap, DNS resolution delay, delayed TCP acknowledgement, dependency outage, connection-pool exhaustion, error storm, slow database, message-queue backlog & 57 & 47 \\
+\addlinespace[2pt]
+Per-service limit & \footnotesize per-service CPU cap, per-service memory cap & 16 & 16 \\
+\addlinespace[2pt]
+Thread / process churn & \footnotesize process fork storm, lock contention, deadlock, priority inversion, file-descriptor exhaustion & 25 & 25 \\
+\addlinespace[2pt]
+Host-wide resource & \footnotesize host CPU exhaustion, host disk saturation, host memory pressure, noisy neighbour, runaway resource use, bulk data transfer & 36 & 36 \\
+\addlinespace[2pt]
+\midrule
+\textbf{Total} & \textbf{22 families} & \textbf{134} & \textbf{124} \\
 \bottomrule
 \end{tabular}
 \end{table}
