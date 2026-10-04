@@ -9,6 +9,8 @@
 % column of long \texttt tokens stretches the inter-word space into visible gaps
 \usepackage{array}
 \usepackage{siunitx}
+\raggedbottom
+% \setlength{\parskip}{0pt}
 
 % TODO(venue): confirm the target track and cycle before submission. These are
 % placeholders carried over from the FSE Companion '26 template.
@@ -41,25 +43,15 @@ Byte Budget}}
 }
 
 \begin{abstract}
-Kernel traces are the richest evidence available when a microservice misbehaves and the
-least affordable to keep: four minutes of a 14-service application costs 24\,GB per
-host. Almost all of that records a system behaving normally, so the established response
-is \emph{adaptive tracing}: a controller watches a cheap always-on stream and raises
-recording detail only when something looks wrong. Such controllers are judged on how
+Kernel traces are the richest evidence available when a microservice misbehaves and the least affordable to keep: four minutes of a 14-service application costs 24\,GB per host. Almost all of that records a system behaving normally, so the established response is \emph{adaptive tracing}: a controller watches a cheap always-on stream and raises recording detail only when something looks wrong. Such controllers are judged on how
 well they detect, and we show that this is the wrong target. A
-controller told each fault's exact window and the container responsible retains every
-event inside that window and leaves \textbf{zero} incidents diagnosable from the retained execution alone, because
-conditioning what you record on what you detect destroys the fault-free baseline that
-diagnosis compares against. The failure worsens as detection improves, and costs 2.4
-percentage points of bytes to repair. Establishing it needed two instruments the field
-lacks: \emph{diagnostic sufficiency}, which asks whether the strongest contrast in the
-full trace survives in the retained one with its direction, magnitude and attribution
-intact; and a replay simulator that computes what any policy \emph{would have} captured
-from an incident recorded once, priced by a byte ledger computed from the tracer's own
-format declaration and checked against real on-disk size. Across held-out test splits drawn from a corpus of 258 incidents spanning 22 fault families on two applications, a
-controller deciding \emph{where} as well as \emph{when} writes 1.9 to 3.1 times fewer
-bytes than global metric-triggered escalation at comparable aim, and which faults it can target
-proves predictable in advance from their mechanism.
+controller told each fault's exact window and the container responsible retains every event inside that window and leaves \textbf{zero} incidents diagnosable from the retained
+execution alone, because conditioning what you record on what you detect destroys the fault-free baseline that diagnosis compares against. The failure worsens as detection improves, but it can be repaired either by retaining matched healthy samples or by using
+an independent historical healthy reference. Establishing it needed two instruments the field lacks: \emph{diagnostic sufficiency}, which asks whether the strongest contrast in
+the full trace survives in the retained one with its direction, magnitude and attribution intact; and a replay simulator that computes what any policy \emph{would have} captured
+from an incident recorded once, priced by a byte ledger computed from the tracer's own format declaration and checked against real on-disk size. Across held-out test splits drawn from a corpus of 258 incidents spanning 22 fault families on two applications, a
+controller deciding \emph{where} as well as \emph{when} writes 1.9 to 3.1 times fewer bytes than global metric-triggered escalation at comparable aim, and which faults it can
+target proves predictable in advance from their mechanism.
 \end{abstract}
 
 % ---------- CCS Concepts / Keywords ----------
@@ -108,7 +100,7 @@ Nobody can afford to record that continuously~\cite{sigelman2010dapper,kaldor201
 \paragraph*{Deciding \emph{when} is not enough; a tracer must also decide \emph{where}.}
 Existing controllers answer one question---is something wrong right now?---and having answered yes, they have nowhere to put the answer except a switch that is global across services~\cite{darvishi2026lmat,huang2024trastrainer}.
 On a host running fourteen services, a fault in one is paid for by recording all fourteen.
-A common production strategy is global metric-triggered escalation~\cite{li2022observability}, in our experiments, it spends \textbf{78\% of a full-fidelity trace} in our experiments.
+A common production strategy is global metric-triggered escalation~\cite{li2022observability}, which in our experiments spends \textbf{78\% of a full-fidelity trace}.
 It fires accurately, but each time it fires it cannot record less than everything, and this is structural rather than a matter of tuning: making it a hundred times stricter changes its byte cost by less than one percentage point, because strictness changes \emph{how often} it records, never \emph{how much}.
 
 A controller that could name the suspect service would not have this problem, and that is the system we build.
@@ -870,7 +862,7 @@ its own strongest diagnostic contrast, Oracle's diagnosability rises from
 full fidelity under the same reference (66.7\% and 60.0\%, respectively).
 The historical and contemporaneous references select different strongest
 contrasts in 89\% of runs, showing that they provide different diagnostic
-views rather than one simply reproducing the other. If the historical reference is instead required to reproduce the diagnostic contrast selected by the same-run baseline, Oracle scores only 5.2\% and 15.6\%; the 89\% disagreement in selected contrasts explains this difference.Thus, the loss caused
+views rather than one simply reproducing the other. If the historical reference is instead required to reproduce the diagnostic contrast selected by the same-run baseline, Oracle scores only 5.2\% and 15.6\%; the 89\% disagreement in selected contrasts explains this difference. Thus, the loss caused
 by targeted escalation is specifically the loss of a contemporaneous
 matched baseline; an independent historical reference can provide an
 alternative when compatible high-fidelity healthy data are available.
@@ -926,7 +918,7 @@ the larger application we dominate at every budget measured, but we report the
 matched-budget comparison rather than the budget at which our numbers look best.
 
 \noindent
-\textbf{RQ2.} Yes against global metric-triggered baseline---1.9 to 3.1 times fewer bytes with more
+\textbf{RQ2.} Yes against the global metric-triggered baseline---1.9 to 3.1 times fewer bytes with more
 incidents left diagnosable---and no against the closest prior kernel-level tracer, which
 it ties at matched budget.
 
