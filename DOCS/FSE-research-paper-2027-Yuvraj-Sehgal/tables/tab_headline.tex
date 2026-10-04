@@ -1,13 +1,20 @@
 \begin{table}[htbp]
 \centering
 \small
-\caption{\textbf{RQ1: what it costs to keep an incident diagnosable.} Mean over three
-seeds, $\pm$ standard deviation across seeds. Columns are as defined in
+% \caption{\textbf{RQ1: what it costs to keep an incident diagnosable.} Mean over three
+% seeds, $\pm$ standard deviation across seeds. Columns are as defined in
+% Sections~\ref{sec:sufficiency} and~\ref{sec:targeting}; \emph{bytes} is the fraction of
+% a full-fidelity trace written. A policy that cannot discriminate scores the fault's
+% share of the run for targeting ($\approx$44\% and $\approx$48\%, the full-fidelity row).
+% Bold marks the best \emph{deciding} policy per column, excluding the bounds.}
+\caption{\textbf{RQ1: what it costs to keep an incident diagnosable.}
+Mean over three seeds, $\pm$ standard deviation. Columns follow
 Sections~\ref{sec:sufficiency} and~\ref{sec:targeting}; \emph{bytes} is the fraction of
-a full-fidelity trace written. A policy that cannot discriminate scores the fault's
-share of the run for targeting ($\approx$44\% and $\approx$48\%, the full-fidelity row).
-Bold marks the best \emph{deciding} policy per column, excluding the bounds.}
+full-fidelity trace written. A non-discriminating policy scores the fault's run share
+for targeting ($\approx$44\% and $\approx$48\%, full-fidelity row).
+Bold marks the best deciding policy per column, excluding bounds.}
 \label{tab:headline}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{l rrrr rrrr}
 \toprule
 & \multicolumn{4}{c}{\textbf{Sock Shop} (14 services)} & \multicolumn{4}{c}{\textbf{Train Ticket} (49 services)} \\
@@ -25,5 +32,5 @@ Metric-triggered & 78.1\,\tiny$\pm$0.1 & \textbf{89.8\,\tiny$\pm$0.2} & 57.0\,\t
 \textsc{Oracle} ${+}5\%$ base & 39.7\,\tiny$\pm$0.0 & 100.0\,\tiny$\pm$0.0 & 58.8\,\tiny$\pm$0.0 & 41.7\,\tiny$\pm$3.9 & 30.9\,\tiny$\pm$0.1 & 100.0\,\tiny$\pm$0.0 & 55.2\,\tiny$\pm$0.8 & 28.9\,\tiny$\pm$1.6 \\
 Full fidelity (bound) & 100.0\,\tiny$\pm$0.0 & 100.0\,\tiny$\pm$0.0 & 44.1\,\tiny$\pm$0.3 & 75.0\,\tiny$\pm$0.0 & 100.0\,\tiny$\pm$0.0 & 100.0\,\tiny$\pm$0.0 & 48.1\,\tiny$\pm$0.3 & 54.4\,\tiny$\pm$3.1 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}

@@ -3,12 +3,11 @@
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig4_timeline.pdf}
-\caption{\textbf{The controller following two held-out Sock Shop incidents}, chosen in
-advance: one it handles and one it misses. \emph{Left:} a database slows down; the
-controller reaches full fidelity within seconds and holds it, then steps back down. It
-also escalates before the fault begins---those false alarms are what leave it a
-fidelity-matched fault-free period (Section~\ref{sec:rq1-finding}). \emph{Right:} a
-process storm raises every container at once, the contrast the controller depends on
-flattens, and it never locks on.}
+\caption{\textbf{The controller on two held-out Sock Shop incidents}, chosen in
+advance. \emph{Left:} a database slows down; the controller reaches full fidelity
+within seconds, holds it, then steps down. Its escalations before the fault are false
+alarms, and they are what leave it a fidelity-matched healthy period
+(Section~\ref{sec:rq1-finding}). \emph{Right:} a process storm raises every container
+at once, the contrast flattens, and it never locks on.}
 \label{fig:timeline}
 \end{figure}

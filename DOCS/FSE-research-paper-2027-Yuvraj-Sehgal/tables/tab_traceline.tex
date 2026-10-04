@@ -11,9 +11,10 @@
     next_comm = "catalogue", next_tid = 52809, next_prio = 20 }
 \end{verbatim}
 \end{minipage}
-\caption{\textbf{A kernel event in the form these traces record it.} The kernel has
-taken a processor from a thread of \texttt{node} and given it to \texttt{catalogue}.
-\texttt{prev\_state~=~0} means the first thread was still ready to run, so it was pushed
-off rather than having stopped on its own. \texttt{pid\_ns} identifies the container.}
+% \caption{\textbf{A kernel event in the form these traces record it.} The kernel has
+% taken a processor from a thread of \texttt{node} and given it to \texttt{catalogue}.
+% \texttt{prev\_state~=~0} means the first thread was still ready to run, so it was pushed
+% off rather than having stopped on its own. \texttt{pid\_ns} identifies the container.}
+\caption{\textbf{A representative kernel event.} A CPU handoff from \texttt{node} to \texttt{catalogue}; \texttt{prev\_state=0} indicates preemption and \texttt{pid\_ns} identifies the container.}
 \label{fig:traceline}
 \end{figure}
