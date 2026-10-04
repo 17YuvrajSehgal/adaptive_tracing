@@ -115,20 +115,23 @@ def sufficiency_historical(pack, retained, ref: HistoricalReference) -> dict:
     inj_level = int(np.bincount(lvl_of_row[inj_rows].astype(int)).argmax())
     matched = lvl_of_row == inj_level
 
-    per_slot_full, per_slot_hist = {}, {}
+    per_slot_full, per_slot_hist, per_slot_selffull = {}, {}, {}
     for s in slots:
         sel = pack.row_slot == s
         b_all = np.flatnonzero(sel & (ph == 0))
         i = np.flatnonzero(sel & (ph == 1) & matched)
         if len(b_all) < MIN_ROWS or len(i) < MIN_ROWS:
             continue
-        # the full trace still defines WHICH contrast is the telling one
         from analysis.sufficiency import _cohens_d
+        # the same-run baseline's view, which defines the REPRODUCTION target
         per_slot_full[s] = _cohens_d(full[b_all], full[i])
         st = ref.stats(str(pack.slot_container.get(s, "")))
         if st is not None and len(i) >= MIN_ROWS_RETAINED:
             n_a, mean_a, var_a = st
             per_slot_hist[s] = _d_from_stats(n_a, mean_a, var_a, kept[i])
+            # the history's OWN view of the full trace: this is what lets the
+            # historical reference select its own diagnostic feature
+            per_slot_selffull[s] = _d_from_stats(n_a, mean_a, var_a, full[i])
 
     if not per_slot_full:
         return {"hist_ok": False, "hist_reason": "not enough rows"}
@@ -153,13 +156,42 @@ def sufficiency_historical(pack, retained, ref: HistoricalReference) -> dict:
     ratio = abs(d_hist) / max(abs(best_d), 1e-12)
     size_ok = ratio >= MIN_RATIO
 
+    host_scope = pack.target_service in (None, "host", "n/a")
     rank_hist = max(per_slot_hist,
                     key=lambda s: abs(np.nan_to_num(per_slot_hist[s])).max())
-    host_scope = pack.target_service in (None, "host", "n/a")
     rank_ok = True if host_scope else rank_hist in set(
         getattr(pack, "target_slots", None) or [])
 
+    # ---- self-consistent: history chooses the statistic AND measures it ----
+    self_out = {}
+    if per_slot_selffull:
+        sb, sj, sd = None, None, 0.0
+        for s_, d_ in per_slot_selffull.items():
+            ad = np.abs(np.nan_to_num(d_))
+            j_ = int(np.argmax(ad))
+            if ad[j_] > abs(sd):
+                sb, sj, sd = s_, j_, float(d_[j_])
+        if sb is not None and sb in per_slot_hist:
+            d_self = float(np.nan_to_num(per_slot_hist[sb])[sj])
+            s_sign = (np.sign(d_self) == np.sign(sd)) and d_self != 0.0
+            s_ratio = abs(d_self) / max(abs(sd), 1e-12)
+            s_rank_slot = max(per_slot_selffull,
+                              key=lambda x: abs(np.nan_to_num(per_slot_selffull[x])).max())
+            s_rank = True if host_scope else s_rank_slot in set(
+                getattr(pack, "target_slots", None) or [])
+            self_out = {
+                "self_ok": bool(s_sign and s_ratio >= MIN_RATIO and s_rank),
+                "self_sign_ok": bool(s_sign),
+                "self_size_ok": bool(s_ratio >= MIN_RATIO),
+                "self_rank_ok": bool(s_rank),
+                "self_effect_ratio": float(s_ratio),
+                "self_d_full": float(sd),
+                "self_feature": feature_labels()[sj],
+                "self_same_feature": bool(sj == best_j and sb == best_slot),
+            }
+
     return {
+        **self_out,
         "hist_ok": bool(sign_ok and size_ok and rank_ok),
         "hist_sign_ok": bool(sign_ok),
         "hist_size_ok": bool(size_ok),

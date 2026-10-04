@@ -64,21 +64,33 @@ def main() -> int:
     seeds = sorted({(r["_app"], r["_seed"]) for r in rows})
     print(f"{len(rows)} rows from {len(paths)} files; folds: {seeds}\n")
 
-    hdr = f"{'policy':<30}{'SS own':>10}{'SS hist':>10}{'TT own':>10}{'TT hist':>10}"
+    # three criteria: the paper's own-run baseline; history asked to REPRODUCE the
+    # same-run target; and history choosing its own target and measuring it (the
+    # self-consistent question -- full fidelity must score ~100% here or the
+    # criterion is mis-posed).
+    FIELDS = [("sufficiency_ok", "own"), ("hist_ok", "repro"), ("self_ok", "self")]
+    hdr = f"{'policy':<28}" + "".join(
+        f"{'SS ' + lab:>9}" for _, lab in FIELDS) + "  " + "".join(
+        f"{'TT ' + lab:>9}" for _, lab in FIELDS)
     print(hdr)
     print("-" * len(hdr))
-    out = {}
     for pol, label in POLICIES:
-        cells = []
+        line = f"{pol:<28}"
         for app in ("ss", "tt"):
-            for field in ("sufficiency_ok", "hist_ok"):
+            for field, _ in FIELDS:
                 m, sd, k = across_seeds(rows, app, pol, field)
-                cells.append((m, sd, k))
-        out[pol] = cells
-        s = f"{pol:<30}"
-        for m, sd, k in cells:
-            s += f"{m:>7.1f}+-{sd:<2.0f}" if m == m else f"{'--':>10}"
-        print(s)
+                line += f"{m:>9.1f}" if m == m else f"{'--':>9}"
+            line += "  "
+        print(line)
+
+    print()
+    for pol, _ in POLICIES:
+        sel = [r for r in rows if r["policy"] == pol
+               and r.get("self_same_feature") not in ("", None)]
+        if sel:
+            same = 100 * np.mean([truthy(r["self_same_feature"]) for r in sel])
+            print(f"  {pol:<28} history picks the SAME feature as the same-run "
+                  f"baseline in {same:.0f}% of runs")
 
     # how often was the escalation level the one the reference assumes?
     print()
