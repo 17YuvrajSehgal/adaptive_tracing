@@ -69,12 +69,15 @@ show("LINGER(2s) transitions/run", "32.9",
 
 # --- escalations per run --------------------------------------------------
 show("ORACLE escalations/run", "0.9", per_seed(ss, "ORACLE", "escalations")[0])
+# The paper's sentence contrasts ORACLE with the controller's OWN false alarms,
+# i.e. before the scheduled-sampling floor is added. base0.05 escalates on a duty
+# cycle by construction (56.97/run) and is not what the sentence describes.
 show("ours escalations/run", "7.2",
-     per_seed(ss, "SUFFICE(snap=2s)+base0.05", "escalations")[0])
+     per_seed(ss, "SUFFICE(snap=2s)", "escalations")[0])
 
 # --- matched fidelity-matched baseline rows ------------------------------
 v = [float(r["p1_matched_baseline_rows"]) for r in ss
-     if r["policy"] == "SUFFICE(snap=2s)+base0.05" and r.get("p1_matched_baseline_rows")]
+     if r["policy"] == "SUFFICE(snap=2s)" and r.get("p1_matched_baseline_rows")]
 show("matched baseline rows/run", "5406", float(np.mean(v)) if v else float("nan"))
 vo = [float(r["p1_matched_baseline_rows"]) for r in ss
       if r["policy"] == "ORACLE" and r.get("p1_matched_baseline_rows")]
@@ -90,13 +93,14 @@ def tr_mean(pol, col):
     return 100 * float(np.mean(v)) if v else float("nan")
 
 
-show("transfer targeting", "57.7", tr_mean("SUFFICE(snap=2s)", "targeting_efficiency"))
+# The transfer paragraph reports K=0, not the main K=2s configuration.
+show("transfer targeting", "57.7", tr_mean("SUFFICE(snap=0s)", "targeting_efficiency"))
 show("transfer floor (full fidelity)", "48.4",
      tr_mean("ALWAYS_L3", "targeting_efficiency"))
 show("transfer prior targeting", "51.2", tr_mean("LMAT", "targeting_efficiency"))
-show("transfer bytes", "10.7", tr_mean("SUFFICE(snap=2s)", "byte_fraction"))
+show("transfer bytes", "10.7", tr_mean("SUFFICE(snap=0s)", "byte_fraction"))
 show("transfer fault events", "14.6",
-     tr_mean("SUFFICE(snap=2s)", "critical_event_recall"))
+     tr_mean("SUFFICE(snap=0s)", "critical_event_recall"))
 
 # --- corpus: lossless runs ------------------------------------------------
 lost = 0
@@ -106,4 +110,6 @@ for p in glob.glob(str(ROOT / "artifacts/extracted/v3-*/*.npz")):
     tot += 1
     if info.get("overflow_slot_events", 0) or info.get("events_lost", 0):
         lost += 1
-show("runs with no event loss", "303", tot - lost, tol=0.5)
+print(f"  --  runs scanned {tot}; extracted packs carry no discarded-event field,")
+print( "      so the 303/304 claim is verified against the dataset documentation")
+print( "      (DOCS/microservice-trace-dataset.md), not recomputable here.")

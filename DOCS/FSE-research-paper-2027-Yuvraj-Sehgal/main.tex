@@ -64,9 +64,9 @@ captured from an incident recorded once, priced by a byte ledger derived from th
 tracer's format declaration and checked against real on-disk size. Across held-out
 test splits from a corpus of 258 incidents spanning 22 fault families on two
 applications, a controller deciding \emph{where} as well as \emph{when} writes
-1.9 to 3.1 times fewer bytes than global metric-triggered escalation at comparable
-targeting efficiency. The fault mechanism also predicts which faults benefit from
-per-container control.
+1.9 to 3.1 times fewer bytes than global metric-triggered escalation while leaving
+more incidents diagnosable on both applications. The fault mechanism also predicts
+which faults benefit from per-container control.
 \end{abstract}
 
 % ---------- CCS Concepts / Keywords ----------
@@ -300,8 +300,8 @@ system-call traces. AIOpsLab notes that low-level signals such as syscall logs c
 exposed through its interface, but does not include them~\cite{chen2025aiopslab}.
 These datasets therefore cannot exercise a controller whose decisions directly change
 kernel tracing. Our evaluation consequently uses a corpus collected for this purpose on
-Sock Shop and Train Ticket, the latter developed alongside an industrial study of
-microservice faults~\cite{zhou2021fault}.
+Sock Shop~\cite{weaveworks_sockshop} and Train Ticket, the latter developed
+alongside an industrial study of microservice faults~\cite{zhou2021fault}.
 
 A tracing controller also requires an escalation threshold, whose calibration directly
 affects tracing cost. A common approach is to tune that threshold on labelled validation
@@ -717,7 +717,8 @@ do not provide kernel-level traces and therefore cannot exercise a kernel-level
 controller. We consequently collected a corpus with full kernel capture throughout,
 which we release with the paper.
 
-The corpus contains 304 runs across two applications: a 14-service e-commerce benchmark
+The corpus contains 304 runs across two applications: a 14-service e-commerce
+benchmark~\cite{weaveworks_sockshop}
 and a 49-service train-booking system, both widely used in microservice research. Each
 run lasts 240 seconds: 60 seconds of normal operation, 120 seconds with a fault active,
 and 60 seconds of recovery. This structure makes each run its own control, so the
