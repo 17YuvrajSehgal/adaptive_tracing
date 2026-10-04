@@ -25,6 +25,7 @@ zenodo-package/
 # Build outputs of build_package.py -- regenerate, never commit
 replication-package-core.zip
 derived-*.tar
+derived-*.tar.gz
 
 # The prior LMAT project: a separate git repo checked out here for reference
 adaptive_tracer/
