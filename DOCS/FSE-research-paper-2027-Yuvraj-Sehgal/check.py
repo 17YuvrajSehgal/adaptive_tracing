@@ -103,6 +103,7 @@ VERIFIED = {
     # across-seed spread quoted in the RQ2 matched-budget comparison, where the
     # whole point is that the gap is inside the seed-to-seed variation
     "SS LMAT targeting std":           "1.0",
+    "SS ours K=2 targeting std":       "1.8",
 
     # --- RQ4 knobs (Sock Shop) ----------------------------------------
     "tier S0 floor":                   "11.0",
