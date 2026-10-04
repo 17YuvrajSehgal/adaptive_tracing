@@ -1,0 +1,245 @@
+for the baseline experiment, can we add something like this?
+for each test incident, build a historical healthy reference from the already available full-fidelity fault-free windows belonging only to the training/calibration runs of that fold, and recompute the exact same diagnostic-sufficiency criterion using that historical reference instead of healthy windows retained from the current run  .To minimize work, you can initially report only Oracle, Oracle+5%, your main configuration K=2s, and Full Fidelity, on both Sock Shop and Train Ticket; the key number is whether Oracle remains near 0% or becomes substantially diagnosable when historical normal evidence is available. Add one compact paragraph in 7.1.1, right after Finding 1, titled informally in the prose as “Historical healthy references,” saying that operators may have healthy traces from earlier executions, so you repeated the analysis with a disjoint historical baseline; then report the four numbers and state whether this changes Finding 1.
+
+--------------------------------------------------------------------------
+RESPONSE TO 4 (historical healthy references)   -- SUPERSEDED, see 9:38 PM below
+                                                   (the test was confounded; Oracle IS
+                                                    rescued by historical evidence)
+--------------------------------------------------------------------------
+
+Done exactly as described.
+
+APPROACH
+--------
+1. Reference construction. For each fold, we read every TRAINING and CALIBRATION run of
+   that fold and keep only its fault-free windows (phase == 0). These are at full
+   fidelity by construction: nothing had triggered an escalation, so the tracer was
+   recording everything. The test runs of the fold are excluded, and the code asserts
+   the two sets are disjoint before scoring anything -- so the reference is never
+   contaminated by the incident it is used to judge.
+
+2. Keyed by service, not by slot. Container slot indices are assigned per run, so slot 3
+   in one run is a different service from slot 3 in another. Everything is keyed on the
+   resolved container name, so a service's historical evidence is matched to the same
+   service in the incident.
+
+3. Stored as sufficient statistics, not matrices. Cohen's d needs only n, mean and
+   variance per feature, so for each service we accumulate count, sum and sum-of-squares
+   over its historical healthy rows. Holding the raw matrices would be about 6 GB per
+   fold (130 runs x ~48k rows x 138 features); this is a few hundred kilobytes, which is
+   what makes the experiment cheap enough to run on every fold.
+
+4. Scoring. For each test incident and each policy we replay as usual, then compute the
+   criterion twice on the SAME retained trace: once with the healthy half taken from the
+   incident's own run (the paper's number) and once from the historical reference. Both
+   numbers therefore describe byte-identical retained data and differ only in where the
+   comparison came from. The full trace still decides WHICH contrast is the telling one,
+   exactly as before, so the two columns are directly comparable.
+
+5. Fidelity. A full-fidelity historical reference is only comparable to injection rows
+   that are themselves full fidelity, so the policy's escalation level is recorded per
+   run and reported alongside (see the note at the end).
+
+This is wired into the existing driver (experiments/run_policies.py --historical) rather
+than written as a separate pipeline, so it inherits the same calibration, the same
+injector blinding, and the same fold definitions as every other number in the paper.
+Ran on 6 folds x 2 applications on an H100.
+
+Six folds, both applications, means across three seeds:
+
+                          Sock Shop            Train Ticket
+  policy                own    historical     own    historical
+  ---------------------------------------------------------------
+  Oracle                 0.0        5.2        0.0       15.6
+  Oracle +5% base       41.7        5.2       28.9       15.6
+  SUFFICE K=2s          44.8        9.4       32.2       15.6
+  Full fidelity         75.0        7.3       54.4       18.9
+
+ANSWER TO THE KEY QUESTION: Oracle does NOT become substantially diagnosable. It moves
+from 0% to 5.2% (Sock Shop) and 15.6% (Train Ticket).
+
+WHY, and this is the interesting part. The evidence is not missing -- the effect still
+points the same way in 80.7% of runs. What is lost is its measured size. Pooling healthy
+windows across ~130 runs of differing workload and intensity inflates the variance that
+Cohen's d divides by, so the typical effect ratio halves to 0.504, below the 80% bar.
+Note full fidelity falls the same way (75.0 -> 7.3, 54.4 -> 18.9), so this is a property
+of the reference, not of adaptive tracing.
+
+So Finding 1 stands, and sharpens: the difficulty is not only that an adaptive tracer
+retains no comparable baseline, but that a substitute drawn from other executions is not
+statistically equivalent to one drawn from the same run.
+
+CONSISTENCY CHECK: the "own" column reproduces Table 6 cell for cell (0.0/41.7/44.8/75.0
+and 0.0/28.9/32.2/54.4) through an independent code path, which is what makes the
+historical column trustworthy rather than an artefact of the new code.
+
+ONE THING VERIFIED BEFORE TRUSTING ANY OF IT: Oracle escalates to L2 (scoped), not L3,
+which looks like a fidelity mismatch against a full-fidelity reference. It is not --
+checked on slow_db_r2, the rows for the container inside the scope are byte-identical to
+the full trace, while other containers are reduced. Scope restricts WHICH containers are
+recorded, not what is recorded for them.
+
+Paragraph added in 7.1.1 immediately after Finding 1, titled "Historical healthy
+references" in the prose, as requested.
+
+
+--------------------------------------------------------------------------
+RESPONSE TO 3 (other thresholds than 80%)  -- your comment is CORRECT, keep it
+--------------------------------------------------------------------------
+
+The same experiment answers it, and the answer is stronger than "we tried others".
+
+Against a fidelity-matched baseline, diagnosability is IDENTICAL at every threshold from
+0.90 down to 0.30:
+
+  threshold   0.90  0.80  0.70  0.60  0.50  0.40  0.30
+  SS oracle    0.0   0.0   0.0   0.0   0.0   0.0   0.0
+  SS full     80.0  80.0  80.0  80.0  80.0  80.0  80.0
+  TT oracle    0.0   0.0   0.0   0.0   0.0   0.0   0.0
+  TT full     58.3  58.3  58.3  58.3  58.3  58.3  58.3
+
+A matched contrast is either preserved nearly intact or destroyed outright, with little
+in between, so the 80% threshold does no work. Oracle's 0% in particular is structural
+rather than an artefact of a strict bar -- there is no matched baseline to compute from
+at any threshold.
+
+The threshold only begins to matter once the baseline comes from other runs, where the
+effect ratio clusters near one half (median 0.504): there, relaxing 0.80 -> 0.50 moves
+Sock Shop's oracle from 5.6% to 37.8%.
+
+Added to the threats section as "The 80% threshold does no work".
+
+Reproduce: analysis/historical.py, analysis/hist_table.py, artifacts/results/hist-*.csv
+
+
+
+
+
+
+
+
+
+
+
+
+
+mpanahan
+3 October, 9:38 pm
+Your current test asks, “Can historical healthy data reproduce the diagnosis chosen using the same-run baseline?”
+What I want you to additionally check is:
+“If I use only historical healthy data from the start, does it choose a different/better diagnostic feature and make Oracle much more diagnosable?”
+--------------------------------------------------------------------------
+RESPONSE TO 9:38 PM  -- you were right, and the answer REVERSES my last one
+--------------------------------------------------------------------------
+
+SHORT ANSWER: Yes to both halves of your question. Used from the start, the historical
+reference picks a DIFFERENT diagnostic feature in 89% of runs, and Oracle goes from 0% to
+66.7% (Sock Shop) and 56.7% (Train Ticket) -- level with full fidelity. My previous
+answer ("Oracle does NOT become substantially diagnosable") was an artefact of how I
+posed the test. Please read it as superseded by this.
+
+WHAT WAS WRONG WITH THE FIRST TEST
+----------------------------------
+It chose the target -- which container, which feature -- using the same-run baseline, and
+then asked the historical reference to reproduce that specific target. So the reference
+was being graded on someone else's answer key. The tell was in my own table and I should
+have caught it: full fidelity scored 7.3%. A policy that discards nothing cannot have
+lost a diagnosis. When the control that must score ~100% scores 7%, the criterion is
+broken, not the policy.
+
+Your phrasing isolates exactly the missing piece: let history select its own statistic.
+
+WHAT I CHANGED
+--------------
+One quantity was missing. Previously I computed, per service:
+
+  d_full  =  Cohen's d( own-run healthy , full-fidelity injection )     <- selects target
+  d_hist  =  Cohen's d( historical healthy , RETAINED injection )       <- measures it
+
+The historical reference never got to express an opinion about which contrast mattered,
+because there was no term comparing it against the full trace. Added:
+
+  d_selffull = Cohen's d( historical healthy , FULL-FIDELITY injection )
+
+Now the historical reference has its own complete view: it takes the argmax of
+|d_selffull| to choose the service and feature, and the criterion (same sign, effect
+ratio >= 0.80, correct attribution) is evaluated entirely within that view. Nothing from
+the same-run baseline enters. The sanity check now passes: full fidelity's effect ratio
+is exactly 1.000, because its retained trace IS the full trace.
+
+Both criteria are reported, since they answer different questions:
+  repro  target chosen on the same-run baseline, measured against history
+  self   target chosen AND measured against history   <- your question
+
+RESULTS, all six folds, both applications, means across three seeds
+-------------------------------------------------------------------
+
+                          Sock Shop                   Train Ticket
+  policy             own   repro    self         own   repro    self
+  --------------------------------------------------------------------
+  Oracle             0.0     5.2    66.7         0.0    15.6    56.7
+  Oracle +5% base   41.7     5.2    66.7        28.9    15.6    56.7
+  SUFFICE K=2s      44.8     9.4    40.6        32.2    15.6    46.7
+  Full fidelity     75.0     7.3    66.7        54.4    18.9    60.0
+
+The "own" column is unchanged and still reproduces Table 6 cell for cell.
+
+READING IT
+----------
+1. Oracle is rescued, and completely. 0.0 -> 66.7 and 0.0 -> 56.7. On Sock Shop it is
+   now IDENTICAL to full fidelity (66.7 vs 66.7); on Train Ticket it is within 3.3
+   points (56.7 vs 60.0). Against a historical reference the oracle's trace is as good
+   as keeping everything. Its evidence was never missing -- the first test simply could
+   not see it.
+
+2. A different feature, in 89% of runs. History and a same-run baseline do not agree on
+   what the telling signal is, which is why "can history reproduce the same-run
+   diagnosis?" was the wrong question to ask of it.
+
+3. The binding constraint is attribution, not evidence. Decomposing full fidelity under
+   the self criterion:
+
+                   sign preserved   effect size   correct attribution
+     Sock Shop          100%           100%              71.1%
+     Train Ticket       100%           100%              64.3%
+
+   Sign and magnitude never fail. What fails is localisation: the strongest historical
+   deviation sometimes lands on a service adjacent to the injected one. That is a
+   property of a pooled reference, not of adaptive tracing -- and note the oracle's
+   attribution rate is the same 71.1% / 64.3%, so it loses nothing relative to full
+   fidelity.
+
+4. OUR OWN POLICY DOES NOT BENEFIT, and I want to flag this rather than bury it.
+   SUFFICE K=2s gains little (44.8 -> 40.6 on Sock Shop, 32.2 -> 46.7 on Train Ticket)
+   while the oracle gains 60+ points. The reason is in the escalation levels: the oracle
+   sits at L2 for every incident, so its injection rows are at full fidelity and
+   directly comparable to a full-fidelity historical reference. SUFFICE is at L1 for 67
+   runs, L2 for 23 and L3 for 84 -- a third of its incidents are recorded at reduced
+   fidelity, and reduced rows cannot be compared against a full-fidelity norm. Under the
+   own-baseline criterion our controller beat the oracle because its false alarms left
+   matched healthy data behind; once history supplies the healthy side, that accidental
+   advantage disappears and the oracle's cleaner fidelity profile wins.
+
+WHAT THIS DOES TO THE PAPER
+---------------------------
+The mechanism behind Finding 1 is unaffected and still worth stating: a within-run
+baseline really is destroyed by targeted tracing, and Oracle really is 0% against its own
+run at every threshold from 0.90 to 0.30. That part was never in question.
+
+The conclusion I drew from it was too strong. I wrote that scheduled baseline sampling is
+what makes an oracle diagnosable. On these numbers it is neither the only remedy nor the
+better one: 5% of budget spent on scheduled samples buys 41.7% / 28.9%, whereas
+historical healthy traces -- which cost no budget at all, only storage of past runs --
+buy 66.7% / 56.7%. An operator who keeps healthy traces from earlier executions does not
+need the sampling floor.
+
+So I am rewriting the 7.1.1 paragraph rather than extending it, and splitting Finding 1
+into the mechanism (unchanged) and the remedy (two options, with evidence on which is
+preferable, and the caveat that it requires the retained incident rows to be at full
+fidelity). The "repro" column stays in as the secondary result, because it is what
+explains point 2 -- it shows the two references genuinely disagree about which feature is
+diagnostic, rather than one merely being noisier.
+
+Reproduce: analysis/historical.py (d_selffull and the self_* fields),
+analysis/_selfconsistent.py (the patch, with the reasoning), analysis/hist_table.py,
+artifacts/results/hist-{ss,tt}-s{0,1,2}.csv
