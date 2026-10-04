@@ -78,16 +78,18 @@ def copy_tree(src: pathlib.Path, dst: pathlib.Path, skip=()) -> int:
 
 
 def main() -> int:
-    keep = {}
-    for name in ("README.md", "assemble_data.sh"):
-        f = OUT / name
-        if f.exists():
-            keep[name] = f.read_text(encoding="utf-8")
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir()
-    for name, body in keep.items():
-        (OUT / name).write_text(body, encoding="utf-8")
+    # Clear only the GENERATED subdirectories. An earlier version rmtree'd the whole
+    # staging directory after reading the hand-written files into memory; when the
+    # rmtree failed partway (a shell was cwd'd inside it, which Windows locks) the
+    # process died holding the only copy, and README.md was lost. Never put the sole
+    # copy of something in a variable across a destructive call.
+    OUT.mkdir(exist_ok=True)
+    for sub in ("code", "results", "models", "paper"):
+        d = OUT / sub
+        if d.exists():
+            shutil.rmtree(d, ignore_errors=True)
+    for stale in OUT.glob("MANIFEST.sha256"):
+        stale.unlink()
 
     print("staging:")
     n = copy_tree(ROOT / "suffice", OUT / "code")
