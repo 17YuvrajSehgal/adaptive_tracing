@@ -11,12 +11,9 @@
     next_comm = "catalogue", next_tid = 52809, next_prio = 20 }
 \end{verbatim}
 \end{minipage}
-\caption{\textbf{A kernel event in the form these traces record it}, shown with
-representative field values. Here the kernel has taken a processor away from a thread of
-the \texttt{node} process and given it to one of \texttt{catalogue}.
+\caption{\textbf{A kernel event in the form these traces record it.} The kernel has
+taken a processor from a thread of \texttt{node} and given it to \texttt{catalogue}.
 \texttt{prev\_state~=~0} means the first thread was still ready to run, so it was pushed
-off rather than having stopped on its own---a sign that something else wanted the
-processor. \texttt{pid\_ns} identifies the container. A run contains roughly 314 million
-lines like this one.}
+off rather than having stopped on its own. \texttt{pid\_ns} identifies the container.}
 \label{fig:traceline}
 \end{figure}
