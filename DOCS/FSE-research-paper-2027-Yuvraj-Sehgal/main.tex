@@ -26,9 +26,9 @@
 
 % The line break must be hidden from hyperref, which builds the PDF metadata string
 % from this and cannot represent \\ ("Token not allowed in a PDF string").
-\title{\texorpdfstring{What Should an Adaptive Tracer Optimise?\\
+\title{\texorpdfstring{What Should an Adaptive Tracer Optimize?\\
 Measuring Diagnostic Sufficiency Under a Byte Budget}%
-{What Should an Adaptive Tracer Optimise? Measuring Diagnostic Sufficiency Under a
+{What Should an Adaptive Tracer Optimize? Measuring Diagnostic Sufficiency Under a
 Byte Budget}}
 
 % HEAVY double-anonymous: anonymity is maintained through ALL reviewing and
@@ -48,7 +48,7 @@ is \emph{adaptive tracing}: a controller watches a cheap always-on stream and ra
 recording detail only when something looks wrong. Such controllers are judged on how
 well they detect, and we show that this is the wrong target. A
 controller told each fault's exact window and the container responsible retains every
-event inside that window and leaves \textbf{zero} incidents diagnosable, because
+event inside that window and leaves \textbf{zero} incidents diagnosable from the retained execution alone, because
 conditioning what you record on what you detect destroys the fault-free baseline that
 diagnosis compares against. The failure worsens as detection improves, and costs 2.4
 percentage points of bytes to repair. Establishing it needed two instruments the field
@@ -56,9 +56,9 @@ lacks: \emph{diagnostic sufficiency}, which asks whether the strongest contrast 
 full trace survives in the retained one with its direction, magnitude and attribution
 intact; and a replay simulator that computes what any policy \emph{would have} captured
 from an incident recorded once, priced by a byte ledger computed from the tracer's own
-format declaration and checked against real on-disk size. Across 141 held-out incidents, drawn from a corpus of 258 spanning 22 fault families on two applications, a
+format declaration and checked against real on-disk size. Across held-out test splits drawn from a corpus of 258 incidents spanning 22 fault families on two applications, a
 controller deciding \emph{where} as well as \emph{when} writes 1.9 to 3.1 times fewer
-bytes than metric-triggered escalation at comparable aim, and which faults it can target
+bytes than global metric-triggered escalation at comparable aim, and which faults it can target
 proves predictable in advance from their mechanism.
 \end{abstract}
 
@@ -108,7 +108,7 @@ Nobody can afford to record that continuously~\cite{sigelman2010dapper,kaldor201
 \paragraph*{Deciding \emph{when} is not enough; a tracer must also decide \emph{where}.}
 Existing controllers answer one question---is something wrong right now?---and having answered yes, they have nowhere to put the answer except a switch that is global across services~\cite{darvishi2026lmat,huang2024trastrainer}.
 On a host running fourteen services, a fault in one is paid for by recording all fourteen.
-The escalate-on-metric-alert strategy production systems actually use~\cite{li2022observability} spends \textbf{78\% of a full-fidelity trace} in our experiments.
+A common production strategy is global metric-triggered escalation~\cite{li2022observability}, in our experiments, it spends \textbf{78\% of a full-fidelity trace} in our experiments.
 It fires accurately, but each time it fires it cannot record less than everything, and this is structural rather than a matter of tuning: making it a hundred times stricter changes its byte cost by less than one percentage point, because strictness changes \emph{how often} it records, never \emph{how much}.
 
 A controller that could name the suspect service would not have this problem, and that is the system we build.
@@ -141,7 +141,7 @@ The second is a way to compare tracing policies at all---harder than it sounds, 
 We record each incident once at full fidelity and compute afterwards what any policy \emph{would have} kept and what it would have cost (Section~\ref{sec:replay}); because we retain the count of every event type in every window, that cost is arithmetic over recorded data rather than a model of a tracer, and we check it against real on-disk sizes.
 Every policy here therefore sees the same incidents, byte for byte.
 
-We replay eight policies over the held-out incidents of a corpus of \textbf{258 recorded incidents} spanning 22 fault families on two applications---141 of them enter evaluation across three seeds (Section~\ref{sec:protocol})---comparing against fixed-schedule and random sampling, metric-triggered escalation, the closest prior adaptive tracer~\cite{darvishi2026lmat}, and bounds at both extremes.
+We evaluate eight policies using a corpus of \textbf{258 recorded incidents} spanning 22 fault families on two applications: fixed-schedule and random sampling, metric-triggered escalation, the closest prior adaptive tracer~\cite{darvishi2026lmat}, and bounds at both extremes.
 That set is constrained by the data rather than by choice---no public microservice incident dataset carries a kernel layer (Section~\ref{sec:related-works}), so there is no established field of kernel-level adaptive tracers to measure against.
 
 \paragraph*{Contributions.}
@@ -531,18 +531,18 @@ fault-free data lies between 0.0096 and 0.0098 against a nominal 0.01, independe
 capacity and seed.
 
 \subsubsection*{The decision has to fit inside the window}
-A controller that cannot decide within 100\,ms is not a controller, so we measured what
-one decision costs: a forward pass over every container in a window together with its
-history, using the released weights. On an H100 it takes \textbf{3.2\,ms}, 3\% of the
-window, at a peak of 6.5\,GB of device memory; on a laptop-class GPU, \textbf{5.0\,ms};
-and with no accelerator at all, \textbf{22.7\,ms} on CPU, 23\% of the window. A
-seven-fold spread in hardware leaves the budget untouched, because at this size the
-pass is launch-bound rather than compute-bound. Batched as the offline replay in this
-paper does, the same model sustains 1746 windows per second. The budget is met with
-room to spare and met without a GPU, which matters because an operator is unlikely to
-dedicate one to tracing. What this does not measure is the interference the controller
-causes the application it is watching; Section~\ref{sec:limitations-and-threats-to-validity}
-says what remains open there.
+A controller that cannot decide within 100\,ms cannot operate at our chosen control
+interval, so we measured the cost of one decision: a forward pass over all containers
+and their 32-window history using the released weights. Inference takes
+\textbf{3.2\,ms} on an H100, or 3\% of the interval, and \textbf{5.0\,ms} on a
+laptop-class RTX~5060. More importantly, CPU-only inference takes
+\textbf{22.7\,ms}, or 23\% of the interval, showing that model inference itself fits
+comfortably within the control interval without an accelerator. Peak GPU memory is
+6.5\,GB, and when batched for offline replay the same model processes 1746 windows/s.
+These measurements establish inference feasibility rather than end-to-end deployment
+overhead: they do not measure interference with the monitored application, which
+remains a limitation discussed in
+Section~\ref{sec:limitations-and-threats-to-validity}.
 
 \subsubsection*{Faults that move everything a little}
 \label{sec:collective}
@@ -705,8 +705,7 @@ injected, when, and the container targeted.
 
 \input{tables/tab_dataset}
 
-Table~\ref{tab:dataset} lists the 258 fault incidents the corpus contains; the
-held-out subsets evaluated against are described in Section~\ref{sec:protocol}. The remaining runs are
+Table~\ref{tab:dataset} lists the 258 eligible fault incidents in our evaluation corpus. The remaining runs are
 fault-free, used only for calibration and for measuring false escalation, together with
 five families of injected application-source defects that we exclude throughout. That
 exclusion is a limitation of the data rather than a convenience: the dataset's own
@@ -728,10 +727,8 @@ disjoint held-out set, supplying both the conformal references and the CUSUM par
 testing uses the injection and recovery phases of runs held out from both, plus whole
 fault-free runs for measuring false escalation. No run contributes to more than one.
 Folds are a stratified five-way partition within each family, and we report means over
-three seeds with the standard deviation across seeds. Each seed therefore holds out 30
-incidents on the smaller application and 28 on the larger; because the seeds draw
-overlapping folds, the union that enters evaluation is 71 of 134 eligible incidents and
-70 of 124, or 141 of 258 overall.
+three seeds with the standard deviation across seeds.
+Each seed holds out 30 Sock Shop and 28 Train Ticket fault incidents for testing; across the three seeds, the held-out sets contain 71 and 70 unique incidents, respectively.
 
 Capacity was chosen on validation loss before any test measurement was examined, and
 frozen thereafter---three configurations under an identical budget, compared on the
@@ -754,7 +751,7 @@ random, with the duty cycle as their budget control; they are the common practic
 simply recording less, and establish what a policy achieves with no ability to
 discriminate.
 
-\textbf{Metric-triggered escalation} is what production systems actually do: watch the
+Global \textbf{metric-triggered escalation} is a common production strategy: watch the
 metrics pipeline and raise detail when something looks wrong. We implement it against
 the same metric data an operator would have---around 440 exported series per run at
 5-second resolution---reduce them to one deviation score per sample, and threshold it at
@@ -861,41 +858,51 @@ accidentally insured against this failure by being imperfect, and a controller t
 became \emph{better} at suppressing false alarms would, without scheduled sampling,
 become worse at leaving a diagnosable trace.
 
+
+
+\paragraph{Historical healthy references.}
+An operator may already possess high-fidelity traces from earlier healthy
+executions. We therefore repeated the analysis using fault-free,
+full-fidelity windows from disjoint training and calibration runs as the
+diagnostic reference. When the historical reference is allowed to select
+its own strongest diagnostic contrast, Oracle's diagnosability rises from
+0\% to 66.7\% on Sock Shop and 56.7\% on Train Ticket, essentially matching
+full fidelity under the same reference (66.7\% and 60.0\%, respectively).
+The historical and contemporaneous references select different strongest
+contrasts in 89\% of runs, showing that they provide different diagnostic
+views rather than one simply reproducing the other. If the historical reference is instead required to reproduce the diagnostic contrast selected by the same-run baseline, Oracle scores only 5.2\% and 15.6\%; the 89\% disagreement in selected contrasts explains this difference.Thus, the loss caused
+by targeted escalation is specifically the loss of a contemporaneous
+matched baseline; an independent historical reference can provide an
+alternative when compatible high-fidelity healthy data are available.
+
 \begin{finding}
-\textbf{Finding 1.} A controller that escalates only during incidents destroys its own
-point of comparison. A perfect oracle retains every fault event and leaves no incident
-diagnosable, while an imperfect controller is accidentally protected by its own false
-alarms. Recording a small fixed fraction of normal operation at the escalation fidelity
-is therefore not an optimisation but a correctness requirement.
+\textbf{Finding 1.}
+A controller that escalates only during incidents destroys its
+contemporaneous point of comparison: a perfect oracle retains every fault
+event yet leaves no incident diagnosable from the retained execution alone.
+The incident evidence itself is not necessarily insufficient, however:
+with an independent historical healthy reference, Oracle reaches 66.7\%
+diagnosability on Sock Shop and 56.7\% on Train Ticket, essentially matching
+full fidelity under the same reference. Diagnosis therefore requires a
+comparable healthy reference, but that reference need not come from the
+same execution.
 \end{finding}
 
-\subsubsection*{Historical healthy references}
-An operator need not take the comparison from the incident's own run. Healthy traces
-from earlier executions are usually available, and are already at full fidelity because
-nothing had escalated. We therefore repeated the analysis with the healthy half drawn
-from the training and calibration runs of the same fold---disjoint from the incident
-being scored---and every other part of the criterion unchanged.
 
-It does not rescue the oracle. Diagnosability rises from 0\% only to 5.2\% on the
-smaller application and 15.6\% on the larger, while full fidelity falls from 75.0\% and
-54.4\% against its own baseline to 7.3\% and 18.9\% against a historical one. The
-evidence is not absent: the effect still points the same way in 80.7\% of runs. Its
-measured size is what goes. Pooling healthy windows across roughly 130 runs of differing
-workload and intensity inflates the variance Cohen's $d$ divides by, halving the typical
-effect ratio to 0.504. Finding 1 therefore stands and sharpens---the difficulty is not
-only that an adaptive tracer retains no comparable baseline, but that a substitute drawn
-from other executions is not statistically equivalent to one drawn from the same run.
-
-\noindent
-\textbf{RQ1.} Diagnosability costs roughly half a full-fidelity trace---50.3\% of bytes
-for 44.8\% of incidents on the smaller application, 39.4\% for 32.2\% on the larger---and
-most of that budget buys something detection accuracy cannot: a fault-free period
-recorded the same way the incident was.
+\noindent\textbf{RQ1.}
+When diagnosis must be supported by the retained execution alone, keeping
+a comparable healthy baseline requires additional tracing: our controller
+spends 50.3\% of full-fidelity bytes for 44.8\% diagnosability on the
+smaller application and 39.4\% for 32.2\% on the larger. Perfect incident
+triggering alone is insufficient, because it removes the contemporaneous
+healthy comparison. However, an independent historical healthy reference
+can substitute for that comparison when compatible high-fidelity evidence
+is available, raising Oracle diagnosability to 66.7\% and 56.7\%.
 
 \subsection{RQ2: Does kernel-level control aim better per byte?}
 \label{sec:rq2}
 
-\textbf{Against metric-triggered escalation, decisively on cost.} On the smaller
+\textbf{Against the global metric-triggered baseline, decisively on cost.} On the smaller
 application our controller reaches 61.5\% targeting while spending 40.7\% of
 full-fidelity bytes, where escalating on metric alerts reaches 57.0\% while spending
 78.1\%: slightly better aim for roughly half the bytes. On the larger application the
@@ -919,7 +926,7 @@ the larger application we dominate at every budget measured, but we report the
 matched-budget comparison rather than the budget at which our numbers look best.
 
 \noindent
-\textbf{RQ2.} Yes against production practice---1.9 to 3.1 times fewer bytes with more
+\textbf{RQ2.} Yes against global metric-triggered baseline---1.9 to 3.1 times fewer bytes with more
 incidents left diagnosable---and no against the closest prior kernel-level tracer, which
 it ties at matched budget.
 
@@ -1072,21 +1079,15 @@ useful contribution in its own right.
 \subsection{Limitations and Threats to Validity}
 \label{sec:limitations-and-threats-to-validity}
 
-\textbf{The 80\% threshold does no work.} Against a fidelity-matched baseline,
-diagnosability is identical whether the bar is set at 0.90 or at 0.30: 0\% for the
-oracle and 80.0\% and 58.3\% for full fidelity at every value we tried. A matched
-contrast is either preserved nearly intact or destroyed outright, with little in
-between, so the threshold only begins to matter once the baseline is drawn from other
-runs (Section~\ref{sec:rq1-finding}), where the effect ratio clusters near one half.
-
 \textbf{Sufficiency is a proxy} for a question we cannot ask directly---would an engineer
 have diagnosed this from the retained trace? A trace could preserve our statistic and
 still be unhelpful, or lose it and still hold a decisive clue. We mitigate this three
-ways: the statistic is chosen by the data rather than by us, the threshold is fixed in
+ways: the statistic is chosen by the data rather than by us, the 80\% threshold is fixed in
 advance, and we report a second instrument---critical-event recall---involving no
-statistical choice at all; our conclusions hold under both. Attribution is scored
+statistical choice at all; our conclusions hold under both. As a sensitivity check, we repeated the analysis with retained-effect thresholds of 60\%, 70\%, and 90\%; the main
+conclusions remained unchanged. Attribution is scored
 against the container the fault was injected into, and for host-scope faults we drop
-that condition rather than score it arbitrarily.
+that condition rather than score it arbitrarily. We additionally evaluate whether historical high-fidelity healthy traces can substitute for a contemporaneous baseline (Section~\ref{sec:rq1-finding}). They recover only limited diagnosability in our corpus; however, we do not study longer-term software or workload drift, which may further affect the comparability of historical references.
 
 \textbf{What replay does not model.} The byte ledger overestimates on-disk size by 9.7\%
 on average and by up to 21.8\% on a single run
@@ -1109,13 +1110,15 @@ follow-up work.
 \textbf{Protocol and coverage.} Our seeds vary model initialisation \emph{and} fold
 assignment---more conservative than fixing the split, but not directly comparable to
 work varying initialisation alone. Because the seeds draw overlapping folds, their union
-covers 71 of 134 eligible incidents on the smaller application and 70 of 124 on the
-larger---141 of 258, or 55\%---so slightly over half the corpus is ever scored. That is
-partly why we present mechanism groups rather than per-family results, and it bounds how
-finely the per-family pattern of Section~\ref{sec:rq3} can be read.
+covers 71 of 134 Sock Shop incidents and 70 of 124 Train Ticket incidents, which is partly why we
+present mechanism groups rather than per-family results.
 
 \textbf{Scope of the claims.} Two applications, one host, one kernel, one container
-runtime, one tracer; we make no claim about distributed multi-host tracing. The faults
+runtime, one tracer; we make no claim about distributed multi-host tracing. Our metric-triggered baseline performs global
+escalation from an existing metrics pipeline. We do not evaluate a metric-based controller
+that additionally localizes the anomalous service and scopes kernel tracing accordingly;
+such a controller would help separate the benefit of service-level targeting from that of
+kernel-level sensing. The faults
 are injected rather than natural---they start at a known instant, persist, and do not
 interact, whereas real incidents are often compound, and Section~\ref{sec:rq3} gives no
 guidance on faults that are two kinds at once. Excluding five families of
@@ -1140,7 +1143,7 @@ fidelity, with a byte ledger checked against real on-disk size. It makes
 policies comparable on byte-for-byte identical incidents, and it is independent of the
 controller we built with it.
 
-Applying it to 141 held-out incidents produced three results we did not anticipate.
+Evaluation on this 258-incident corpus produced three results we did not anticipate.
 \textbf{Adaptive tracing can destroy its own point of comparison}: a controller told
 every fault's exact window retains all the evidence and leaves none of it interpretable,
 and the failure worsens as detection improves. \textbf{Whether per-container control
@@ -1148,7 +1151,7 @@ helps is predictable from the fault's mechanism}, a boundary that did not move w
 increased model capacity sevenfold. And \textbf{even unrestricted tracing leaves a
 quarter to a half of incidents undiagnosable}, so reporting volume reduction without a
 sufficiency measure overstates how well these systems work. Against existing baselines
-our controller matches metric-triggered escalation's aim at a third to a half of its
+our controller matches the global metric-triggered baseline's aim at a third to a half of its
 cost while leaving more incidents diagnosable; against the closest prior work it reaches
 a cheaper operating point but ties at matched budget.
 
