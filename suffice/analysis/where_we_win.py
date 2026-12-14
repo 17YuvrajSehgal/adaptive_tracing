@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 analysis/where_we_win.py — characterise WHICH fault classes the controller aims at
-well, and which it does not. This is RQ5 in DOCS/plan.md, and it is the question the
+well, and which it does not. This is RQ5 in research-docs/plan.md, and it is the question the
 paper can answer honestly even where the headline comparison is a tie.
 
 Compares like with like: every policy is represented by its variant closest to a

@@ -1,4 +1,4 @@
-# DOCS — start here
+# research-docs — start here
 
 Written 2026-10-01 for the adaptive-tracing paper with a 33-hour deadline. These four files
 exist so that a fresh session can pick the work up without being re-briefed.

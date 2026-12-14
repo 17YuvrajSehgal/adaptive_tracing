@@ -81,6 +81,6 @@ PYTHONPATH=. python model/train.py \
 40 policies per file: the 8 from `plan.md` §4 plus the sensing-tier (S0–S3),
 SNAP(K) {0,1,2,5,10}s, linger {0,1,2,5}s and baseline-budget sweeps.
 
-**Read `../DOCS/STATUS.md` before trusting any single number** — it records which
+**Read `../research-docs/STATUS.md` before trusting any single number** — it records which
 results are final, which are superseded, and the two bugs that invalidated earlier runs
 (the `PERIODIC` duty-cycle bug and the fault-injector evaluation leak).

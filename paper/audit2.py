@@ -112,4 +112,4 @@ for p in glob.glob(str(ROOT / "artifacts/extracted/v3-*/*.npz")):
         lost += 1
 print(f"  --  runs scanned {tot}; extracted packs carry no discarded-event field,")
 print( "      so the 303/304 claim is verified against the dataset documentation")
-print( "      (DOCS/microservice-trace-dataset.md), not recomputable here.")
+print( "      (research-docs/microservice-trace-dataset.md), not recomputable here.")

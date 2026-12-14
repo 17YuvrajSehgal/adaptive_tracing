@@ -33,7 +33,7 @@ Sequence unit: a complete request on Apache; **fixed 100 ms per-thread windows**
 
 ## 2. The reviews — what the field already told us is wrong with it
 
-From `DOCS/reviewer_comments.txt`. The meta-review asked for two things:
+From `research-docs/reviewer_comments.txt`. The meta-review asked for two things:
 
 > - Either validate the approach on distributed systems or revise the paper to explicitly state
 >   that it targets monolithic systems.
@@ -101,7 +101,7 @@ adaptive_tracer/
     NpzDataset.py              220   ood_metrics.py 86   validate_*.py
   tools/                       table/plot generators for the JSS paper
   research-paper/main paper.tex          1187 lines (elsarticle)
-  DOCS/final/                  end-to-end experiment reference, inference eval, env setup
+  research-docs/final/                  end-to-end experiment reference, inference eval, env setup
   compute-canada-new-trillium/ compute-canada-new-nibi/   cluster scripts
   micro-service-trace-data/    ← v1 Sock Shop results: 5 scenarios × 5 runs, load CSV +
                                  metrics + run.log per run. NOT the v2 dataset.

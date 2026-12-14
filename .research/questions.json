@@ -1,0 +1,22 @@
+[
+  {
+    "id": "Q-001",
+    "text": "Record the past decisions from plan.md (amendments A1-A7) and the key findings in STATUS.md as dated journal decision entries?",
+    "blocking": false,
+    "needs": "anyone",
+    "context": "Adopted project is far along; the journal only holds the adopt, reorganization and venue entries.",
+    "status": "open",
+    "asked_at": "2026-12-14T12:00-05:00",
+    "asked_by": "claude",
+    "answer": "",
+    "answered_by": "",
+    "answered_at": "",
+    "issue": null,
+    "default": "Yes: one decision entry per amendment, title carries the original date",
+    "found": "",
+    "sources": [],
+    "options": [],
+    "recommend": "Yes",
+    "after": ""
+  }
+]

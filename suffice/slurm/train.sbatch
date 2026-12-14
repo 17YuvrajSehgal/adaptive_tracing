@@ -11,7 +11,7 @@
 #
 # SUBMIT FROM trig-login01, not tri-login01 -- the GPUs are on the other half of
 # Trillium and `sinfo` on the default login node reports none. See
-# DOCS/trillium-access.md.
+# research-docs/trillium-access.md.
 #
 # NO --mem on Trillium: the scheduler rejects it outright. Memory comes with the
 # GPU -- 186 GiB of host RAM per GPU, or the node's full 745 GiB for a whole-node

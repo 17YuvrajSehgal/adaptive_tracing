@@ -21,7 +21,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT / "zenodo-package"
-PAPER = ROOT / "DOCS" / "FSE-research-paper-2027-Yuvraj-Sehgal"
+PAPER = ROOT / "paper"
 
 # Anything matching these must not survive into the package.
 FORBIDDEN = re.compile(r"yuvraj|sehgal|brocku|brock\b|trillium|17yuv", re.I)
@@ -33,7 +33,6 @@ REWRITE = [
     (r"/scratch/yuvraj17/suffice", "$WORK/code"),
     (r"/scratch/yuvraj17", "$WORK"),
     (r"yuvraj17", "$USER"),
-    (r"DOCS/FSE-research-paper-2027-Yuvraj-Sehgal", "paper"),
     (r"FSE-research-paper-2027-Yuvraj-Sehgal", "paper"),
     (r"tri-login\d*|trig-login\d*", "LOGIN-NODE"),
     (r"[Tt]rillium", "the cluster"),

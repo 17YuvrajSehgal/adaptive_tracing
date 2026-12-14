@@ -9,7 +9,7 @@ obtained, and Train Ticket already carries the benchmark claim), parker2020distr
 shafer2008tutorial, which is already cited in Section 2.
 
 Written as a FILE: these strings are full of backslashes, and bash heredocs collapse
-them (DOCS/STATUS.md records the resulting corruption).
+them (research-docs/STATUS.md records the resulting corruption).
 """
 import pathlib
 import sys

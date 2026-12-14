@@ -3,7 +3,7 @@
 Written before any prose, so the claims and the evidence are pinned to each other and
 we cannot drift into writing something the data does not support.
 
-Companion to `DOCS/plan.md` (frozen plan) and `DOCS/STATUS.md` (live ledger).
+Companion to `research-docs/plan.md` (frozen plan) and `research-docs/STATUS.md` (live ledger).
 
 ---
 

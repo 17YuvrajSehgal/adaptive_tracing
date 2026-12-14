@@ -11,7 +11,7 @@ than counts alone. It has to come from the data, because the whole point is that
 numbers are not what a reader would guess.
 
 Usage:
-    python analysis/representation.py --out DOCS/.../tables
+    python analysis/representation.py --out paper/tables
 """
 from __future__ import annotations
 
@@ -178,7 +178,7 @@ def contrast_table(out: pathlib.Path, service="front-end",
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="DOCS/FSE-research-paper-2027-Yuvraj-Sehgal/tables")
+    ap.add_argument("--out", default="paper/tables")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

@@ -2,7 +2,7 @@
 """
 pack/build_pack.py — turn the per-run extractions into one RAM-resident training pack.
 
-Design constraint from DOCS/plan.md s8: the DataLoader must never do real I/O.  So
+Design constraint from research-docs/plan.md s8: the DataLoader must never do real I/O.  So
 everything lands in a handful of big `.npy` memmaps (never one file per sample --
 the inode quota is at 1.97M of 10M), small enough to sit in page cache for the whole
 job.

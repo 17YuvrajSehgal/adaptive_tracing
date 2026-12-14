@@ -1,0 +1,281 @@
+Dear authors,
+
+Thank you for submitting your paper to FSE 2027:
+
+#3253: What Should an Adaptive Tracer Optimize? Measuring Diagnostic
+Sufficiency Under a Byte Budget
+
+We are pleased to inform you that your paper will proceed to the next
+phase of the review process. The reviews are now available in HotCRP:
+
+https://fse2027.hotcrp.com/paper/3253
+
+Author response: You may now submit a response to the reviews through
+HotCRP. The deadline for submitting your response is Dec 18, 2026,
+Friday, AOE. The response is limited to 1000 words. The response must be
+text-only, without attaching any files in HotCRP.
+
+We encourage you to use the response to clarify any misunderstandings,
+address factual errors, and answer questions raised by the reviewers.
+Please refrain from introducing new contributions or results that were
+not part of the original submission. Reviewers are not expected to read
+beyond the specified word limit. If the reviewers have raised specific
+questions, we encourage you to prioritize addressing them in your
+response.
+
+Next steps: Once the author response period closes, the reviewers, area
+chair, and program chairs will discuss your paper, taking your response
+into consideration.
+
+Please ensure that your response maintains the double-anonymous nature
+of the review process and does not reveal the authors' identities,
+either directly or indirectly, including through links to non-anonymized
+repositories.
+
+Thank you again for submitting your work to FSE 2027.
+
+Best regards,
+Baishakhi Ray and Michael Pradel
+FSE 2027 Program Co-Chairs
+
+####
+
+Review #3253A
+===========================================================================
+
+Overall merit
+-------------
+3. Weak accept
+
+Reviewer expertise
+------------------
+3. Knowledgeable
+
+Novelty
+-------
+3. New contribution
+
+Rigor
+-----
+3. Good
+
+Relevance
+---------
+3. Relevant
+
+Verifiability and Transparency
+------------------------------
+3. Verifiable and transparent
+
+Presentation
+------------
+3. Good presentation
+
+Paper summary
+-------------
+The paper reframes adaptive tracing: the target should be diagnosability of the retained trace, not detection. Diagnosis is comparative, so a retained trace needs a matched healthy baseline as well as the fault. An oracle given each fault's exact window and target retains 100% of fault-window events yet leaves 0% of incidents diagnosable from the retained execution alone, on both applications. Adding 5% scheduled full-fidelity sampling raises that to 41.7% / 28.9%; an independent historical healthy reference raises it to 66.7% / 56.7%.
+
+The authors define diagnostic sufficiency (strongest Cohen's d contrast in the full trace, preserved in direction, at least 80% of magnitude, with correct attribution), build a replay simulator with an analytic byte ledger, and collect a corpus of 304 runs / 258 incidents across 22 fault families on Sock Shop and Train Ticket. Their per-container controller writes 1.9 to 3.1 times fewer bytes than global metric-triggered escalation while leaving more incidents diagnosable. Against the closest prior kernel tracer, LMAT, it ties at matched budget.
+
+Strength
+--------
+- The oracle result is the paper's centrepiece, and it is sharp: perfect detection can destroy diagnosability, and the failure worsens as detection improves. The mechanism -- conditioning fidelity on detection removes the matched baseline -- is clearly explained and repaired in two distinct ways.
+
+- The instruments are a real contribution. The replay simulator lets every policy be compared on byte-for-byte identical incidents, and the byte ledger is checked against on-disk size (100.0% identity replay; 9.7% mean overestimate, always positive, cancelling in ratios).
+
+- Honesty throughout. The matched-budget comparison with LMAT is reported as a null result; the metric-blindness hypothesis is reported as not holding; the transfer experiment is single-seed and degraded; the code-defect families the approach handles worst are excluded and flagged as favourable bias.
+
+- The leakage disclosure in S8.1 is valuable: fault-injector sidecars inflated targeting by about 19 points before blinding. That warning generalises beyond this controller.
+
+- Mechanism-level analysis in S7.3 is predictive: per-container control helps faults that relocate misbehaviour between services, not host-wide or intra-container faults, and a sevenfold capacity increase does not change that boundary.
+
+- Calibration is tight: conformal + CUSUM false-escalation rate 0.0096–0.0098 against a nominal 0.01, using fault-free data only.
+
+Weaknesses
+----------
+- Diagnostic sufficiency is an unvalidated proxy. No engineering study shows it tracks whether a person could diagnose the incident. The ceiling is telling: even full fidelity leaves only 75.0% / 54.4% diagnosable. Either kernel traces are often insufficient, or the strongest-contrast statistic with an 80% threshold is too strict. The paper cannot tell which.
+
+- The controller does not beat the closest prior work. At matched budget, targeting 55.8% vs 56.5%, fault-event recall 67.6% vs 67.8%, diagnosability 44.8% vs 46.9% on Sock Shop — all within seed variation, with only three seeds. Its advantage over metric-triggered escalation is largely that the metric baseline escalates globally.
+
+- The missing baseline matters. The authors do not evaluate a metric-based controller that also localises the anomalous service and scopes tracing accordingly. That would separate the benefit of service-level targeting from kernel-level sensing.
+
+- Absolute diagnosability remains low: 36.5% / 26.7% at K=0, 44.8% / 32.2% at K=2s. A controller that leaves two-thirds of incidents undiagnosable on Train Ticket is a modest advance, whatever the byte saving.
+
+- No live deployment. Inference fits in the 100 ms window (3.2 ms on H100, 22.7 ms CPU-only), but interference with the monitored application was not measured, and the original machines are no longer available. For a tracing paper, that is the main gap.
+
+- Scope is narrow: two applications, one host, one kernel, one runtime, one tracer, injected single faults with known onset, no interaction. Transfer is one seed, with fault-event recall falling from 38.6% to 14.6%.
+
+- The sensing floor dominates on the smaller application (19.9% of full-fidelity bytes before any decision), so much of the cost is the tier choice, not the controller's decisions.
+
+Detailed comments for authors
+-----------------------------
+1. Validate sufficiency, or soften it. An expert study on a sample of retained traces -- would an engineer reach the same diagnosis? -- is the missing link between the proxy and the claim.
+
+2. Explain the full-fidelity ceiling. If 25–46% of incidents are undiagnosable even with everything retained, say whether that reflects the statistic, the attribution rule, or a real limit of kernel traces.
+
+3. Add the metric-localising baseline, or state clearly that the 1.9–3.1x saving over metric-triggered escalation may come from scoping, not from kernel sensing.
+
+4. Report per-family results, not only mechanism groups, in the main paper or supplement. Mechanism groups hide which of the 22 families drive the averages, and test coverage is only 71/134 and 70/124 incidents.
+
+5. Quantify the cost of the 5% scheduled sampling on your own controller, not only on Oracle. It barely changes your controller (45.8% to 44.8%), which suggests false escalations are doing that work -- say so plainly as a design recommendation.
+
+6. The ring-buffer model is optimistic (shared pool, not per-CPU buffers). Bound how much that flatters the K=10s result.
+
+Artifact assessment
+-------------------
+3. Satisfactory
+
+Comments on artifact
+--------------------
+The record contains 3 files, 2.7 GB in total:
+- derived-sockshop.tar.gz — 1.3 GB
+- derived-trainticket.tar.gz — 1.0 GB
+- replication-package-core.zip — 342.6 MB
+
+That matches the paper's core claims by file name and structure. The core zip preview lists the controller (code/analysis/trace_controller.py, control.py), the replay simulator (code/replay/core.py, policies.py, smoke.py), extensive analysis and experiment scripts, model code and trained weights (models/final-ss-s0–s2, final-tt-s0–s2, each with best.pt), results CSVs for the main and transfer runs, paper audit scripts, a README.md, MANIFEST.sha256, and assemble_data.sh. The Zenodo description states the derived per-(window, container) measurements for all 304 runs (~22 GB uncompressed) are in the two archives, and that tables regenerate byte-identically from the included results with a single command, as described in the README.
+
+Questions for author response
+-----------------------------
+1. How closely does diagnostic sufficiency track engineer judgement? Have you checked any retained traces against human diagnosis?
+
+2. What happens against a metric-based controller that localises the service before scoping tracing? Does the kernel-sensing advantage survive?
+
+3. Why is full fidelity only 75.0% / 54.4% diagnosable -- is the statistic too strict, or are those incidents undiagnosable from kernel data at all?
+
+4. How stable is the historical healthy reference under workload or software drift over weeks, rather than across disjoint runs in the same corpus?
+
+5. Can you measure, even on different hardware, the application's latency/throughput with the controller running, or is the deployment claim limited to replay?
+
+6. With only three seeds and a null result against LMAT, what sample would distinguish a real difference from equivalence?
+
+
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+
+Review #3253B
+===========================================================================
+
+Overall merit
+-------------
+2. Weak reject
+
+Reviewer expertise
+------------------
+2. Some familiarity
+
+Novelty
+-------
+2. Incremental improvement
+
+Rigor
+-----
+3. Good
+
+Relevance
+---------
+3. Relevant
+
+Verifiability and Transparency
+------------------------------
+3. Verifiable and transparent
+
+Presentation
+------------
+3. Good presentation
+
+Paper summary
+-------------
+The paper studies adaptive kernel tracing for microservices. A controller watches a cheap, always-on kernel stream and decides whether to record in full detail and for which containers. The authors also propose a new measure for judging tracers, "diagnostic sufficiency": whether the retained trace still keeps enough fault and normal data to support a diagnosis. They record 304 runs of Sock Shop and Train Ticket at full fidelity and replay eight policies on the same incidents. Their approach writes 1.9 to 3.1 times fewer bytes than global metric-triggered escalation while leaving more incidents diagnosable, and ties with the closest prior kernel tracer at a matched budget.
+
+Strength
+--------
+- The replay simulator lets every tracing policy be compared on identical incidents, with a byte cost checked against real on-disk size.
+
+Weaknesses
+----------
+- The main idea that diagnosis needs a matched baseline of normal behaviour, is long established, and the proposed sufficiency measure appears fragile.
+
+- The evaluation does not support the paper's central claim that deciding "where" is what helps. The comparison results in a tie, and the setting is small and seems artificial.
+
+Detailed comments for authors
+-----------------------------
+Overall, the authors have explored an interesting question about what adaptive tracers should optimize. The authors have done fantastic work implementing the replay tool. My concerns are mainly about how new the core idea is and whether the evaluation supports the claims.
+
+My first concern is novelty. The paper's main insight is that diagnosing an incident needs a comparison with normal behaviour. That idea is well established. Sambasivan et al. (NSDI 2011) explicitly describe comparing request flows from problematic and non-problematic execution periods. The measure scores any policy without matched fault-free data as insufficient by definition, so the oracle's 0% is fixed before any data is examined. Once a historical healthy reference is supplied, the oracle nearly matches full fidelity. So what do the authors see as new here beyond this established practice?
+
+My second concern is whether diagnostic sufficiency measures what it claims. The score finds the single largest normal-vs-fault difference in the full trace and checks whether it survives in the retained trace. Picking one maximum out of thousands of candidates can give noisy results. Have the authors checked whether an existing root-cause method blames the same service on full and retained traces?
+
+Regarding the model, the paper never discusses or shows that a 15M-parameter attention model is needed. there is no comparison with a simpler detector on the same features. The paper also leaves out key details, such as the number of layers and what each of the four output heads predicts. The authors should state these so the model can be understood and reproduced. Is the 15M-parameter model needed, or would a simple per-feature detector with the same CUSUM rule perform similarly?
+
+Questions for author response
+-----------------------------
+1. What is new about the diagnostic-sufficiency finding beyond established baseline comparison, such as Sambasivan et al. (NSDI 2011)?
+
+2. Would a simple per-feature detector with the same CUSUM rule perform as well as the 15M-parameter model?
+
+
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+
+Review #3253C
+===========================================================================
+
+Overall merit
+-------------
+2. Weak reject
+
+Reviewer expertise
+------------------
+3. Knowledgeable
+
+Novelty
+-------
+2. Incremental improvement
+
+Rigor
+-----
+2. Average
+
+Relevance
+---------
+3. Relevant
+
+Verifiability and Transparency
+------------------------------
+2. Partially verifiable and transparent
+
+Presentation
+------------
+2. Needs improvement
+
+Paper summary
+-------------
+This paper studies what an adaptive kernel tracer for microservices should optimize under a byte budget. It shows that escalating LTTng recording solely upon incident detection removes the matched healthy baseline needed for diagnosis, leaving even an oracle trigger with 0% diagnosability without scheduled healthy sampling or historical references. The authors define diagnostic sufficiency via Cohen's $d$, build a CTF byte-ledger replay simulator over 304 runs across Sock Shop and Train Ticket, and propose a per-container controller named `SUFFICE`. Experiments compare `SUFFICE` against periodic and random sampling, global metric-triggered escalation, and LMAT.
+
+Strength
+--------
+- Showing that incident-only escalation removes the matched healthy baseline needed for comparative diagnosis is a useful observation for adaptive tracing evaluation.
+- Collecting 304 full-fidelity LTTng microservice runs and building a byte-ledger replay simulator enable fair policy comparisons on identical incidents.
+
+Weaknesses
+----------
+- Unclear positioning and missing methodology overview.
+- Limited trace- and container-specific novelty.
+- Unproven value of kernel-level sensing and missing live overhead evaluation.
+- Missing model specifications and per-family incident distributions.
+
+Detailed comments for authors
+-----------------------------
+
+My main concerns:
+1. Unclear positioning and missing methodology overview. The abstract splits focus across baseline destruction, replay tools, and per-container control without clarifying the main contribution, while Section 1 leaves the methodology vague and never introduces the name `SUFFICE` before Table 3. Section 3 also jumps straight into LTTng levels and metric formulas without an overall design overview explaining how cheap sensing captures *what* evidence to keep, *when* to escalate, and *which* container to target.
+2. Limited trace- and container-specific novelty. Neither Section 3 nor Section 4 models kernel-trace causal structure or microservice container topology such as inter-service call paths. Diagnostic sufficiency uses univariate Cohen's $d$ over 100 ms bins, targeting efficiency in Equation 2 checks only whether bytes fall inside the fault time window rather than the faulty container, and the controller combines standard axial attention, conformal $p$-values, CUSUM, and periodic sampling.
+3. High localization precision required for per-container scoping. Scoping $L_2$ tracing to selected containers demands high localization accuracy because choosing the wrong service permanently drops full-fidelity events from the true faulty container. In Table 3, `SUFFICE` reaches only 32.2%–44.8% diagnosability, ties host-level LMAT at a matched budget on Sock Shop at 44.8% versus 46.9%, and degrades on host-wide contention and intra-container stalls.
+4. Unproven value of kernel-level sensing. RQ2 compares 100 ms per-container `SUFFICE` only against 5-second global metric escalation, omitting a per-container metric-triggered baseline that scopes $L_2$ tracing using anomalous container metrics. In addition, `SUFFICE` ties LMAT at matched budget, drops by 6.8 targeting points on the metric-missed runs in Section 8.3, excludes five code-defect families, and lacks live-deployment measurements of runtime interference.
+5. Missing model specifications and per-family incident distributions. Section 4.2 omits the exact architecture of the 14.95M-parameter model, the feature subsets predicted by each of the four heads across the 373 features, and the concrete negative log-likelihood loss functions. Section 1 and Table 2 also group the 258 incidents into four coarse buckets without reporting per-family counts across the 22 retained families, the five excluded families, and the remaining runs out of 304.
+
+Questions for author response
+-----------------------------
+1. How does `SUFFICE` compare against a per-container metric-triggered baseline that escalates $L_2$ tracing only for services with anomalous container metrics?
+2. What are the exact architecture, four head targets, and loss functions of the model in Section 4.2, and what are the per-family run counts across all 304 runs?
+3. What is the live runtime impact on application latency and throughput when running always-on $L_1$ kernel tracing, 100 ms aggregation, and model inference?

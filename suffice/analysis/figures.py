@@ -7,7 +7,7 @@ numbers disagree with the table beside it is worse than no figure. Mean within a
 first, then mean and std ACROSS seeds, and code_* families excluded throughout.
 
 Usage:
-    python analysis/figures.py f3 --out DOCS/.../figures
+    python analysis/figures.py f3 --out paper/figures
 """
 from __future__ import annotations
 
@@ -161,7 +161,7 @@ def fig3(out: pathlib.Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("which", choices=["f1", "f2", "f3", "f4", "all"])
-    ap.add_argument("--out", default="DOCS/FSE-research-paper-2027-Yuvraj-Sehgal/figures")
+    ap.add_argument("--out", default="paper/figures")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     for k in (("f1", "f2", "f3", "f4") if a.which == "all" else (a.which,)):
@@ -183,7 +183,7 @@ F4_RUNS = (
     ("fork_storm_aggressive_steady_r5", "a process storm floods the host",
      "host-wide fault, no single service to blame"),
 )
-TL = pathlib.Path("DOCS/FSE-research-paper-2027-Yuvraj-Sehgal/figures/timeline")
+TL = pathlib.Path("paper/figures/timeline")
 
 
 def _timeline(run: str, policy: str = "SUFFICE(snap=2s)"):

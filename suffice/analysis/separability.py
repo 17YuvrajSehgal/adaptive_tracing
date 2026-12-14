@@ -2,7 +2,7 @@
 """
 analysis/separability.py — does the extracted feature set actually see each fault?
 
-This is P1 from DOCS/plan.md s3, run early and used here as a honesty check on the
+This is P1 from research-docs/plan.md s3, run early and used here as a honesty check on the
 extraction rather than as a result: for every run, compare the TARGET container's
 feature vectors during the injection window against the same container's own
 baseline window, and report the largest standardised difference (Cohen's d).

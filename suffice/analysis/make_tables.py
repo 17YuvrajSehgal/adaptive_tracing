@@ -12,7 +12,7 @@ never bolded -- "records everything" is trivially best at retention and bolding 
 mislead.
 
 Usage:
-    python analysis/make_tables.py --out ../DOCS/FSE-.../tables
+    python analysis/make_tables.py --out ../paper/tables
 """
 from __future__ import annotations
 

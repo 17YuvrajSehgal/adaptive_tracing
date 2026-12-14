@@ -2,7 +2,7 @@
 """
 model/net.py — SUFFICE's behaviour model.
 
-Three levels, matching DOCS/plan.md s5 as amended by A3 (the token-level encoder was
+Three levels, matching research-docs/plan.md s5 as amended by A3 (the token-level encoder was
 dropped after measurement: a run carries ~276M events over 240 s, so a 100 ms window
 holds ~115k events and autoregression over tokens is the wrong abstraction at this
 scale).

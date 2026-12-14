@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step A of DOCS/STATUS.md s3: rank model capacity on VALIDATION LOSS ONLY.
+# Step A of research-docs/STATUS.md s3: rank model capacity on VALIDATION LOSS ONLY.
 #
 # 15 epochs, not 30: we are ranking three configs, not producing the final model.
 # All three get the identical budget, so the comparison is fair, and the winner is

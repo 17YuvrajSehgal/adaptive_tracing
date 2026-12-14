@@ -549,7 +549,7 @@ do not depend on each other.
   at mean ± std over 3 seeds. Never report the best seed. If the large model wins on
   validation and then loses on test, that is reported as-is.
 
-  Live ledger of done/not-done and the cut list: `DOCS/STATUS.md`.
+  Live ledger of done/not-done and the cut list: `research-docs/STATUS.md`.
 
 - **2026-10-02 — A6. Container attribution uses `docker top` PIDs, not TIDs.**
   `docker top <c> -eo pid,tid,…` runs `ps` without `-L`, so it lists a container's *processes*,

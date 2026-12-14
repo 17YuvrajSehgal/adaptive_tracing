@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-analysis/sufficiency.py — P1 from DOCS/plan.md s3.
+analysis/sufficiency.py — P1 from research-docs/plan.md s3.
 
 The question the paper exists to answer: after the controller threw bytes away, is
 what remains still enough to DIAGNOSE the incident?

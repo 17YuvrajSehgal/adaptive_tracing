@@ -5,7 +5,7 @@ replay/core.py — the trace replay simulator.
 Given a run that was recorded at FULL fidelity, compute exactly what any tracing
 configuration would have captured, and what it would have cost in bytes.
 
-This is what makes every policy comparable on identical incidents (DOCS/plan.md s6).
+This is what makes every policy comparable on identical incidents (research-docs/plan.md s6).
 
 WHY IT IS EXACT, NOT A SIMULATION
 ---------------------------------

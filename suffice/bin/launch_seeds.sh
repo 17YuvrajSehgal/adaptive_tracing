@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step C of DOCS/STATUS.md: 3 seeds of the FROZEN config (384/4, won on validation).
+# Step C of research-docs/STATUS.md: 3 seeds of the FROZEN config (384/4, won on validation).
 #
 # Wall clock from the sweep, not guessed: large took 13.5 min for 15 epochs on the
 # Sock Shop pack -> ~27 s/epoch -> 30 epochs ~ 14 min. Train Ticket's pack has 1.8x

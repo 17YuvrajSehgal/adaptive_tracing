@@ -1,0 +1,24 @@
+{
+  "name": "adaptive_tracing",
+  "title": "What Should an Adaptive Tracer Optimize? Measuring Diagnostic Sufficiency Under a Byte Budget",
+  "kind": "revision",
+  "owner": "Yuvraj Sehgal",
+  "thesis_link": "M.Sc. thesis: performance analysis with kernel tracing (LTTng, eBPF), adaptive tracing",
+  "dirs": {
+    "docs": "research-docs",
+    "artifact": ".",
+    "papers": "research-docs/papers",
+    "notes": "research-docs/notes",
+    "paper": "paper",
+    "experiments": "suffice/experiments"
+  },
+  "journal_after_edits": 8,
+  "wsl_distro": "Ubuntu",
+  "readers_parallel": 20,
+  "question_nudge": true,
+  "github": {
+    "repo": "17YuvrajSehgal/adaptive_tracing"
+  },
+  "created": "2026-12-14T11:59-05:00",
+  "engine_version": "0.7.0"
+}
