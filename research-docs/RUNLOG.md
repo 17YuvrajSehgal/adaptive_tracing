@@ -1,0 +1,1 @@
+- 2026-12-16 | F3 | python -W ignore suffice/analysis/rebuttal_facts/f3_threshold.py | commit 1ad0919 | laptop | rebuilt sufficiency matches stored verdicts; full fidelity and Oracle constant 0.30-0.90; denominators include 2 fault-free runs per seed | artifacts/results/rebuttal/f3_threshold.csv

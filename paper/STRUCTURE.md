@@ -3,7 +3,7 @@
 Written before any prose, so the claims and the evidence are pinned to each other and
 we cannot drift into writing something the data does not support.
 
-Companion to `research-docs/plan.md` (frozen plan) and `research-docs/STATUS.md` (live ledger).
+Companion to `research-docs/submission-plan.md` (frozen plan) and `research-docs/STATUS.md` (live ledger).
 
 ---
 
@@ -11,7 +11,7 @@ Companion to `research-docs/plan.md` (frozen plan) and `research-docs/STATUS.md`
 
 **This is a measurement-and-methodology paper, not a method-beats-method paper.**
 
-The original thesis in `plan.md` §0 was:
+The original thesis in `submission-plan.md` §0 was:
 
 > *"...the metric-triggered escalation that real deployments use is provably blind to
 > a measurable fraction of real faults, while a kernel-level model is not."*
@@ -52,8 +52,8 @@ Contributions, in the order a reviewer should value them:
 |---|---|---|
 | `code_*` families | **EXCLUDED from all results** | the dataset itself measures 3 of 5 as inert (injection == recovery); including them tests nothing and drags every aggregate |
 | applications | Sock Shop (22 families) + Train Ticket (20) | |
-| seeds | 3, mean ± std, never the best seed | `plan.md` §5 |
-| capacity | frozen 384/4 on validation loss before any test number was read | `plan.md` A7/A8 |
+| seeds | 3, mean ± std, never the best seed | `submission-plan.md` §5 |
+| capacity | frozen 384/4 on validation loss before any test number was read | `submission-plan.md` A7/A8 |
 | budget matching | every per-family comparison pinned to a common byte budget | an unmatched table let the metric trigger "win" 15 families on spend alone |
 | fold coverage | 5-fold tiling, all runs tested exactly once | **IN PROGRESS** — folds 1–4 running; until they land, aggregate numbers cover 58 of 160 runs |
 
@@ -192,7 +192,7 @@ is optimistic; `code_*` excluded and why; fold coverage; transfer is one seed.
 | T5 | sensing tier S0–S3 | `final_tables.py` table 2 |
 | T6 | SNAP(K) + ring-buffer truncation | `final_tables.py` table 3 |
 | T7 | linger + oscillation | `final_tables.py` table 4 |
-| T8 | capacity sweep, **validation loss only** | `plan.md` A8 |
+| T8 | capacity sweep, **validation loss only** | `submission-plan.md` A8 |
 | F1 | DONE `figures/fig1_replay.pdf` — also authored as `figures/F1drawio.drawio` | `analysis/figures.py f1` or draw.io export |
 | F2 | DONE `figures/fig2_duty.pdf` | `analysis/figures.py f2` |
 | F3 | DONE `figures/fig3_pareto.pdf` - targeting AND diagnosability vs bytes, both apps | `analysis/figures.py f3` |

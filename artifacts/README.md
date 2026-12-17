@@ -78,7 +78,7 @@ PYTHONPATH=. python model/train.py \
 | `results-v3-*.csv`, `results-v4-*.csv` | earlier model generations, kept for the record |
 | `results-smoke.csv`, `separability.csv` | development artefacts |
 
-40 policies per file: the 8 from `plan.md` §4 plus the sensing-tier (S0–S3),
+40 policies per file: the 8 from `submission-plan.md` §4 plus the sensing-tier (S0–S3),
 SNAP(K) {0,1,2,5,10}s, linger {0,1,2,5}s and baseline-budget sweeps.
 
 **Read `../research-docs/STATUS.md` before trusting any single number** — it records which

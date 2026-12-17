@@ -1,13 +1,242 @@
 {
-  "stage": 1,
-  "gates": {},
+  "stage": 3,
+  "gates": {
+    "G1": {
+      "by": "Yuvraj Sehgal",
+      "at": "2026-12-16T23:44-05:00",
+      "how": "typed in chat"
+    },
+    "G2": {
+      "by": "Yuvraj Sehgal",
+      "at": "2026-12-17T00:26-05:00",
+      "how": "typed in chat"
+    }
+  },
   "gate_requests": {},
-  "tasks": {},
+  "tasks": {
+    "F3": {
+      "title": "Audits: metric calibration, threshold invariance, supervisor numbers",
+      "status": "done",
+      "scope": [
+        "suffice/analysis/rebuttal_facts/*",
+        "artifacts/results/rebuttal/*"
+      ],
+      "g3": {
+        "by": "Yuvraj Sehgal",
+        "at": "2026-12-17T00:26-05:00",
+        "how": "typed in chat"
+      },
+      "done_at": "2026-12-17T00:26-05:00"
+    },
+    "T-RUN": {
+      "title": "--rebuttal driver pass and 8 Trillium jobs",
+      "status": "todo",
+      "scope": [
+        "suffice/experiments/run_policies.py",
+        "suffice/replay/policies.py",
+        "suffice/analysis/rebuttal_*.py",
+        "suffice/slurm/rebuttal*",
+        "suffice/bin/rebuttal*",
+        "artifacts/results/rebuttal/*"
+      ]
+    },
+    "E1": {
+      "title": "METRIC_LOCAL per-container metric baseline",
+      "status": "todo",
+      "scope": [
+        "suffice/experiments/run_policies.py",
+        "suffice/replay/policies.py",
+        "suffice/analysis/rebuttal_*.py",
+        "suffice/slurm/rebuttal*",
+        "suffice/bin/rebuttal*",
+        "artifacts/results/rebuttal/*"
+      ]
+    },
+    "E2": {
+      "title": "Scope ablation: same escalations, containers vs host",
+      "status": "todo",
+      "scope": [
+        "suffice/experiments/run_policies.py",
+        "suffice/replay/policies.py",
+        "suffice/analysis/rebuttal_*.py",
+        "suffice/slurm/rebuttal*",
+        "suffice/bin/rebuttal*",
+        "artifacts/results/rebuttal/*"
+      ]
+    },
+    "E3": {
+      "title": "False-alarm suppression 0-100%",
+      "status": "todo",
+      "scope": [
+        "suffice/experiments/run_policies.py",
+        "suffice/replay/policies.py",
+        "suffice/analysis/rebuttal_*.py",
+        "suffice/slurm/rebuttal*",
+        "suffice/bin/rebuttal*",
+        "artifacts/results/rebuttal/*"
+      ]
+    },
+    "E4": {
+      "title": "Simple per-feature detector + same CUSUM",
+      "status": "todo",
+      "scope": [
+        "suffice/experiments/run_policies.py",
+        "suffice/replay/policies.py",
+        "suffice/analysis/rebuttal_*.py",
+        "suffice/slurm/rebuttal*",
+        "suffice/bin/rebuttal*",
+        "artifacts/results/rebuttal/*",
+        "suffice/model/simple_detector.py"
+      ]
+    },
+    "E5": {
+      "title": "RCA agreement on full vs retained traces",
+      "status": "todo",
+      "scope": [
+        "suffice/experiments/run_policies.py",
+        "suffice/replay/policies.py",
+        "suffice/analysis/rebuttal_*.py",
+        "suffice/slurm/rebuttal*",
+        "suffice/bin/rebuttal*",
+        "artifacts/results/rebuttal/*",
+        "suffice/analysis/rca_agreement.py",
+        "requirements-rebuttal.txt"
+      ]
+    },
+    "E6": {
+      "title": "Contrast stability on held-out time blocks",
+      "status": "todo",
+      "scope": [
+        "suffice/experiments/run_policies.py",
+        "suffice/replay/policies.py",
+        "suffice/analysis/rebuttal_*.py",
+        "suffice/slurm/rebuttal*",
+        "suffice/bin/rebuttal*",
+        "artifacts/results/rebuttal/*"
+      ]
+    },
+    "E7": {
+      "title": "Drift proxy for historical reference",
+      "status": "todo",
+      "scope": [
+        "suffice/experiments/run_policies.py",
+        "suffice/replay/policies.py",
+        "suffice/analysis/rebuttal_*.py",
+        "suffice/slurm/rebuttal*",
+        "suffice/bin/rebuttal*",
+        "artifacts/results/rebuttal/*"
+      ]
+    },
+    "E8": {
+      "title": "Transfer seeds 1 and 2",
+      "status": "todo",
+      "scope": [
+        "suffice/experiments/run_policies.py",
+        "suffice/replay/policies.py",
+        "suffice/analysis/rebuttal_*.py",
+        "suffice/slurm/rebuttal*",
+        "suffice/bin/rebuttal*",
+        "artifacts/results/rebuttal/*"
+      ]
+    },
+    "E9": {
+      "title": "Live overhead (only if host, Q-007)",
+      "status": "todo",
+      "scope": [
+        "suffice/live/*"
+      ]
+    },
+    "E10": {
+      "title": "Per-CPU ring-buffer bound (only if data)",
+      "status": "todo",
+      "scope": [
+        "suffice/experiments/run_policies.py",
+        "suffice/replay/policies.py",
+        "suffice/analysis/rebuttal_*.py",
+        "suffice/slurm/rebuttal*",
+        "suffice/bin/rebuttal*",
+        "artifacts/results/rebuttal/*"
+      ]
+    },
+    "F1": {
+      "title": "Fact sheet: model spec, heads, losses, 304-run family counts",
+      "status": "todo",
+      "scope": [
+        "suffice/analysis/rebuttal_facts/*",
+        "artifacts/results/rebuttal/*"
+      ]
+    },
+    "F2": {
+      "title": "Full-fidelity ceiling decomposition",
+      "status": "todo",
+      "scope": [
+        "suffice/analysis/rebuttal_facts/*",
+        "artifacts/results/rebuttal/*"
+      ]
+    },
+    "F4": {
+      "title": "Per-family results table",
+      "status": "todo",
+      "scope": [
+        "suffice/analysis/rebuttal_facts/*",
+        "artifacts/results/rebuttal/*"
+      ]
+    },
+    "F5": {
+      "title": "TOST equivalence sample size",
+      "status": "todo",
+      "scope": [
+        "suffice/analysis/rebuttal_facts/*",
+        "artifacts/results/rebuttal/*"
+      ]
+    },
+    "F6": {
+      "title": "Read Sambasivan NSDI 2011, notes + positioning",
+      "status": "todo",
+      "scope": []
+    },
+    "F7": {
+      "title": "Cost of 5% sampling on our controller; sensing floor",
+      "status": "todo",
+      "scope": [
+        "suffice/analysis/rebuttal_facts/*",
+        "artifacts/results/rebuttal/*"
+      ]
+    },
+    "W1": {
+      "title": "Anonymous supplement by reviewer-question ID",
+      "status": "todo",
+      "scope": [
+        "rebuttal-supplement/*"
+      ]
+    },
+    "W2": {
+      "title": "Full response and 1000-word cut",
+      "status": "todo",
+      "scope": []
+    },
+    "W3": {
+      "title": "Verify claims, anonymity, supervisor sign-off",
+      "status": "todo",
+      "scope": []
+    },
+    "FIX-SUFF": {
+      "title": "Scope-aware sufficiency; re-score all policies",
+      "status": "todo",
+      "scope": [
+        "suffice/analysis/sufficiency.py",
+        "suffice/experiments/run_policies.py",
+        "suffice/analysis/rebuttal_*.py",
+        "artifacts/results/rebuttal/*"
+      ]
+    }
+  },
   "active": null,
   "side": null,
-  "next_step": "",
+  "next_step": "FIX-SUFF: scope-aware sufficiency + --rebuttal driver, smoke on fir; then T-RUN jobs",
   "plan": {
-    "version": 0,
-    "locked": false
+    "version": 2,
+    "locked": true,
+    "sha": "8cfe215a189e0ee1f491b3f12e33d03c2158876a2a08103b2d3085d151507734"
   }
 }

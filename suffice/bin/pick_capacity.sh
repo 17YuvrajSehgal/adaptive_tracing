@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Step A verdict. Reads ONLY train_summary.json (validation loss on the 19 calibration
 # runs). Deliberately does not touch any results-*.csv: capacity chosen on test numbers
-# would contaminate every comparison downstream. See research-docs/plan.md A7.
+# would contaminate every comparison downstream. See research-docs/submission-plan.md A7.
 source /scratch/yuvraj17/suffice-venv/bin/activate
 python3 - <<'PY'
 import json, glob, os

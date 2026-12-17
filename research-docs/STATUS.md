@@ -1,6 +1,6 @@
 # STATUS — what is done, what is next, and in what ORDER
 
-Companion to `plan.md`. `plan.md` is the frozen contract; this file is the live ledger.
+Companion to `submission-plan.md`. `submission-plan.md` is the frozen contract; this file is the live ledger.
 Updated 2026-10-02 ~12:00 UTC. Roughly **21 hours to the deadline.**
 
 ---
@@ -84,11 +84,11 @@ Three configs is enough — this is a capacity check, not a architecture search:
 
 ### Step B — freeze
 
-Write the winner into `plan.md` §12 as an amendment. From here the architecture does not change.
+Write the winner into `submission-plan.md` §12 as an amendment. From here the architecture does not change.
 
 ### Step C — 3 seeds of the frozen config
 
-`--seed 0 1 2`, concurrent. Budget **1 h**. This is what `plan.md` §5 calls non-negotiable and
+`--seed 0 1 2`, concurrent. Budget **1 h**. This is what `submission-plan.md` §5 calls non-negotiable and
 it is what makes the result reproducible rather than anecdotal.
 
 ### Step D — every experiment, ONCE, over the 3 seeds
@@ -124,7 +124,7 @@ result and it goes in as-is.
 | cut | why | Threats-section wording |
 |---|---|---|
 | leave-one-family-out (8 h) | SS→TT transfer is the stronger claim and is what the JSS reviewers actually demanded | "generalisation is evaluated across applications rather than across held-out fault families" |
-| aux heads | `plan.md` §1 cut #4 | "cross-modal distillation is left to future work; the model is kernel-only throughout" |
+| aux heads | `submission-plan.md` §1 cut #4 | "cross-modal distillation is left to future work; the model is kernel-only throughout" |
 | event-class knapsack | the level ladder already demonstrates the action space | "the event-class dimension is exercised via the tier ladder rather than a per-class allocator" |
 | P2 frozen classifier | only if Step E is safely underway | "sufficiency is established by two independent measures (P1, P3)" |
 
@@ -137,7 +137,7 @@ thread/process churn. One hypothesis — that the per-container scalars were mod
 never predicted — was implemented and **falsified**: the fix raised diagnosability from 5.4%
 to 45.9% overall but moved those three families by less than 2 points.
 
-Do not chase this further. `plan.md` RQ5 says a measured failure is worth more than two more
+Do not chase this further. `submission-plan.md` RQ5 says a measured failure is worth more than two more
 points of F1. Report it with the evidence.
 
 ---

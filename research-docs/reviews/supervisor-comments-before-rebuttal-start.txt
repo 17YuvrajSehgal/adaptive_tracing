@@ -1,0 +1,80 @@
+Mahsa Panahandeh
+Hi Yuvraj,
+I think we should prioritize these three experiments:
+Per-container metric baseline. Can we use the existing metrics to identify an anomalous container and escalate tracing only for that container? This would help us separate the benefit of tracing at container scope from the benefit of kernel-level sensing. Reviewers A and C both asked for this.
+Simpler detector. Can we compare the attention model with a simple per-feature detector using the same kernel features, fault-free calibration data, and CUSUM rule? This would help us answer whether we need the 15M-parameter model.
+Diagnostic sufficiency. Can we run an existing RCA method on the same incidents using the full and retained traces? We could check whether it identifies the same service in both cases and whether that service matches the injected fault target. This would give us an independent check of the metric.
+Could you also pull together the exact model architecture and targets for the four prediction heads, as well as the run and test counts by fault family? We can check which details are already in the submitted artifact and point reviewers to them.
+
+I will read it shortly and get back to you.
+
+Hi Yuvraj, have you started working of FSE?
+
+It has a real chance this time! but if you could run some experiments and add the results! The good point is that the Expert reviewer is positive about your paper with weak accept. The second one is also very positive and you can convince them.
+
+I prepared a file since I was not sure if you have had a chance to start working on it
+
+
+Yuvraj Sehgal
+Yes, actually i am reading the paper again right now- i don't remember it very well. I am going to finish the experiments you asked for by tonight and will share it with you.
+Yuvraj Sehgal
+perfect! Please share it with me, i can have a look at it before i start
+
+
+
+Mahsa Panahandeh
+I prepared a file since I was not sure if you have had a chance to start working on it. I sent you my plan draft. Consider it as a suggestion since I may miss something
+
+Mahsa Panahandeh
+I can also try to get major revision if you say so. At that time I did not had enough kernel traces, but right now i have 1000s of them so we can increase the scope of our work significantly as well.
+
+They have asked real questions! It's why the paper has a chance if we could do those experiments but I dont know if we can make it by the due time or not
+
+Yuvraj Sehgal
+I think that we need to show that we are willing to get acceptance even by a major revision
+Since multiple experiment are requested. Some are needed to be done now to close the questions on novetlty or soundness of the paper
+But since we cannot collect the result from all, we should say we will add this and that in the revision
+I skipped the first reviewer since he/she was a positive one. So it is easier to answer him but the second is in red and the third is in green. I merged common point together
+
+Yuvraj Sehgal
+I can definitely run the experiments, if you think answering their questions with new experiments will help, i will do that only. We have ~60 hrs so it should be enough.
+
+
+Mahsa Panahandeh
+we can answer the second reviewer questions and also provide them detailed on their concerns in a link. Since they have raised more concerns than questions.
+For the third one also we can do the same as much as it is possible
+
+Of course it helps. So prioritize experiments that directly answer their questions. Then we can cover concerns.
+
+Also have a look at this link: https://zenodo.org/records/22969865
+
+They got acceptance for ICSE. See how they have answered the questions
+
+
+Yuvraj Sehgal
+Okay perfect. I will try to run the experiments to answer their questions and maybe put it in a organized file and we can put a link so that they can consider it for major revision.
+
+
+Mahsa Panahandeh
+Since 1000 words is not enough to convince the reviewers but they should see that the requested  experiments are done or its preliminary results is inline with the claims
+I mean use it as a reference and see how they have answered the reviewers there in "README.md"
+
+Yuvraj Sehgal
+Ok makes sense. I will look at it as well. thanks for sharing.
+
+Mahsa Panahandeh
+We can add all additional things in our repo and just mentioned added experiments and results.
+
+Ok I leave you alone now ) you have serious things to do
+
+Yuvraj Sehgal
+yeah, i will see if I can update the repo or not - since it on zenodo as anonymous repo. But we can figure that part later.
+
+Mahsa Panahandeh
+Even we can add another link. Today I was reviewing an MSR and authors have done exactly the same. They provided a link including their new results
+
+Yuvraj Sehgal
+yes. that's perfect. i will start running the experiments soon, and will check with you before running the final ones
+
+Mahsa Panahandeh
+Great. Good luck!

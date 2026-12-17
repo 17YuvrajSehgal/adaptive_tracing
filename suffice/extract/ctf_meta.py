@@ -31,7 +31,7 @@ measures the residual against the real on-disk byte count; `size_is_exact` says
 which classes are affected so the residual can be attributed honestly.
 
 This is what makes the replay simulator's byte ledger a measurement rather than a
-guess.  See research-docs/plan.md s6.
+guess.  See research-docs/submission-plan.md s6.
 """
 from __future__ import annotations
 

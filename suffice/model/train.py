@@ -12,7 +12,7 @@ That replaces the prior work's threshold-tuned-on-validation-to-maximise-F1, whi
 its own Threats section concedes is a weakness, with a calibrated false-escalation
 rate an operator can actually set.
 
-Every metric in research-docs/plan.md s7A is logged, per epoch, to metrics.csv.
+Every metric in research-docs/submission-plan.md s7A is logged, per epoch, to metrics.csv.
 """
 from __future__ import annotations
 

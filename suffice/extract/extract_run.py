@@ -2,7 +2,7 @@
 """
 extract_run.py — the ONE pass over a run's CTF trace.
 
-There is time for exactly one pass over 8 TB (research-docs/plan.md s8), so this emits
+There is time for exactly one pass over 8 TB (research-docs/submission-plan.md s8), so this emits
 everything the model, the replay simulator and the byte ledger need, together.
 
 Unit of output: one row per (100 ms window, container) that saw any event.

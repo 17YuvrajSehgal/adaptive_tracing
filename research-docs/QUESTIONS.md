@@ -13,8 +13,96 @@ None.
   Record the past decisions from plan.md (amendments A1-A7) and the key findings in STATUS.md as dated journal decision entries?
   _Why it matters:_ Adopted project is far along; the journal only holds the adopt, reorganization and venue entries.
   _Recommendation:_ Yes
-  _Deferred. Default for now:_ Yes: one decision entry per amendment, title carries the original date
+  _Deferred. Default for now:_ Yes: one decision entry per amendment, title carries the original date  
+  GitHub issue #1
+- **Q-005** (needs: anyone; asked 2026-12-16 by claude)
+  Which existing RCA method(s) should T2.3 use to check diagnostic sufficiency?
+  _Why it matters:_ Reviewer B asked whether an existing root-cause method blames the same service on full and retained traces; the supervisor made it a priority. The method must work on per-container multivariate time series (our 373 kernel features per container per 100 ms) and be quick to run.
+  _What was found:_ RCAEval (Pham et al., WWW 2025 companion) packages several metric-based RCA methods behind one interface. BARO (Pham et al., FSE 2024) ranks services by robust deviation of each metric between normal and anomalous periods; epsilon-Diagnosis (Shan et al., WWW 2019) uses a two-sample test per metric. Both need only a time-series table plus the anomaly start, which replay already produces for full and retained traces.
+  - option **A**: BARO + epsilon-Diagnosis (two methods, different styles)
+  - option **B**: BARO only (fastest)
+  - option **C**: another method you prefer (e.g. one from your earlier work)
+  _Recommendation:_ A, because two independent methods answer 'is it just one tool's view' and both are cheap
+  _Deferred. Default for now:_ BARO as the main method, epsilon-Diagnosis as a second simpler one  
+  GitHub issue #2
+- **Q-006** (needs: anyone; asked 2026-12-16 by claude)
+  Where do we host the anonymous supplement linked from the response?
+  _Why it matters:_ The response may only link to anonymous material; the supplement holds the new results tables, CSVs and scripts.
+  _What was found:_ The paper's Data Availability already points to anonymous Zenodo record 23119620. Zenodo allows a new version of a record (new DOI, same anonymous creator); the supervisor's ICSE example used a Zenodo record. Alternative: anonymous.4open.science mirrors a GitHub repo with identities stripped and can be updated until the deadline.
+  - option **A**: anonymous.4open.science mirror (editable, no DOI)
+  - option **B**: new version of Zenodo 23119620 (permanent, cannot be edited after publishing)
+  - option **C**: a separate new anonymous Zenodo record
+  _Recommendation:_ A for the response period because it can still be fixed after submission; add the material to Zenodo in the revision
+  _Deferred. Default for now:_ anonymous.4open.science mirror of a new private GitHub repo holding only the supplement (editable until the deadline)  
+  GitHub issue #3
+- **Q-007** (needs: anyone; asked 2026-12-16 by claude)
+  Is there a Linux machine with root access where we can run Sock Shop with and without LTTng kernel tracing for the live-overhead test (E9)?
+  _Why it matters:_ Reviewers A (Q5) and C (Q3) ask for application latency and throughput with the pipeline running; the supervisor wrote the protocol in mahsa-doc.txt. Without a host, E9 becomes a revision commitment.
+  _What was found:_ LTTng kernel tracing needs root and kernel modules. Trillium nodes give no root. The laptop runs Windows with WSL2, whose kernel cannot load LTTng modules without a custom kernel build. The original collection machines are gone (paper 8.4). The supervisor may have a lab machine (she now has thousands of kernel traces).
+  - option **A**: A lab or supervisor machine with root exists (name it)
+  - option **B**: No host; commit to it in the revision
+  _Recommendation:_ Ask the supervisor today; default B
+  _Deferred. Default for now:_ No host: E9 becomes a commitment with the exact protocol (median and p95 latency, throughput, with and without L1 tracing + aggregation + inference, L2 off).  
+  GitHub issue #4
 
 ## Answered or skipped (newest first)
 
-None.
+- **Q-010** [blocking] (needs: anyone; asked 2026-12-17 by claude)
+  How do we handle the metric trigger whose alpha has no effect (records 71-76% of fault-free time)?
+  _Why it matters:_ The paper's main cost claim (1.9-3.1x fewer bytes than metric-triggered escalation) and E1 (METRIC_LOCAL) both rest on this baseline. Its threshold comes from ~12 samples of the run's own first 60 s, so every alpha gives about the maximum.
+  _What was found:_ final-*.csv: on fault-free runs METRIC_TRIGGER duty is 0.711 (SS) and 0.757-0.765 (TT) for alpha 0.0005 to 0.05. Paper 6.3 says it is calibrated on the disjoint fault-free calibration set; the code does not do that. The Prometheus exports needed to re-run it are only on Trillium (down).
+  _Where it comes from:_ [artifacts/results/final-ss-s0.csv](../artifacts/results/final-ss-s0.csv); [suffice/replay/policies.py](../suffice/replay/policies.py); [paper/main.tex](../paper/main.tex)
+  - option **A**: Re-run both metric baselines (global and METRIC_LOCAL) with the protocol the paper states: threshold from the pooled disjoint fault-free calibration runs, check the false-alarm rate is near alpha; report both versions; needs Trillium
+  - option **B**: Keep the submitted baseline, disclose the problem in the response, fix in the revision
+  - option **C**: Ask the supervisor first
+  _Recommendation:_ A, because reviewers A and C already doubt the metric comparison and the paper's text describes protocol A; if Trillium stays down, fall back to B with full disclosure
+  **Answer:** A: re-run global and per-container metric baselines with the paper's stated protocol (pooled disjoint fault-free calibration runs, check false-alarm rate near alpha), report both versions; needs Trillium; fall back to B (disclose) if Trillium stays down.  
+  _by Yuvraj Sehgal on 2026-12-17T00:22_
+- **Q-009** [blocking] (needs: anyone; asked 2026-12-17 by claude)
+  Fix the sufficiency scope bug and re-score every policy, reporting fixed and submitted numbers side by side?
+  _Why it matters:_ The submitted sufficiency metric breaks the paper's own fidelity-matching rule for policies that scope recording to some containers (Oracle, SUFFICE). Fixing it changes headline numbers in Table 3, Finding 1 and RQ2, probably in our favour. Re-scoring SUFFICE needs the model, so it goes into the fir GPU run (T-RUN).
+  _What was found:_ On the 15 service-targeted Sock Shop seed-0 test runs, Oracle+5% goes from 0/15 to 9/15 with the fix, equal to full fidelity (9/15); Oracle alone stays 0/15, so Finding 1 holds and gets stronger. In the submitted results, Oracle+5% is 0% on every service-scope fault on both apps.
+  _Where it comes from:_ [research-docs/journal](journal); [scratch/scope_bug_check.py](../scratch/scope_bug_check.py)
+  - option **A**: Fix it; re-score all policies on fir; the response states the bug, shows both columns, and uses fixed numbers for the new experiments
+  - option **B**: Keep the submitted metric for the response; fix only in the revision
+  - option **C**: Ask the supervisor before deciding
+  _Recommendation:_ A, and tell the supervisor today: it is a real error in our own definition's implementation, a reviewer running the artifact could find it, and Finding 1 gets stronger, not weaker
+  **Answer:** A: fix the scope bug (per-container matched fidelity), re-score all policies on fir, show fixed and submitted numbers side by side in the response; new experiments use the fixed metric.  
+  _by Yuvraj Sehgal on 2026-12-17T00:22_
+- **Q-008** (needs: anyone; asked 2026-12-16 by claude)
+  Which denominator do the response and the new experiments use for diagnosability, now that we found the paper counts 2 fault-free runs per seed?
+  _Why it matters:_ Every diagnosability % in the paper divides by all held-out runs, including 2 fault-free runs per seed that can never be diagnosable. Over fault incidents only, every value rises by the same factor (32/30 SS, 30/28 TT): full fidelity 75.0/54.4 becomes 80.0/58.3; SUFFICE+5% 44.8/32.2 becomes 47.8/34.5. No comparison or ranking changes. Reviewer A quotes 75.0/54.4 directly.
+  _What was found:_ research-docs/docs/f3-audit.md: 6 normal runs per app (2 per seed) with reason 'no injection window' are in the sufficiency denominator; recall unaffected; the rebuilt rule reproduces all stored verdicts.
+  _Where it comes from:_ [research-docs/docs/f3-audit.md](docs/f3-audit.md)
+  - option **A**: Correct it openly; incident-only numbers everywhere new, plus paper-comparable column
+  - option **B**: Keep paper denominators in the response for consistency; fix only in the revision
+  _Recommendation:_ A, because it is a factual error the response is meant to fix, it helps the A-Q3 ceiling answer, and hiding it risks a reviewer finding it in the artifact
+  **Answer:** A: correct it openly. The response states the correction in one sentence; new experiments report incident-only numbers plus a paper-comparable column.  
+  _by Yuvraj Sehgal on 2026-12-16T23:48_
+- **Q-004** [blocking] (needs: anyone; asked 2026-12-14 by claude)
+  When do we run the supervisor's three experiments (per-container metric baseline, simple per-feature detector, RCA agreement), given the response itself must contain no new results?
+  _Why it matters:_ Q-002 = strict response text. The supervisor asks to prioritise these three experiments. They cannot appear as numbers in the response, but running them now prepares a major revision and tells us which promises are safe to make.
+  _What was found:_ The supervisor note does not say whether the experiments are for the response or for the revision. The corpus already has per-container cAdvisor series (container_cpu_usage_seconds_total, memory, network, fs) used by the metric policy in replay/policies.py, so the metric-localising baseline and a simple per-feature CUSUM detector fit the existing replay pipeline. The RCA-agreement check needs an RCA method chosen and adapted to kernel features, which is the largest of the three.
+  _Where it comes from:_ [research-docs/reviews/supervisor-comments-rebuttal.txt](reviews/supervisor-comments-rebuttal.txt); [suffice/replay/policies.py](../suffice/replay/policies.py)
+  - option **A**: Response first (facts only, Dec 14-17); experiments start after submission, ready for a major revision.
+  - option **B**: In parallel now: response drafted from facts; experiments run alongside, numbers stay out of the response; the outcome only shapes how firmly we word each promise.
+  - option **C**: Ask the supervisor first whether she meant these for the response or for the revision.
+  _Recommendation:_ B, because two of the three fit the existing replay code, knowing the outcome makes the promises safer, and no result goes into the text.
+  **Answer:** Run the three experiments now, in parallel with the response, to prepare a major revision. Response text stays strict (no new results); it proposes a concrete major-revision plan.  
+  _by Yuvraj Sehgal on 2026-12-14T12:26_
+- **Q-003** (needs: supervisor; asked 2026-12-14 by claude)
+  Has the supervisor seen the FSE reviews, and when should the draft response go to them?
+  _Why it matters:_ The response is due 2026-12-18 AOE; the supervisor should read it before submission.
+  **Answer:** Supervisor has given input in research-docs/reviews/supervisor-comments-rebuttal.txt: prioritise three experiments (per-container metric baseline; simple per-feature detector with the same kernel features, fault-free calibration and CUSUM; existing RCA method on full vs retained traces) and collect the model architecture, four-head targets and run/test counts by family, checking what the artifact already holds.  
+  _by Yuvraj Sehgal on 2026-12-14T12:24_
+- **Q-002** [blocking] (needs: anyone; asked 2026-12-14 by claude)
+  Should the FSE response include any NEW numbers, or only evidence already in the paper and replication package plus promises for the revision?
+  _Why it matters:_ FSE asks authors not to add new results. Reviewers ask for new experiments (metric-localising baseline, simple per-feature detector, RCA agreement, live overhead). The answer decides which tasks run before Dec 18.
+  _What was found:_ Already available without new runs: model spec, per-family counts, ceiling decomposition (full fidelity keeps sign and size 100%, fails only on attribution), threshold invariance, per-family results from existing CSVs. Not available: the four new baselines/studies.
+  _Where it comes from:_ [research-docs/PLAN.md](PLAN.md)
+  - option **A**: Strict. Only facts and re-analyses of existing results; every new experiment is a revision commitment.
+  - option **B**: A plus one or two cheap new numbers, clearly labelled (e.g. simple per-feature detector + same CUSUM in replay, or metric-localising baseline).
+  - option **C**: Run all four reviewer-requested experiments before Dec 18.
+  _Recommendation:_ A, because the CFP asks for no new results, 4 days is short, and B/C reviewers mainly doubt novelty and clarity, which text can answer.
+  **Answer:** A (strict): follow the FSE guidelines. Use the response to clarify misunderstandings, fix factual errors and answer reviewer questions; no new contributions or results that were not in the original submission.  
+  _by Yuvraj Sehgal on 2026-12-14T12:24_

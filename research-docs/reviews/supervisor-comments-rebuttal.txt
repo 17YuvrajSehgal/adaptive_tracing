@@ -1,0 +1,8 @@
+I think we should prioritize these three experiments:
+Per-container metric baseline. Can we use the existing metrics to identify an anomalous container and escalate tracing only for that container? This would help us separate the benefit of tracing at container scope from the benefit of kernel-level sensing. Reviewers A and C both asked for this.
+
+Simpler detector. Can we compare the attention model with a simple per-feature detector using the same kernel features, fault-free calibration data, and CUSUM rule? This would help us answer whether we need the 15M-parameter model.
+
+Diagnostic sufficiency. Can we run an existing RCA method on the same incidents using the full and retained traces? We could check whether it identifies the same service in both cases and whether that service matches the injected fault target. This would give us an independent check of the metric.
+
+Could you also pull together the exact model architecture and targets for the four prediction heads, as well as the run and test counts by fault family? We can check which details are already in the submitted artifact and point reviewers to them.
