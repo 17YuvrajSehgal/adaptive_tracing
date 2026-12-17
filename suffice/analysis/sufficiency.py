@@ -79,10 +79,47 @@ def _cohens_d(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     return (b.mean(0) - a.mean(0)) / sp
 
 
-def sufficiency(pack, retained) -> dict:
+def row_levels(pack, retained, scoped: bool) -> np.ndarray:
+    """Fidelity of each (window, container) row.
+
+    scoped=False is the submitted behaviour: a row inherits its WINDOW's level. That
+    is wrong for L2, where replay records containers outside the scope at the
+    skeleton only (replay/core.py, `skel`), so those rows were counted as L2 and
+    compared against full-fidelity baseline samples. scoped=True counts them as L1,
+    which is what was actually recorded for them.
+    """
+    lvl = retained.level[pack.row_window].astype(np.int8).copy()
+    if scoped:
+        m2 = lvl == 2
+        in_scope = retained.decision.scope[pack.row_window[m2], pack.row_slot[m2]]
+        sub = lvl[m2]
+        sub[~in_scope] = 1
+        lvl[m2] = sub
+    return lvl
+
+
+def sufficiency_scoped(pack, retained) -> dict:
+    """Same criterion with per-row, per-container fidelity matching (rebuttal FIX-SUFF).
+    Keys are prefixed `scoped_` so both verdicts can sit in one results row."""
+    return {f"scoped_{k}": v for k, v in sufficiency(pack, retained, scoped=True).items()}
+
+
+def sufficiency_checked(pack, retained, contrast) -> dict:
+    """Scope-aware criterion with the diagnostic statistic fixed to a contrast that
+    passed the held-out-block check (rebuttal E6). Keys prefixed `stab_`."""
+    if contrast is None:
+        return {"stab_sufficiency_ok": False, "stab_reason": "no stable contrast"}
+    out = sufficiency(pack, retained, scoped=True, force=contrast)
+    return {f"stab_{k}": v for k, v in out.items()}
+
+
+def sufficiency(pack, retained, scoped: bool = False, force=None) -> dict:
     """
     pack     : TracePack (the full trace)
     retained : Retained  (what the policy kept)
+    scoped   : False = as submitted; True = fidelity matched per row and per container
+    force    : optional (slot, feature) to use as the diagnostic statistic instead of
+               the full trace's argmax (rebuttal E6); None = as submitted
     """
     full = _feature_matrix(pack.cnt_bkt, pack.dur_hist.astype(np.float64),
                            pack.dur_sum, pack.dur_cnt, pack.scalars)
@@ -92,7 +129,7 @@ def sufficiency(pack, retained) -> dict:
     kept = np.log1p(np.maximum(kept, 0.0))
 
     ph = pack.window_phase[pack.row_window]
-    lvl_of_row = retained.level[pack.row_window]
+    lvl_of_row = row_levels(pack, retained, scoped)
     slots = sorted(set(pack.row_slot.tolist()))
 
     # the fidelity the policy was actually using during the incident
@@ -107,6 +144,13 @@ def sufficiency(pack, retained) -> dict:
     for s in slots:
         sel = pack.row_slot == s
         b_all = np.flatnonzero(sel & (ph == 0))
+        if scoped:
+            # each container is compared at ITS OWN fault-period fidelity: the target
+            # at L2, an out-of-scope neighbour at the skeleton
+            ir = np.flatnonzero(sel & (ph == 1))
+            if ir.size == 0:
+                continue
+            matched = lvl_of_row == int(np.bincount(lvl_of_row[ir].astype(int)).argmax())
         i = np.flatnonzero(sel & (ph == 1) & matched)
         b = np.flatnonzero(sel & (ph == 0) & matched)   # LEVEL-MATCHED baseline
         n_matched_base += len(b)
@@ -136,6 +180,12 @@ def sufficiency(pack, retained) -> dict:
         j = int(np.argmax(ad))
         if ad[j] > abs(best_d):
             best_slot, best_j, best_d = s, j, float(d[j])
+
+    if force is not None:
+        best_slot, best_j = int(force[0]), int(force[1])
+        if best_slot not in per_slot_full:
+            return {"sufficiency_ok": False, "reason": "forced contrast has too few rows"}
+        best_d = float(np.nan_to_num(per_slot_full[best_slot])[best_j])
 
     if best_slot not in per_slot_kept:
         return {

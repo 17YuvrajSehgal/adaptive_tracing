@@ -29,3 +29,4 @@ One line per entry. Read this first, then open only the entries you need.
 - [0025](0025-2026-12-17-moved-to-stage-3-execute.md) 2026-12-17 · stage · moved to stage 3 Execute
 - [0026](0026-2026-12-17-g3-approved-for-f3.md) 2026-12-17 · gate · G3 approved for F3
 - [0027](0027-2026-12-17-f3-complete-audits-metric-calibration-threshold-in.md) 2026-12-17 · task-done · F3 complete: Audits: metric calibration, threshold invariance, supervisor numbers
+- [0028](0028-2026-12-17-f1-facts-5-heads-4-in-surprise-14-95m-params-304-r.md) 2026-12-17 · finding · F1 facts: 5 heads (4 in surprise), 14.95M params, 304 runs, Train Ticket has 20 families

@@ -34,7 +34,7 @@ from model.net import SufficeNet, surprise  # noqa: E402
 from model.train import SLICES, TOP, N_RET, ret_slice  # noqa: E402
 from replay import policies as P  # noqa: E402
 from replay.core import Replay, TracePack  # noqa: E402
-from analysis.sufficiency import sufficiency  # noqa: E402
+from analysis.sufficiency import sufficiency, sufficiency_scoped  # noqa: E402
 from analysis.control import control_metrics, level_timeline  # noqa: E402
 
 
@@ -103,6 +103,11 @@ def to_pvalues(scores: dict, conf_ref: dict, n_windows: int, n_slots: int) -> np
 
 
 # ----------------------------------------------------------------------- main
+RCA_POLICIES = {"ALWAYS_L3", "ORACLE", "ORACLE+base0.05", "SUFFICE(snap=2s)",
+                "SUFFICE(snap=2s)+base0.05", "SUFFICE-HOST(snap=2s)+base0.05", "LMAT",
+                "PERIODIC(0.25)", "METRIC_TRIGGER(a=0.01)"}
+
+
 def dump_timeline(out: Path, run_id: str, tp, d, r) -> None:
     """Per-window series for the behaviour figure (analysis/control.level_timeline).
 
@@ -166,6 +171,18 @@ def main() -> int:
     ap.add_argument("--dump-timeline", type=Path, default=None,
                     help="write the per-window fidelity/byte series for each "
                          "evaluated run here, for the behaviour figure")
+    ap.add_argument("--rebuttal", action="store_true",
+                    help="FSE rebuttal: add E2 scope ablation, E3 false-alarm suppression, "
+                         "E6 contrast stability and container-targeting (PLAN.md v1)")
+    ap.add_argument("--rca-dump", type=Path, default=None,
+                    help="write per-container 1 s feature tables of the full and retained "
+                         "traces of service-scope incidents here, for E5")
+    ap.add_argument("--resume", action="store_true",
+                    help="append one JSON line per finished run to <out>.jsonl, skip runs "
+                         "already there, and write failures to <out>.failed.jsonl")
+    ap.add_argument("--deadline", type=float, default=None,
+                    help="unix time; stop before a run that would not finish by then "
+                         "(set by the job from its own SLURM end time)")
     a = ap.parse_args()
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
@@ -285,6 +302,22 @@ def main() -> int:
               f"{(time.perf_counter()-th)/60:.1f} min", flush=True)
 
     rows = []
+    prog = a.out.with_suffix(".jsonl")
+    failed = a.out.with_suffix(".failed.jsonl")
+    ids_file = a.out.with_suffix(".ids.txt")
+    done = set()
+    if a.resume:
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        if not ids_file.exists():      # the fixed total, written once
+            ids_file.write_text("\n".join(pack.runs[i]["run_id"] for i in idx) + "\n")
+        if prog.exists():
+            for line in prog.read_text().splitlines():
+                rr = json.loads(line)
+                rows.append(rr)
+                done.add(rr["run_id"])
+        print(f"resume: {len(done)} of {len(idx)} runs already done", flush=True)
+    n_new = 0
+    stopped_early = False
     t0 = time.perf_counter()
     for n, ri in enumerate(idx):
         run_id = pack.runs[ri]["run_id"]
@@ -292,114 +325,184 @@ def main() -> int:
         if not npz.is_file():
             print(f"  skip {run_id}: no npz")
             continue
-        tp = TracePack(npz)
-        rep = Replay(tp)
+        if run_id in done:
+            continue
+        if a.deadline is not None and n_new:
+            per_run = (time.perf_counter() - t0) / n_new
+            if time.time() + 1.25 * per_run > a.deadline:
+                print(f"deadline: {a.deadline - time.time():.0f}s left < 1.25 x "
+                      f"{per_run:.0f}s per run; stopping cleanly", flush=True)
+                stopped_early = True
+                break
+        run_rows = []
+        try:
+            tp = TracePack(npz)
+            rep = Replay(tp)
 
-        sc = score_run(model, pack, ri, T, dev, a)
-        pv = to_pvalues(sc, conf_ref, tp.n_windows, max(tp.n_slots, 1))
-        # The fault injector's own container is not evidence -- see
-        # TracePack._injector_slots. Blinding the controller to it is the difference
-        # between measuring detection and measuring the experimental setup.
-        for s_ in tp.injector_slots:
-            if s_ < pv.shape[1]:
-                pv[:, s_] = 1.0
+            sc = score_run(model, pack, ri, T, dev, a)
+            pv = to_pvalues(sc, conf_ref, tp.n_windows, max(tp.n_slots, 1))
+            # The fault injector's own container is not evidence -- see
+            # TracePack._injector_slots. Blinding the controller to it is the difference
+            # between measuring detection and measuring the experimental setup.
+            for s_ in tp.injector_slots:
+                if s_ < pv.shape[1]:
+                    pv[:, s_] = 1.0
 
-        # one global score for the LMAT baseline: it has no per-container view
-        gl = -np.log(np.clip(pv.min(axis=1), 1e-12, 1.0))
-        thr = lmat_thr if lmat_thr is not None else (
-            float(np.quantile(gl[tp.window_phase == 0], 1.0 - a.alpha))
-            if (tp.window_phase == 0).any() else 5.0)
+            # one global score for the LMAT baseline: it has no per-container view
+            gl = -np.log(np.clip(pv.min(axis=1), 1e-12, 1.0))
+            thr = lmat_thr if lmat_thr is not None else (
+                float(np.quantile(gl[tp.window_phase == 0], 1.0 - a.alpha))
+                if (tp.window_phase == 0).any() else 5.0)
 
-        mdir = a.metrics_root / tp.info["recipe"] / f"{run_id}_metrics"
-        decisions = [
-            P.always_l3(tp, a.tier),
-            P.always_l1(tp, a.tier),
-            P.periodic(tp, 0.10, a.tier),
-            P.periodic(tp, 0.25, a.tier),
-            P.random_sample(tp, 0.10, 0, a.tier),
-            P.oracle(tp, tier=a.tier),
-            P.lmat(tp, gl, thr, a.linger, a.tier),
-            P.suffice(tp, pv, cusum_thr, a.drift, a.linger, 0.0, tier=a.tier,
-                      sys_threshold=sys_thr, sys_drift=sys_drift),
-            P.suffice(tp, pv, cusum_thr, a.drift, a.linger, 2.0, tier=a.tier,
-                      sys_threshold=sys_thr, sys_drift=sys_drift),
-            P.add_baseline_sampling(
+            mdir = a.metrics_root / tp.info["recipe"] / f"{run_id}_metrics"
+            decisions = [
+                P.always_l3(tp, a.tier),
+                P.always_l1(tp, a.tier),
+                P.periodic(tp, 0.10, a.tier),
+                P.periodic(tp, 0.25, a.tier),
+                P.random_sample(tp, 0.10, 0, a.tier),
+                P.oracle(tp, tier=a.tier),
+                P.lmat(tp, gl, thr, a.linger, a.tier),
+                P.suffice(tp, pv, cusum_thr, a.drift, a.linger, 0.0, tier=a.tier,
+                          sys_threshold=sys_thr, sys_drift=sys_drift),
                 P.suffice(tp, pv, cusum_thr, a.drift, a.linger, 2.0, tier=a.tier,
                           sys_threshold=sys_thr, sys_drift=sys_drift),
-                a.baseline_duty),
-            P.add_baseline_sampling(
-                P.oracle(tp, tier=a.tier), a.baseline_duty),
-        ]
-        # how much scheduled baseline is enough? swept, not assumed
-        for duty in (0.02, 0.10):
-            decisions.append(P.add_baseline_sampling(
-                P.suffice(tp, pv, cusum_thr, a.drift, a.linger, 2.0, tier=a.tier,
-                          sys_threshold=sys_thr, sys_drift=sys_drift),
-                duty))
-        if mdir.is_dir():
-            decisions.append(P.metric_trigger(tp, mdir, a.alpha, a.linger, tier=a.tier))
+                P.add_baseline_sampling(
+                    P.suffice(tp, pv, cusum_thr, a.drift, a.linger, 2.0, tier=a.tier,
+                              sys_threshold=sys_thr, sys_drift=sys_drift),
+                    a.baseline_duty),
+                P.add_baseline_sampling(
+                    P.oracle(tp, tier=a.tier), a.baseline_duty),
+            ]
+            # how much scheduled baseline is enough? swept, not assumed
+            for duty in (0.02, 0.10):
+                decisions.append(P.add_baseline_sampling(
+                    P.suffice(tp, pv, cusum_thr, a.drift, a.linger, 2.0, tier=a.tier,
+                              sys_threshold=sys_thr, sys_drift=sys_drift),
+                    duty))
+            if mdir.is_dir():
+                decisions.append(P.metric_trigger(tp, mdir, a.alpha, a.linger, tier=a.tier))
 
-        if a.sweeps:
-            # BUDGET KNOBS FOR THE BASELINES. Without these the comparison is unfair in
-            # our favour's opposite direction: the metric trigger sat at 77% of bytes
-            # with no cheaper variant, so it "won" 15 families partly by outspending
-            # every other policy by 1.4x. alpha is its natural cost knob (stricter =
-            # fires less), exactly as the CUSUM bound is ours.
-            for al in (0.0005, 0.002, 0.02, 0.05):
-                if mdir.is_dir():
-                    decisions.append(
-                        P.metric_trigger(tp, mdir, al, a.linger, tier=a.tier))
-            for duty in (0.4, 0.6, 0.8):
-                decisions.append(P.periodic(tp, duty, a.tier))
-                decisions.append(P.random_sample(tp, duty, 0, a.tier))
-            # Free: the model scored this run once, and every policy below replays off
-            # the same p-values. Only the replay arithmetic is repeated.
-            for ti, tname in enumerate(GR.SENSING_TIERS):      # RQ4 sensing tier
-                decisions.append(P.always_l1(tp, ti))
-                d = P.suffice(tp, pv, cusum_thr, a.drift, a.linger, 2.0, tier=ti,
-                              sys_threshold=sys_thr, sys_drift=sys_drift)
-                d.name = f"SUFFICE@{tname}"
-                decisions.append(d)
-            for k in (0.0, 1.0, 2.0, 5.0, 10.0):               # D4 SNAP(K)
-                d = P.suffice(tp, pv, cusum_thr, a.drift, a.linger, k, tier=a.tier,
-                              sys_threshold=sys_thr, sys_drift=sys_drift)
-                d.name = f"SNAP({k:g}s)"
-                decisions.append(d)
-            for lg in (0, 10, 20, 50):                          # D5 linger
-                d = P.suffice(tp, pv, cusum_thr, a.drift, lg, 2.0, tier=a.tier,
-                              sys_threshold=sys_thr, sys_drift=sys_drift)
-                d.name = f"LINGER({lg/10:g}s)"
-                decisions.append(d)
+            if a.sweeps:
+                # BUDGET KNOBS FOR THE BASELINES. Without these the comparison is unfair in
+                # our favour's opposite direction: the metric trigger sat at 77% of bytes
+                # with no cheaper variant, so it "won" 15 families partly by outspending
+                # every other policy by 1.4x. alpha is its natural cost knob (stricter =
+                # fires less), exactly as the CUSUM bound is ours.
+                for al in (0.0005, 0.002, 0.02, 0.05):
+                    if mdir.is_dir():
+                        decisions.append(
+                            P.metric_trigger(tp, mdir, al, a.linger, tier=a.tier))
+                for duty in (0.4, 0.6, 0.8):
+                    decisions.append(P.periodic(tp, duty, a.tier))
+                    decisions.append(P.random_sample(tp, duty, 0, a.tier))
+                # Free: the model scored this run once, and every policy below replays off
+                # the same p-values. Only the replay arithmetic is repeated.
+                for ti, tname in enumerate(GR.SENSING_TIERS):      # RQ4 sensing tier
+                    decisions.append(P.always_l1(tp, ti))
+                    d = P.suffice(tp, pv, cusum_thr, a.drift, a.linger, 2.0, tier=ti,
+                                  sys_threshold=sys_thr, sys_drift=sys_drift)
+                    d.name = f"SUFFICE@{tname}"
+                    decisions.append(d)
+                for k in (0.0, 1.0, 2.0, 5.0, 10.0):               # D4 SNAP(K)
+                    d = P.suffice(tp, pv, cusum_thr, a.drift, a.linger, k, tier=a.tier,
+                                  sys_threshold=sys_thr, sys_drift=sys_drift)
+                    d.name = f"SNAP({k:g}s)"
+                    decisions.append(d)
+                for lg in (0, 10, 20, 50):                          # D5 linger
+                    d = P.suffice(tp, pv, cusum_thr, a.drift, lg, 2.0, tier=a.tier,
+                                  sys_threshold=sys_thr, sys_drift=sys_drift)
+                    d.name = f"LINGER({lg/10:g}s)"
+                    decisions.append(d)
 
-        tl_want = {"SUFFICE(snap=2s)", "ALWAYS_L3", "ORACLE"}
-        for d in decisions:
-            r = rep.run(d)
-            if a.dump_timeline is not None and d.name in tl_want:
-                dump_timeline(a.dump_timeline, run_id, tp, d, r)
-            s = r.summary()
-            s.update(sufficiency(tp, r))
-            if href is not None:
-                s.update(sufficiency_historical(tp, r, href))
-            s.update(control_metrics(tp, r))
-            s.update({
-                "intensity": tp.info["intensity"],
-                "workload": tp.info["workload"],
-                "target_service": tp.target_service,
-                "fault_scope": tp.info.get("fault_scope"),
-                "tier": GR.SENSING_TIERS[a.tier],
-                "n_windows": tp.n_windows,
-                "analytic_vs_disk": tp.residual_vs_disk()["rel_error"],
-                "alpha": a.alpha,
-                "injector_slots": len(tp.injector_slots),
-                "transfer": transfer,
-                "seed": a.seed_tag,
-                "cusum_threshold": cusum_thr,
-                "hostwide_windows": d.extra.get("hostwide_windows", 0),
-            })
-            rows.append(s)
+            stab = None
+            if a.rebuttal:
+                from analysis import rebuttal_policies as RB
+                base = P.suffice(tp, pv, cusum_thr, a.drift, a.linger, 2.0, tier=a.tier,
+                                 sys_threshold=sys_thr, sys_drift=sys_drift)
+                decisions.append(RB.widen_scope(P.add_baseline_sampling(base, a.baseline_duty)))
+                for frac in (0.0, 0.25, 0.5, 0.75, 1.0):                # E3
+                    for draw in (range(1) if frac in (0.0, 1.0) else range(5)):
+                        sup = RB.suppress_false_alarms(tp, base, frac, draw)
+                        decisions.append(sup)
+                        decisions.append(P.add_baseline_sampling(sup, a.baseline_duty))
+                stab = RB.contrast_stability(tp)                        # E6, once per run
+            rca = {}
+            dump_rca = (a.rca_dump is not None and tp.info.get("fault_scope") == "service"
+                        and (tp.window_phase == 1).any())
+
+            tl_want = {"SUFFICE(snap=2s)", "ALWAYS_L3", "ORACLE"}
+            for d in decisions:
+                r = rep.run(d)
+                if a.dump_timeline is not None and d.name in tl_want:
+                    dump_timeline(a.dump_timeline, run_id, tp, d, r)
+                s = r.summary()
+                s.update(sufficiency(tp, r))
+                s.update(sufficiency_scoped(tp, r))   # rebuttal FIX-SUFF
+                if href is not None:
+                    s.update(sufficiency_historical(tp, r, href))
+                s.update(control_metrics(tp, r))
+                if a.rebuttal:
+                    s.update(RB.container_targeting(tp, r))
+                    is_fa = "-FA" in d.name
+                    s.update({"fa_total": d.extra.get("fa_total"),
+                              "fa_removed": d.extra.get("fa_removed"),
+                              "fa_draw": d.extra.get("fa_draw")})
+                    if not is_fa and stab is not None:
+                        from analysis.sufficiency import sufficiency_checked
+                        s.update({"stab_ok": stab.get("stab_ok"),
+                                  "stab_reason": stab.get("stab_reason")})
+                        s.update(sufficiency_checked(tp, r, stab.get("stab_checked")))
+                    if dump_rca and d.name in RCA_POLICIES:
+                        rca[d.name] = RB.rca_table(tp, r)
+                s.update({
+                    "intensity": tp.info["intensity"],
+                    "workload": tp.info["workload"],
+                    "target_service": tp.target_service,
+                    "fault_scope": tp.info.get("fault_scope"),
+                    "tier": GR.SENSING_TIERS[a.tier],
+                    "n_windows": tp.n_windows,
+                    "analytic_vs_disk": tp.residual_vs_disk()["rel_error"],
+                    "alpha": a.alpha,
+                    "injector_slots": len(tp.injector_slots),
+                    "transfer": transfer,
+                    "seed": a.seed_tag,
+                    "cusum_threshold": cusum_thr,
+                    "hostwide_windows": d.extra.get("hostwide_windows", 0),
+                })
+                run_rows.append(s)
+            if dump_rca and rca:
+                a.rca_dump.mkdir(parents=True, exist_ok=True)
+                full_t = RB.rca_table(tp)
+                blob = {"full_X": full_t["X"], "full_count": full_t["count"],
+                        "phase": full_t["phase"], "containers": full_t["containers"],
+                        "target": np.array([tp.target_service]),
+                        "policies": np.array(sorted(rca))}
+                for k, name in enumerate(sorted(rca)):
+                    blob[f"p{k}_X"] = rca[name]["X"]
+                np.savez_compressed(a.rca_dump / f"{run_id}.npz", **blob)
+        except Exception as exc:  # one bad run must not cost the others
+            import traceback
+            with open(failed, "a") as fh:
+                fh.write(json.dumps({"run_id": run_id, "error": repr(exc),
+                                     "trace": traceback.format_exc()}) + "\n")
+            print(f"  FAILED {run_id}: {exc!r}", flush=True)
+            continue
+        rows.extend(run_rows)
+        n_new += 1
+        if a.resume:
+            with open(prog, "a") as fh:
+                for rr in run_rows:
+                    fh.write(json.dumps(rr, default=lambda o: o.item() if hasattr(o, "item")
+                                        else str(o)) + "\n")
+                fh.flush()
         el = time.perf_counter() - t0
-        print(f"  [{n+1}/{len(idx)}] {run_id:<44} {el/ (n+1):5.1f}s/run")
+        print(f"  [{n+1}/{len(idx)}] {run_id:<44} {el / max(n_new, 1):5.1f}s/run", flush=True)
 
+    if stopped_early:
+        print(f"partial: {len(done) + n_new} of {len(idx)} runs in {prog}; rerun with "
+              "--resume to continue", flush=True)
+        return 3
     a.out.parent.mkdir(parents=True, exist_ok=True)
     with open(a.out, "w", newline="") as fh:
         # union of keys: the sufficiency check returns a `reason` field only on the

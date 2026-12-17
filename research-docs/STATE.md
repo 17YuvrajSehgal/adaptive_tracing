@@ -6,8 +6,8 @@
 - **Next gate:** G3 for each task; stage 3 ends when all 22 tasks are done
 - **Plan:** version 2, locked
 - **Tasks:** 1 of 22 done
-- **Active task:** none
-- **Task scope:** -
+- **Active task:** FIX-SUFF: Scope-aware sufficiency; re-score all policies
+- **Task scope:** suffice/analysis/sufficiency.py, suffice/experiments/run_policies.py, suffice/analysis/rebuttal_*.py, artifacts/results/rebuttal/*, suffice/slurm/rebuttal*, suffice/bin/rebuttal*
 - **Next step:** FIX-SUFF: scope-aware sufficiency + --rebuttal driver, smoke on fir; then T-RUN jobs
 - **Open questions:** 0 blocking, 4 other (see research-docs/QUESTIONS.md)
 - **Papers:** none registered

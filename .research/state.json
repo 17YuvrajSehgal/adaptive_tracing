@@ -222,16 +222,18 @@
     },
     "FIX-SUFF": {
       "title": "Scope-aware sufficiency; re-score all policies",
-      "status": "todo",
+      "status": "active",
       "scope": [
         "suffice/analysis/sufficiency.py",
         "suffice/experiments/run_policies.py",
         "suffice/analysis/rebuttal_*.py",
-        "artifacts/results/rebuttal/*"
+        "artifacts/results/rebuttal/*",
+        "suffice/slurm/rebuttal*",
+        "suffice/bin/rebuttal*"
       ]
     }
   },
-  "active": null,
+  "active": "FIX-SUFF",
   "side": null,
   "next_step": "FIX-SUFF: scope-aware sufficiency + --rebuttal driver, smoke on fir; then T-RUN jobs",
   "plan": {

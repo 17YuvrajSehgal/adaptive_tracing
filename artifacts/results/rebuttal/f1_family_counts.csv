@@ -1,0 +1,51 @@
+app,family,runs,status,scope,test_runs_per_seed,unique_test_runs_3_seeds
+Sock Shop,?,1,unparsed,,0/0/0,0
+Sock Shop,anomaly_cpu,5,retained,host,1/1/1,2
+Sock Shop,anomaly_disk,5,retained,host,1/1/1,3
+Sock Shop,anomaly_mem,8,retained,host,2/2/2,5
+Sock Shop,anomaly_net,8,retained,host,2/2/2,4
+Sock Shop,code_event_loop_block,5,excluded (code defect),,1/1/1,3
+Sock Shop,code_lock_across_io,5,excluded (code defect),,1/1/1,3
+Sock Shop,code_n_plus_one,5,excluded (code defect),,1/1/1,3
+Sock Shop,code_serial_awaits,5,excluded (code defect),,1/1/1,2
+Sock Shop,code_unbounded_cache,5,excluded (code defect),,1/1/1,1
+Sock Shop,conn_pool_exhaustion,5,retained,service,1/1/1,2
+Sock Shop,data_exfiltration,5,retained,host,1/1/1,3
+Sock Shop,deadlock,5,retained,host,1/1/1,3
+Sock Shop,dependency_outage,5,retained,service,1/1/1,2
+Sock Shop,dns_delay,5,retained,service,1/1/1,3
+Sock Shop,error_storm,8,retained,service,2/2/2,4
+Sock Shop,fd_exhaustion,5,retained,service,1/1/1,3
+Sock Shop,fork_storm,5,retained,host,1/1/1,1
+Sock Shop,lock_contention,5,retained,host,1/1/1,2
+Sock Shop,nagle_delayed_ack,5,retained,host,1/1/1,3
+Sock Shop,noisy_neighbor,8,retained,host,2/2/2,6
+Sock Shop,normal,10,fault-free,,2/2/2,5
+Sock Shop,priority_inversion,5,retained,host,1/1/1,2
+Sock Shop,queue_backlog,5,retained,service,1/1/1,2
+Sock Shop,resource_abuse,5,retained,host,1/1/1,2
+Sock Shop,slow_db,11,retained,service,3/3/3,8
+Sock Shop,svc_cpu_cap,8,retained,service,2/2/2,5
+Sock Shop,svc_mem_cap,8,retained,service,2/2/2,3
+Sock Shop,svc_net,5,retained,service,1/1/1,3
+Train Ticket,anomaly_cpu,5,retained,host,1/1/1,2
+Train Ticket,anomaly_disk,5,retained,host,1/1/1,3
+Train Ticket,anomaly_mem,8,retained,host,2/2/2,5
+Train Ticket,anomaly_net,8,retained,host,2/2/2,4
+Train Ticket,conn_pool_exhaustion,5,retained,service,1/1/1,3
+Train Ticket,data_exfiltration,5,retained,host,1/1/1,3
+Train Ticket,deadlock,5,retained,host,1/1/1,3
+Train Ticket,dependency_outage,5,retained,service,1/1/1,2
+Train Ticket,error_storm,8,retained,service,2/2/2,5
+Train Ticket,fd_exhaustion,5,retained,service,1/1/1,3
+Train Ticket,fork_storm,5,retained,host,1/1/1,3
+Train Ticket,lock_contention,5,retained,host,1/1/1,3
+Train Ticket,nagle_delayed_ack,5,retained,host,1/1/1,2
+Train Ticket,noisy_neighbor,8,retained,host,2/2/2,5
+Train Ticket,normal,10,fault-free,,2/2/2,6
+Train Ticket,priority_inversion,5,retained,host,1/1/1,3
+Train Ticket,resource_abuse,5,retained,host,1/1/1,3
+Train Ticket,slow_db,11,retained,service,3/3/3,8
+Train Ticket,svc_cpu_cap,8,retained,service,2/2/2,4
+Train Ticket,svc_mem_cap,8,retained,service,2/2/2,4
+Train Ticket,svc_net,5,retained,service,1/1/1,2
