@@ -35,3 +35,12 @@ One line per entry. Read this first, then open only the entries you need.
 - [0031](0031-2026-12-17-q-012-answered-c-submit-1-job-now-for-tt-s1-tt-s2-.md) 2026-12-17 · question · Q-012 answered: C: submit 1 job now for tt-s1/tt-s2 with minimal time to...
 - [0032](0032-2026-12-17-e5-rca-setup-baro-n-sigma-not-epsilon-diagnosis-le.md) 2026-12-17 · decision · E5 RCA setup: BARO + N-Sigma (not epsilon-Diagnosis); leak through recording scope
 - [0033](0033-2026-12-17-f2-f5-f7-ceiling-is-attribution-to-dependencies-tt.md) 2026-12-17 · finding · F2/F5/F7: ceiling is attribution to dependencies; TT recall significant but not byte-matched; false alarms give 9-12x more matched rows
+- [0034](0034-2026-12-17-e5-preliminary-ss-seed-0-baro-weak-on-kernel-featu.md) 2026-12-17 · finding · E5 preliminary (SS seed 0): BARO weak on kernel features; RCA reads the recording scope; sufficiency stricter than RCA top-1 survival
+- [0035](0035-2026-12-17-preliminary-ss-s0-s1-tt-s0-fix-helps-oracle-not-su.md) 2026-12-17 · finding · Preliminary (SS s0-s1, TT s0): fix helps Oracle not SUFFICE; scoping buys bytes; false alarms matter; contrast stable in 50%
+- [0036](0036-2026-12-17-q-014-answered-a-sweep-alpha-0-05-0-1-0-2-for-the-.md) 2026-12-17 · question · Q-014 answered: A: sweep alpha 0.05/0.1/0.2 for the simple detector (SS...
+- [0037](0037-2026-12-17-e4-alpha-sweep-started-q-014-quoting-bug-submitted.md) 2026-12-17 · decision · E4 alpha sweep started (Q-014); quoting bug submitted 3 argument-less jobs, no damage; E5 with 2 SS seeds
+- [0038](0038-2026-12-17-e4-ss-simple-per-feature-detector-is-worse-than-th.md) 2026-12-17 · finding · E4 (SS): simple per-feature detector is worse than the 15M model at matched or higher byte cost
+- [0039](0039-2026-12-17-e7-historical-reference-repair-is-stable-when-the-.md) 2026-12-17 · finding · E7: historical reference repair is stable when the reference comes from different load conditions
+- [0040](0040-2026-12-17-most-of-suffice-s-high-fidelity-time-is-host-wide-.md) 2026-12-17 · finding · Most of SUFFICE's high-fidelity time is host-wide; fault-free duty 38-63% despite 0.0098 firing rate
+- [0041](0041-2026-12-17-supplement-draft-started-f4-per-family-table-done.md) 2026-12-17 · decision · Supplement draft started; F4 per-family table done
+- [0042](0042-2026-12-17-q-015-answered-c-wait-for-e1-before-writing-the-re.md) 2026-12-17 · question · Q-015 answered: C: wait for E1 before writing the response draft.

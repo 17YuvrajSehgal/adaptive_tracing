@@ -44,9 +44,45 @@ None.
   _Recommendation:_ Ask the supervisor today; default B
   _Deferred. Default for now:_ No host: E9 becomes a commitment with the exact protocol (median and p95 latency, throughput, with and without L1 tracing + aggregation + inference, L2 off).  
   GitHub issue #4
+- **Q-013** (needs: anyone; asked 2026-12-17 by claude)
+  E5: add a fidelity-matched RCA variant (RCA only on data recorded at the same level in both periods) next to the plain one?
+  _Why it matters:_ Plain RCA on adaptively retained traces leaks the answer through the recording scope (Oracle retained: N-Sigma 100% correct vs 67% on the full trace), so 'RCA top-1 survives' is not a clean check of sufficiency. A fidelity-matched variant removes the leak but needs each second's recording level in the RCA dumps.
+  _What was found:_ SS seed 0 (15 incidents): BARO 20% correct on full traces (unusable), N-Sigma 67%; for host-wide policies sufficiency is stricter than RCA top-1 survival (kappa <= 0). The running GPU pass does not save levels; adding them changes the dump only (no result rows), but shards already done would need a re-dump (about 1 extra GPU-hour on fir).
+  _Where it comes from:_ [artifacts/results/rebuttal/e5_rca_ss-s0_summary.csv](../artifacts/results/rebuttal/e5_rca_ss-s0_summary.csv)
+  - option **A**: Keep as planned (default)
+  - option **B**: Add levels to the dumps for the remaining shards and re-dump the finished ones (~1 GPU-h)
+  _Recommendation:_ A for the response; B as a revision item, because the plain result already answers B-D2 honestly and the deadline is close
+  _Deferred. Default for now:_ Keep E5 as planned (plain RCA, leak named, host-wide policies as the clean comparison); propose the matched variant as a revision item
+- **Q-016** (needs: anyone; asked 2026-12-17 by claude)
+  Does a copy of the per-run Prometheus metric exports (stratatrace-v2/<app>/<recipe>/<run>_metrics/*.json) exist anywhere other than Trillium /scratch?
+  _Why it matters:_ E1 (metric baselines, A-Q2/C-Q1, correction C3) needs only these files, no GPU; with a copy it runs on the laptop in ~30 min instead of waiting for Trillium.
+  _What was found:_ The Zenodo derived archives contain only per-window .npz kernel measurements, no Prometheus exports (checked 2026-12-17); run_policies.py reads them from /scratch/yuvraj17/stratatrace/data/stratatrace-v2 on Trillium, which is down.
+  _Where it comes from:_ [suffice/experiments/run_policies.py](../suffice/experiments/run_policies.py)
+  _Deferred. Default for now:_ No other copy known: E1 waits for Trillium, else becomes a revision commitment (see Q-015)
 
 ## Answered or skipped (newest first)
 
+- **Q-015** [blocking] (needs: anyone; asked 2026-12-17 by claude)
+  Before writing the response draft, do we wait for E1 (metric baselines, needs Trillium) and run E8 (transfer seeds, ~8 GPU-h on fir), or treat E1, E8 and E9 as revision commitments?
+  _Why it matters:_ The user wants to start writing only when everything is in. All other experiments finish in ~40 min. E1 answers A-Q2/C-Q1 and the C3 correction (the only reviewer questions still without new data); E8 answers the minor A-W6; E9 has no host.
+  _What was found:_ Trillium was still down at the last check (SSH socket closed); the Prometheus exports exist only on Trillium /scratch and are not in the Zenodo archives. E8 on fir: 2 shards x 134 runs x ~107 s = ~8 GPU-h, could finish late Dec 17. Deadline 2026-12-18 AOE.
+  _Where it comes from:_ [research-docs/RUNLOG.md](RUNLOG.md); [research-docs/PLAN.md](PLAN.md)
+  - option **A**: Start writing after the ~40 min results; E1 joins later if Trillium returns before Dec 18 noon (fill its section then), else commitment; E8 and E9 commitments
+  - option **B**: Also run E8 now on fir (~8 GPU-h), start writing in parallel
+  - option **C**: Wait for E1 before writing anything
+  _Recommendation:_ A: E1 is the only one that matters to the reviewers' questions, and its section can be filled in late; writing must start today to leave time for the supervisor
+  **Answer:** C: wait for E1 before writing the response draft.  
+  _by Yuvraj Sehgal on 2026-12-17T03:06_
+- **Q-014** (needs: anyone; asked 2026-12-17 by claude)
+  E4: also run the simple detector at looser alpha values (e.g. 0.05, 0.1, 0.2) so it can be compared with the model at a matched byte budget?
+  _Why it matters:_ Reviewer B asks whether a simple per-feature detector 'would perform as well'. At the same nominal alpha the simple detector is far quieter, so the comparison is not at equal cost and cannot answer the question.
+  _What was found:_ TT seed 0: simple detector 15.8% of bytes, recall 20.0%, diagnosable 14.3%; model 37.9%, 49.7%, 32.1%. On fault-free runs the simple detector records at raised fidelity 0-5% of the time vs 49-67% for the model. CPU only, no model: minutes on the laptop for Sock Shop; Train Ticket via the existing fir CPU job type (~45 min each).
+  _Where it comes from:_ [artifacts/results/rebuttal/tables/e4_simple.csv](../artifacts/results/rebuttal/tables/e4_simple.csv)
+  - option **A**: Sweep alpha 0.05/0.1/0.2 for the simple detector (SS on the laptop, TT as a fir CPU job), report the bytes-vs-diagnosability curve against the model's
+  - option **B**: Report the same-alpha comparison only, and say a budget-matched comparison is future work
+  _Recommendation:_ A, because without a matched budget the answer to B-Q2 is 'cheaper but weaker', which a reviewer will read as an unfair comparison
+  **Answer:** A: sweep alpha 0.05/0.1/0.2 for the simple detector (SS on the laptop, TT as a fir CPU job asked separately) and compare with the model at a matched byte budget.  
+  _by Yuvraj Sehgal on 2026-12-17T02:01_
 - **Q-012** [blocking] (needs: anyone; asked 2026-12-17 by claude)
   Submit the remaining rebuttal jobs on fir, and include the two transfer seeds (E8, ~8 GPU-h)?
   _Why it matters:_ Job 11259431 runs tt-s0 then the Sock Shop shards. Left after it: tt-s1, tt-s2 (~2 GPU-h) and transfer-s1, transfer-s2 (~8 GPU-h). E8 only answers A-W6 (transfer was one seed), a minor point.

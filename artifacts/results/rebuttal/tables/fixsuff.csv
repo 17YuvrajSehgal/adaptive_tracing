@@ -1,0 +1,19 @@
+app,policy,submitted_%,fixed_%,seeds,service_submitted_%,service_fixed_%,fixed_%_paper_denominator
+Sock Shop,ALWAYS_L3,80.0 ± 0.0,80.0 ± 0.0,3,60.0 ± 0.0,60.0 ± 0.0,75.0 ± 0.0
+Sock Shop,ALWAYS_S1_sched_full,6.7 ± 3.3,6.7 ± 3.3,3,0.0 ± 0.0,0.0 ± 0.0,6.2 ± 3.1
+Sock Shop,LMAT,50.0 ± 3.3,50.0 ± 3.3,3,55.6 ± 3.8,55.6 ± 3.8,46.9 ± 3.1
+Sock Shop,ORACLE,0.0 ± 0.0,0.0 ± 0.0,3,0.0 ± 0.0,0.0 ± 0.0,0.0 ± 0.0
+Sock Shop,ORACLE+base0.05,44.4 ± 5.1,72.2 ± 3.8,3,0.0 ± 0.0,55.6 ± 3.8,67.7 ± 3.6
+Sock Shop,PERIODIC(0.25),5.6 ± 3.8,5.6 ± 3.8,3,0.0 ± 0.0,0.0 ± 0.0,5.2 ± 3.6
+Sock Shop,SUFFICE(snap=0s),38.9 ± 6.9,36.7 ± 8.8,3,46.7 ± 11.5,44.4 ± 13.9,34.4 ± 8.3
+Sock Shop,SUFFICE(snap=2s),48.9 ± 7.7,43.3 ± 6.7,3,53.3 ± 6.7,51.1 ± 7.7,40.6 ± 6.2
+Sock Shop,SUFFICE(snap=2s)+base0.05,47.8 ± 6.9,43.3 ± 6.7,3,51.1 ± 7.7,51.1 ± 7.7,40.6 ± 6.2
+Train Ticket,ALWAYS_L3,60.7,60.7,1,15.4,15.4,56.7
+Train Ticket,ALWAYS_S1_sched_full,10.7,10.7,1,0.0,0.0,10.0
+Train Ticket,LMAT,28.6,28.6,1,15.4,15.4,26.7
+Train Ticket,ORACLE,0.0,0.0,1,0.0,0.0,0.0
+Train Ticket,ORACLE+base0.05,32.1,50.0,1,0.0,38.5,46.7
+Train Ticket,PERIODIC(0.25),10.7,10.7,1,0.0,0.0,10.0
+Train Ticket,SUFFICE(snap=0s),28.6,28.6,1,7.7,7.7,26.7
+Train Ticket,SUFFICE(snap=2s),28.6,28.6,1,7.7,7.7,26.7
+Train Ticket,SUFFICE(snap=2s)+base0.05,32.1,32.1,1,15.4,15.4,30.0

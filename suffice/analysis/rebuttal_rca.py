@@ -86,27 +86,33 @@ def one_incident(args):
     names = [str(x) for x in z["containers"]]
     slots = sorted(set(tp.row_slot.tolist()))
     blind = {tp.slot_container.get(s, str(s)) for s in tp.injector_slots}
-    keep = [k for k, n in enumerate(names) if n not in SKIP and n not in blind]
+    keep_all = [k for k, n in enumerate(names) if n not in SKIP and n not in blind]
+    # application containers only: unresolved namespaces are observability sidecars and
+    # never fault targets (paper 4.1); they are the main candidate set, "all" is reported too
+    keep_app = [k for k in keep_all if not names[k].startswith("__")]
     target = {f"{slots.index(s)}|{tp.slot_container.get(s, str(s))}"
               for s in tp.target_slots if s in slots}
     phase = z["phase"]
-    full_df, t_inj = frame(z["full_X"], phase, keep, names)
     pols = [str(p) for p in z["policies"]]
-    for mname, m in METHODS.items():
-        t_full = top_container(m, full_df, t_inj)
-        for k, pol in enumerate(pols):
-            df, _ = frame(z[f"p{k}_X"], phase, keep, names)
-            t_ret = top_container(m, df, t_inj)
-            v = verdict.loc[(seed, f.stem, pol)] if (seed, f.stem, pol) in verdict.index \
-                else pd.Series({"sufficiency_ok": np.nan, "scoped_sufficiency_ok": np.nan})
-            rows.append({"seed": seed, "run_id": f.stem, "policy": pol, "method": mname,
-                         "top1_full": t_full, "top1_ret": t_ret,
-                         "same_top1": (t_full or "|").split("|")[1] == (t_ret or "|").split("|")[1],
-                         "correct_full": t_full in target,
-                         "correct_ret": t_ret in target,
-                         "suff_submitted": bool(v["sufficiency_ok"]),
-                         "suff_scoped": bool(v["scoped_sufficiency_ok"]),
-                         "target": ";".join(sorted(target))})
+    fam = tp.info.get("family", "")
+    for cand, keep in (("app", keep_app), ("all", keep_all)):
+        full_df, t_inj = frame(z["full_X"], phase, keep, names)
+        for mname, m in METHODS.items():
+            t_full = top_container(m, full_df, t_inj)
+            for k, pol in enumerate(pols):
+                df, _ = frame(z[f"p{k}_X"], phase, keep, names)
+                t_ret = top_container(m, df, t_inj)
+                v = verdict.loc[(seed, f.stem, pol)] if (seed, f.stem, pol) in verdict.index \
+                    else pd.Series({"sufficiency_ok": np.nan, "scoped_sufficiency_ok": np.nan})
+                rows.append({"seed": seed, "run_id": f.stem, "family": fam, "candidates": cand,
+                             "policy": pol, "method": mname,
+                             "top1_full": t_full, "top1_ret": t_ret,
+                             "same_top1": (t_full or "|").split("|")[1] == (t_ret or "|").split("|")[1],
+                             "correct_full": t_full in target,
+                             "correct_ret": t_ret in target,
+                             "suff_submitted": bool(v["sufficiency_ok"]),
+                             "suff_scoped": bool(v["scoped_sufficiency_ok"]),
+                             "target": ";".join(sorted(target))})
     print(f"{seed} {f.stem}: {len(pols)} policies", flush=True)
 
     return rows
@@ -136,9 +142,10 @@ def main() -> None:
     r.to_csv(a.out, index=False)
 
     summ = []
-    for (pol, m), g in r.groupby(["policy", "method"]):
+    r = r[~r.family.astype(str).str.startswith("code_")]      # excluded as in the paper
+    for (cand, pol, m), g in r.groupby(["candidates", "policy", "method"]):
         cf = g[g.correct_full]
-        row = {"policy": pol, "method": m, "n": len(g),
+        row = {"candidates": cand, "policy": pol, "method": m, "n": len(g),
                "same_top1": g.same_top1.mean(), "correct_full": g.correct_full.mean(),
                "correct_ret": g.correct_ret.mean(), "n_correct_full": len(cf)}
         for tag in ("scoped", "submitted"):

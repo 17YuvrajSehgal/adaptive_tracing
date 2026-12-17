@@ -225,6 +225,7 @@
       "status": "active",
       "scope": [
         "suffice/analysis/sufficiency.py",
+        "suffice/analysis/historical.py",
         "suffice/experiments/run_policies.py",
         "suffice/analysis/rebuttal_*.py",
         "artifacts/results/rebuttal/*",

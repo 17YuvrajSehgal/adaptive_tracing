@@ -95,7 +95,8 @@ def _d_from_stats(n_a: int, mean_a, var_a, b: np.ndarray):
     return (b.mean(0) - mean_a) / sp
 
 
-def sufficiency_historical(pack, retained, ref: HistoricalReference) -> dict:
+def sufficiency_historical(pack, retained, ref: HistoricalReference,
+                           scoped: bool = False) -> dict:
     """The criterion of analysis/sufficiency.sufficiency, with the healthy half taken
     from `ref` instead of from this run."""
     full = _feature_matrix(pack.cnt_bkt, pack.dur_hist.astype(np.float64),
@@ -106,7 +107,10 @@ def sufficiency_historical(pack, retained, ref: HistoricalReference) -> dict:
     kept = np.log1p(np.maximum(kept, 0.0))
 
     ph = pack.window_phase[pack.row_window]
-    lvl_of_row = retained.level[pack.row_window]
+    # scoped=True applies the FIX-SUFF correction (out-of-scope L2 rows are L1);
+    # False reproduces the submitted numbers
+    from analysis.sufficiency import row_levels
+    lvl_of_row = row_levels(pack, retained, scoped)
     slots = sorted(set(pack.row_slot.tolist()))
 
     inj_rows = np.flatnonzero(ph == 1)
@@ -119,6 +123,12 @@ def sufficiency_historical(pack, retained, ref: HistoricalReference) -> dict:
     for s in slots:
         sel = pack.row_slot == s
         b_all = np.flatnonzero(sel & (ph == 0))
+        if scoped:
+            # each container at ITS OWN fault-period fidelity (as sufficiency(scoped))
+            ir = np.flatnonzero(sel & (ph == 1))
+            if ir.size == 0:
+                continue
+            matched = lvl_of_row == int(np.bincount(lvl_of_row[ir].astype(int)).argmax())
         i = np.flatnonzero(sel & (ph == 1) & matched)
         if len(b_all) < MIN_ROWS or len(i) < MIN_ROWS:
             continue

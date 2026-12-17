@@ -1,0 +1,283 @@
+app,family,fault_scope,policy,n,bytes,targeting,recall,diag_submitted,diag_fixed,fixed_n,block
+Sock Shop,anomaly_cpu,host,Full,3,100.0,44.7,100.0,100.0,100.0,3,retained
+Sock Shop,anomaly_cpu,host,LMAT,3,59.6,67.2,76.5,100.0,100.0,3,retained
+Sock Shop,anomaly_cpu,host,Metric,3,79.4,58.1,96.3,66.7,,0,retained
+Sock Shop,anomaly_cpu,host,Oracle+5%,3,57.6,94.0,100.0,100.0,100.0,3,retained
+Sock Shop,anomaly_cpu,host,Periodic25,3,41.9,44.7,37.8,0.0,0.0,3,retained
+Sock Shop,anomaly_cpu,host,SUFFICE,3,65.0,69.0,86.9,100.0,100.0,3,retained
+Sock Shop,anomaly_disk,host,Full,3,100.0,53.0,100.0,100.0,100.0,3,retained
+Sock Shop,anomaly_disk,host,LMAT,3,38.2,47.3,35.2,0.0,0.0,3,retained
+Sock Shop,anomaly_disk,host,Metric,3,81.4,67.5,97.4,0.0,,0,retained
+Sock Shop,anomaly_disk,host,Oracle+5%,3,64.4,95.6,100.0,100.0,100.0,3,retained
+Sock Shop,anomaly_disk,host,Periodic25,3,42.0,53.0,39.8,0.0,0.0,3,retained
+Sock Shop,anomaly_disk,host,SUFFICE,3,44.6,49.9,40.7,33.3,0.0,3,retained
+Sock Shop,anomaly_mem,host,Full,6,100.0,50.0,100.0,100.0,100.0,6,retained
+Sock Shop,anomaly_mem,host,LMAT,6,59.2,65.4,69.7,100.0,100.0,6,retained
+Sock Shop,anomaly_mem,host,Metric,6,80.9,63.3,96.5,33.3,,0,retained
+Sock Shop,anomaly_mem,host,Oracle+5%,6,62.6,95.3,100.0,100.0,100.0,6,retained
+Sock Shop,anomaly_mem,host,Periodic25,6,41.0,50.2,38.9,0.0,0.0,6,retained
+Sock Shop,anomaly_mem,host,SUFFICE,6,49.3,60.1,52.6,83.3,33.3,6,retained
+Sock Shop,anomaly_net,host,Full,6,100.0,18.9,100.0,100.0,100.0,6,retained
+Sock Shop,anomaly_net,host,LMAT,6,55.4,45.5,98.9,100.0,100.0,6,retained
+Sock Shop,anomaly_net,host,Metric,6,70.9,27.6,93.7,50.0,,0,retained
+Sock Shop,anomaly_net,host,Oracle+5%,6,38.6,82.2,100.0,100.0,100.0,6,retained
+Sock Shop,anomaly_net,host,Periodic25,6,40.3,19.4,37.0,0.0,0.0,6,retained
+Sock Shop,anomaly_net,host,SUFFICE,6,57.2,42.6,99.6,100.0,100.0,6,retained
+Sock Shop,code_event_loop_block,service,Full,3,100.0,13.0,100.0,100.0,100.0,3,excluded (code defect)
+Sock Shop,code_event_loop_block,service,LMAT,3,47.8,38.7,98.2,100.0,100.0,3,excluded (code defect)
+Sock Shop,code_event_loop_block,service,Metric,3,70.6,18.6,91.0,66.7,,0,excluded (code defect)
+Sock Shop,code_event_loop_block,service,Oracle+5%,3,25.5,12.0,100.0,0.0,100.0,3,excluded (code defect)
+Sock Shop,code_event_loop_block,service,Periodic25,3,41.1,12.6,30.1,0.0,0.0,3,excluded (code defect)
+Sock Shop,code_event_loop_block,service,SUFFICE,3,62.1,25.0,100.0,100.0,100.0,3,excluded (code defect)
+Sock Shop,code_lock_across_io,service,Full,3,100.0,52.6,100.0,0.0,0.0,3,excluded (code defect)
+Sock Shop,code_lock_across_io,service,LMAT,3,39.0,48.2,27.5,0.0,0.0,3,excluded (code defect)
+Sock Shop,code_lock_across_io,service,Metric,3,66.2,57.5,66.0,0.0,,0,excluded (code defect)
+Sock Shop,code_lock_across_io,service,Oracle+5%,3,28.0,62.8,100.0,0.0,0.0,3,excluded (code defect)
+Sock Shop,code_lock_across_io,service,Periodic25,3,42.1,52.6,33.4,0.0,0.0,3,excluded (code defect)
+Sock Shop,code_lock_across_io,service,SUFFICE,3,57.4,42.6,44.1,0.0,0.0,3,excluded (code defect)
+Sock Shop,code_n_plus_one,service,Full,3,100.0,54.0,100.0,33.3,33.3,3,excluded (code defect)
+Sock Shop,code_n_plus_one,service,LMAT,3,41.5,49.2,30.3,0.0,0.0,3,excluded (code defect)
+Sock Shop,code_n_plus_one,service,Metric,3,78.9,66.4,91.0,0.0,,0,excluded (code defect)
+Sock Shop,code_n_plus_one,service,Oracle+5%,3,28.1,69.1,100.0,0.0,33.3,3,excluded (code defect)
+Sock Shop,code_n_plus_one,service,Periodic25,3,41.5,54.1,32.8,0.0,0.0,3,excluded (code defect)
+Sock Shop,code_n_plus_one,service,SUFFICE,3,48.6,35.3,30.7,0.0,0.0,3,excluded (code defect)
+Sock Shop,code_serial_awaits,service,Full,3,100.0,17.5,100.0,100.0,100.0,3,excluded (code defect)
+Sock Shop,code_serial_awaits,service,LMAT,3,50.8,46.4,98.8,0.0,0.0,3,excluded (code defect)
+Sock Shop,code_serial_awaits,service,Metric,3,70.1,25.8,92.8,0.0,,0,excluded (code defect)
+Sock Shop,code_serial_awaits,service,Oracle+5%,3,25.3,20.5,100.0,0.0,100.0,3,excluded (code defect)
+Sock Shop,code_serial_awaits,service,Periodic25,3,40.8,18.2,31.8,0.0,0.0,3,excluded (code defect)
+Sock Shop,code_serial_awaits,service,SUFFICE,3,56.6,39.3,100.0,33.3,33.3,3,excluded (code defect)
+Sock Shop,code_unbounded_cache,service,Full,3,100.0,53.0,100.0,100.0,100.0,3,excluded (code defect)
+Sock Shop,code_unbounded_cache,service,LMAT,3,36.7,50.6,25.0,0.0,0.0,3,excluded (code defect)
+Sock Shop,code_unbounded_cache,service,Metric,3,77.5,64.6,88.0,0.0,,0,excluded (code defect)
+Sock Shop,code_unbounded_cache,service,Oracle+5%,3,25.2,52.0,100.0,0.0,100.0,3,excluded (code defect)
+Sock Shop,code_unbounded_cache,service,Periodic25,3,41.2,52.6,30.7,0.0,0.0,3,excluded (code defect)
+Sock Shop,code_unbounded_cache,service,SUFFICE,3,45.0,39.7,30.0,0.0,0.0,3,excluded (code defect)
+Sock Shop,conn_pool_exhaustion,service,Full,3,100.0,50.2,100.0,100.0,100.0,3,retained
+Sock Shop,conn_pool_exhaustion,service,LMAT,3,65.2,73.8,76.4,100.0,100.0,3,retained
+Sock Shop,conn_pool_exhaustion,service,Metric,3,81.4,63.7,97.0,100.0,,0,retained
+Sock Shop,conn_pool_exhaustion,service,Oracle+5%,3,22.5,18.1,100.0,0.0,100.0,3,retained
+Sock Shop,conn_pool_exhaustion,service,Periodic25,3,40.2,50.5,31.1,0.0,0.0,3,retained
+Sock Shop,conn_pool_exhaustion,service,SUFFICE,3,44.3,63.8,46.3,33.3,33.3,3,retained
+Sock Shop,data_exfiltration,host,Full,3,100.0,53.0,100.0,100.0,100.0,3,retained
+Sock Shop,data_exfiltration,host,LMAT,3,37.0,52.8,34.8,0.0,0.0,3,retained
+Sock Shop,data_exfiltration,host,Metric,3,81.2,68.7,99.6,33.3,,0,retained
+Sock Shop,data_exfiltration,host,Oracle+5%,3,62.6,95.6,100.0,100.0,100.0,3,retained
+Sock Shop,data_exfiltration,host,Periodic25,3,39.3,52.7,37.4,0.0,0.0,3,retained
+Sock Shop,data_exfiltration,host,SUFFICE,3,33.1,45.5,29.5,0.0,0.0,3,retained
+Sock Shop,deadlock,host,Full,3,100.0,53.5,100.0,100.0,100.0,3,retained
+Sock Shop,deadlock,host,LMAT,3,34.1,55.1,32.0,0.0,0.0,3,retained
+Sock Shop,deadlock,host,Metric,3,81.9,65.3,95.5,100.0,,0,retained
+Sock Shop,deadlock,host,Oracle+5%,3,64.3,95.9,100.0,100.0,100.0,3,retained
+Sock Shop,deadlock,host,Periodic25,3,39.3,53.5,36.9,0.0,0.0,3,retained
+Sock Shop,deadlock,host,SUFFICE,3,30.9,42.4,26.4,0.0,0.0,3,retained
+Sock Shop,dependency_outage,service,Full,3,100.0,45.3,100.0,0.0,0.0,3,retained
+Sock Shop,dependency_outage,service,LMAT,3,42.2,76.9,46.2,0.0,0.0,3,retained
+Sock Shop,dependency_outage,service,Metric,3,79.7,57.4,21.1,0.0,,0,retained
+Sock Shop,dependency_outage,service,Oracle+5%,3,23.7,0.0,100.0,0.0,0.0,3,retained
+Sock Shop,dependency_outage,service,Periodic25,3,41.3,45.2,59.3,0.0,0.0,3,retained
+Sock Shop,dependency_outage,service,SUFFICE,3,67.8,76.4,100.0,0.0,0.0,3,retained
+Sock Shop,dns_delay,service,Full,3,100.0,26.9,100.0,0.0,0.0,3,retained
+Sock Shop,dns_delay,service,LMAT,3,70.5,43.8,94.5,0.0,0.0,3,retained
+Sock Shop,dns_delay,service,Metric,3,63.0,43.3,76.1,0.0,,0,retained
+Sock Shop,dns_delay,service,Oracle+5%,3,24.2,18.8,100.0,0.0,0.0,3,retained
+Sock Shop,dns_delay,service,Periodic25,3,40.6,26.9,29.9,0.0,0.0,3,retained
+Sock Shop,dns_delay,service,SUFFICE,3,65.7,44.1,93.3,0.0,0.0,3,retained
+Sock Shop,error_storm,service,Full,6,100.0,47.5,100.0,100.0,100.0,6,retained
+Sock Shop,error_storm,service,LMAT,6,71.3,74.9,98.3,100.0,100.0,6,retained
+Sock Shop,error_storm,service,Metric,6,77.5,58.3,88.4,16.7,,0,retained
+Sock Shop,error_storm,service,Oracle+5%,6,24.0,26.5,100.0,0.0,66.7,6,retained
+Sock Shop,error_storm,service,Periodic25,6,40.8,47.3,38.6,0.0,0.0,6,retained
+Sock Shop,error_storm,service,SUFFICE,6,66.3,73.6,99.0,100.0,100.0,6,retained
+Sock Shop,fd_exhaustion,service,Full,3,100.0,31.1,100.0,0.0,0.0,3,retained
+Sock Shop,fd_exhaustion,service,LMAT,3,94.3,33.7,100.0,0.0,0.0,3,retained
+Sock Shop,fd_exhaustion,service,Metric,3,57.1,61.8,83.6,0.0,,0,retained
+Sock Shop,fd_exhaustion,service,Oracle+5%,3,24.0,17.1,100.0,0.0,0.0,3,retained
+Sock Shop,fd_exhaustion,service,Periodic25,3,40.5,31.1,29.5,0.0,0.0,3,retained
+Sock Shop,fd_exhaustion,service,SUFFICE,3,69.3,47.9,87.3,0.0,0.0,3,retained
+Sock Shop,fork_storm,host,Full,3,100.0,51.7,100.0,100.0,100.0,3,retained
+Sock Shop,fork_storm,host,LMAT,3,33.1,54.8,31.4,0.0,0.0,3,retained
+Sock Shop,fork_storm,host,Metric,3,81.1,65.7,97.9,100.0,,0,retained
+Sock Shop,fork_storm,host,Oracle+5%,3,62.6,95.7,100.0,100.0,100.0,3,retained
+Sock Shop,fork_storm,host,Periodic25,3,39.5,51.8,37.3,0.0,0.0,3,retained
+Sock Shop,fork_storm,host,SUFFICE,3,29.6,47.1,25.9,0.0,0.0,3,retained
+Sock Shop,lock_contention,host,Full,3,100.0,53.9,100.0,100.0,100.0,3,retained
+Sock Shop,lock_contention,host,LMAT,3,34.3,45.2,29.1,0.0,0.0,3,retained
+Sock Shop,lock_contention,host,Metric,3,82.0,67.6,97.5,33.3,,0,retained
+Sock Shop,lock_contention,host,Oracle+5%,3,63.3,95.8,100.0,100.0,100.0,3,retained
+Sock Shop,lock_contention,host,Periodic25,3,39.9,54.1,37.4,33.3,33.3,3,retained
+Sock Shop,lock_contention,host,SUFFICE,3,33.9,45.7,29.2,33.3,33.3,3,retained
+Sock Shop,nagle_delayed_ack,host,Full,3,100.0,62.5,100.0,100.0,100.0,3,retained
+Sock Shop,nagle_delayed_ack,host,LMAT,3,40.9,67.7,40.7,33.3,33.3,3,retained
+Sock Shop,nagle_delayed_ack,host,Metric,3,84.5,74.9,97.5,66.7,,0,retained
+Sock Shop,nagle_delayed_ack,host,Oracle+5%,3,52.1,95.4,100.0,100.0,100.0,3,retained
+Sock Shop,nagle_delayed_ack,host,Periodic25,3,39.1,62.5,37.3,33.3,33.3,3,retained
+Sock Shop,nagle_delayed_ack,host,SUFFICE,3,33.3,56.2,30.3,33.3,33.3,3,retained
+Sock Shop,noisy_neighbor,host,Full,6,100.0,50.3,100.0,100.0,100.0,6,retained
+Sock Shop,noisy_neighbor,host,LMAT,6,53.6,48.3,50.6,66.7,66.7,6,retained
+Sock Shop,noisy_neighbor,host,Metric,6,80.2,64.0,96.6,33.3,,0,retained
+Sock Shop,noisy_neighbor,host,Oracle+5%,6,61.6,95.2,100.0,50.0,50.0,6,retained
+Sock Shop,noisy_neighbor,host,Periodic25,6,39.4,50.4,37.1,50.0,50.0,6,retained
+Sock Shop,noisy_neighbor,host,SUFFICE,6,38.4,33.8,30.0,50.0,50.0,6,retained
+Sock Shop,priority_inversion,host,Full,3,100.0,51.8,100.0,100.0,100.0,3,retained
+Sock Shop,priority_inversion,host,LMAT,3,38.0,43.6,33.2,0.0,0.0,3,retained
+Sock Shop,priority_inversion,host,Metric,3,81.8,64.7,96.8,33.3,,0,retained
+Sock Shop,priority_inversion,host,Oracle+5%,3,63.3,95.4,100.0,100.0,100.0,3,retained
+Sock Shop,priority_inversion,host,Periodic25,3,40.7,51.7,38.4,0.0,0.0,3,retained
+Sock Shop,priority_inversion,host,SUFFICE,3,36.4,43.5,30.9,0.0,0.0,3,retained
+Sock Shop,queue_backlog,service,Full,3,100.0,51.2,100.0,0.0,0.0,3,retained
+Sock Shop,queue_backlog,service,LMAT,3,35.8,43.5,30.5,0.0,0.0,3,retained
+Sock Shop,queue_backlog,service,Metric,3,83.1,64.0,30.5,0.0,,0,retained
+Sock Shop,queue_backlog,service,Oracle+5%,3,22.5,0.0,100.0,0.0,0.0,3,retained
+Sock Shop,queue_backlog,service,Periodic25,3,40.3,51.3,90.6,0.0,0.0,3,retained
+Sock Shop,queue_backlog,service,SUFFICE,3,38.9,59.1,89.6,0.0,0.0,3,retained
+Sock Shop,resource_abuse,host,Full,3,100.0,50.7,100.0,100.0,100.0,3,retained
+Sock Shop,resource_abuse,host,LMAT,3,34.0,37.7,27.8,0.0,0.0,3,retained
+Sock Shop,resource_abuse,host,Metric,3,81.1,66.3,100.0,0.0,,0,retained
+Sock Shop,resource_abuse,host,Oracle+5%,3,62.0,95.4,100.0,33.3,33.3,3,retained
+Sock Shop,resource_abuse,host,Periodic25,3,39.8,50.7,37.5,0.0,0.0,3,retained
+Sock Shop,resource_abuse,host,SUFFICE,3,30.2,54.4,28.2,0.0,0.0,3,retained
+Sock Shop,slow_db,service,Full,9,100.0,42.7,100.0,100.0,100.0,9,retained
+Sock Shop,slow_db,service,LMAT,9,61.9,55.3,72.8,66.7,66.7,9,retained
+Sock Shop,slow_db,service,Metric,9,78.5,54.6,94.4,55.6,,0,retained
+Sock Shop,slow_db,service,Oracle+5%,9,23.0,27.1,100.0,0.0,100.0,9,retained
+Sock Shop,slow_db,service,Periodic25,9,39.8,42.7,30.2,0.0,0.0,9,retained
+Sock Shop,slow_db,service,SUFFICE,9,61.8,57.5,74.9,77.8,77.8,9,retained
+Sock Shop,svc_cpu_cap,service,Full,6,100.0,21.3,100.0,0.0,0.0,6,retained
+Sock Shop,svc_cpu_cap,service,LMAT,6,48.6,58.8,98.6,16.7,16.7,6,retained
+Sock Shop,svc_cpu_cap,service,Metric,6,71.7,30.7,94.5,0.0,,0,retained
+Sock Shop,svc_cpu_cap,service,Oracle+5%,6,24.9,38.2,100.0,0.0,0.0,6,retained
+Sock Shop,svc_cpu_cap,service,Periodic25,6,40.0,21.6,36.2,0.0,0.0,6,retained
+Sock Shop,svc_cpu_cap,service,SUFFICE,6,49.9,57.3,100.0,0.0,0.0,6,retained
+Sock Shop,svc_mem_cap,service,Full,6,100.0,56.6,100.0,100.0,100.0,6,retained
+Sock Shop,svc_mem_cap,service,LMAT,6,87.4,66.4,98.7,100.0,100.0,6,retained
+Sock Shop,svc_mem_cap,service,Metric,6,84.6,65.4,95.8,16.7,,0,retained
+Sock Shop,svc_mem_cap,service,Oracle+5%,6,14.5,24.0,100.0,0.0,100.0,6,retained
+Sock Shop,svc_mem_cap,service,Periodic25,6,33.9,56.7,34.1,0.0,0.0,6,retained
+Sock Shop,svc_mem_cap,service,SUFFICE,6,73.5,80.7,98.2,100.0,100.0,6,retained
+Sock Shop,svc_net,service,Full,3,100.0,27.5,100.0,100.0,100.0,3,retained
+Sock Shop,svc_net,service,LMAT,3,54.2,66.0,98.5,100.0,100.0,3,retained
+Sock Shop,svc_net,service,Metric,3,73.2,38.7,93.8,33.3,,0,retained
+Sock Shop,svc_net,service,Oracle+5%,3,27.2,46.3,100.0,0.0,100.0,3,retained
+Sock Shop,svc_net,service,Periodic25,3,41.4,27.4,34.3,0.0,0.0,3,retained
+Sock Shop,svc_net,service,SUFFICE,3,57.3,60.9,100.0,100.0,100.0,3,retained
+Train Ticket,anomaly_cpu,host,Full,3,100.0,36.4,100.0,100.0,100.0,1,retained
+Train Ticket,anomaly_cpu,host,LMAT,3,52.0,46.5,65.3,66.7,100.0,1,retained
+Train Ticket,anomaly_cpu,host,Metric,3,71.2,49.7,94.7,0.0,,0,retained
+Train Ticket,anomaly_cpu,host,Oracle+5%,3,43.5,91.7,100.0,100.0,100.0,1,retained
+Train Ticket,anomaly_cpu,host,Periodic25,3,30.6,35.8,29.2,0.0,0.0,1,retained
+Train Ticket,anomaly_cpu,host,SUFFICE,3,47.8,39.6,50.1,33.3,0.0,1,retained
+Train Ticket,anomaly_disk,host,Full,3,100.0,49.2,100.0,100.0,100.0,1,retained
+Train Ticket,anomaly_disk,host,LMAT,3,29.7,48.2,28.9,0.0,0.0,1,retained
+Train Ticket,anomaly_disk,host,Metric,3,76.6,61.7,94.5,33.3,,0,retained
+Train Ticket,anomaly_disk,host,Oracle+5%,3,54.7,95.2,100.0,100.0,100.0,1,retained
+Train Ticket,anomaly_disk,host,Periodic25,3,30.2,49.4,29.6,0.0,0.0,1,retained
+Train Ticket,anomaly_disk,host,SUFFICE,3,38.6,55.3,42.8,33.3,0.0,1,retained
+Train Ticket,anomaly_mem,host,Full,6,100.0,48.6,100.0,100.0,100.0,2,retained
+Train Ticket,anomaly_mem,host,LMAT,6,59.8,56.5,68.5,100.0,100.0,2,retained
+Train Ticket,anomaly_mem,host,Metric,6,76.6,60.5,94.5,16.7,,0,retained
+Train Ticket,anomaly_mem,host,Oracle+5%,6,52.8,95.0,100.0,16.7,0.0,2,retained
+Train Ticket,anomaly_mem,host,Periodic25,6,27.6,48.6,27.4,0.0,0.0,2,retained
+Train Ticket,anomaly_mem,host,SUFFICE,6,89.4,53.4,97.4,100.0,100.0,2,retained
+Train Ticket,anomaly_net,host,Full,6,100.0,50.5,100.0,100.0,100.0,2,retained
+Train Ticket,anomaly_net,host,LMAT,6,31.2,32.7,22.3,0.0,0.0,2,retained
+Train Ticket,anomaly_net,host,Metric,6,77.2,63.8,96.5,33.3,,0,retained
+Train Ticket,anomaly_net,host,Oracle+5%,6,54.5,95.3,100.0,100.0,100.0,2,retained
+Train Ticket,anomaly_net,host,Periodic25,6,27.5,50.5,27.2,0.0,0.0,2,retained
+Train Ticket,anomaly_net,host,SUFFICE,6,65.8,70.1,86.9,100.0,100.0,2,retained
+Train Ticket,conn_pool_exhaustion,service,Full,3,100.0,50.0,100.0,0.0,0.0,1,retained
+Train Ticket,conn_pool_exhaustion,service,LMAT,3,33.0,63.9,72.9,0.0,0.0,1,retained
+Train Ticket,conn_pool_exhaustion,service,Metric,3,77.2,63.3,89.4,0.0,,0,retained
+Train Ticket,conn_pool_exhaustion,service,Oracle+5%,3,6.1,11.9,100.0,0.0,0.0,1,retained
+Train Ticket,conn_pool_exhaustion,service,Periodic25,3,27.5,50.1,31.6,0.0,0.0,1,retained
+Train Ticket,conn_pool_exhaustion,service,SUFFICE,3,24.3,64.1,78.1,0.0,0.0,1,retained
+Train Ticket,data_exfiltration,host,Full,3,100.0,50.4,100.0,100.0,100.0,1,retained
+Train Ticket,data_exfiltration,host,LMAT,3,13.5,48.4,12.2,0.0,0.0,1,retained
+Train Ticket,data_exfiltration,host,Metric,3,78.3,63.4,97.7,33.3,,0,retained
+Train Ticket,data_exfiltration,host,Oracle+5%,3,53.1,95.2,100.0,66.7,100.0,1,retained
+Train Ticket,data_exfiltration,host,Periodic25,3,27.2,49.8,27.1,0.0,0.0,1,retained
+Train Ticket,data_exfiltration,host,SUFFICE,3,15.7,52.7,15.5,0.0,0.0,1,retained
+Train Ticket,deadlock,host,Full,3,100.0,50.1,100.0,100.0,100.0,1,retained
+Train Ticket,deadlock,host,LMAT,3,20.4,47.7,21.8,100.0,100.0,1,retained
+Train Ticket,deadlock,host,Metric,3,77.5,64.1,98.3,0.0,,0,retained
+Train Ticket,deadlock,host,Oracle+5%,3,54.1,95.3,100.0,66.7,100.0,1,retained
+Train Ticket,deadlock,host,Periodic25,3,27.5,50.1,27.2,100.0,100.0,1,retained
+Train Ticket,deadlock,host,SUFFICE,3,11.2,48.6,10.5,100.0,100.0,1,retained
+Train Ticket,dependency_outage,service,Full,3,100.0,49.8,100.0,0.0,0.0,1,retained
+Train Ticket,dependency_outage,service,LMAT,3,31.0,42.9,27.6,0.0,0.0,1,retained
+Train Ticket,dependency_outage,service,Metric,3,76.5,60.9,27.6,0.0,,0,retained
+Train Ticket,dependency_outage,service,Oracle+5%,3,5.7,0.0,100.0,0.0,0.0,1,retained
+Train Ticket,dependency_outage,service,Periodic25,3,27.5,49.8,30.5,0.0,0.0,1,retained
+Train Ticket,dependency_outage,service,SUFFICE,3,47.1,50.5,76.9,0.0,0.0,1,retained
+Train Ticket,error_storm,service,Full,6,100.0,36.7,100.0,33.3,50.0,2,retained
+Train Ticket,error_storm,service,LMAT,6,46.1,60.5,52.4,50.0,50.0,2,retained
+Train Ticket,error_storm,service,Metric,6,72.2,49.6,53.4,16.7,,0,retained
+Train Ticket,error_storm,service,Oracle+5%,6,9.7,2.7,100.0,0.0,50.0,2,retained
+Train Ticket,error_storm,service,Periodic25,6,29.9,36.7,29.6,0.0,0.0,2,retained
+Train Ticket,error_storm,service,SUFFICE,6,48.1,57.9,56.3,33.3,50.0,2,retained
+Train Ticket,fd_exhaustion,service,Full,3,100.0,49.6,100.0,0.0,0.0,1,retained
+Train Ticket,fd_exhaustion,service,LMAT,3,34.2,41.7,40.9,0.0,0.0,1,retained
+Train Ticket,fd_exhaustion,service,Metric,3,77.6,61.8,96.3,33.3,,0,retained
+Train Ticket,fd_exhaustion,service,Oracle+5%,3,5.9,5.8,100.0,0.0,100.0,1,retained
+Train Ticket,fd_exhaustion,service,Periodic25,3,27.5,49.6,37.4,0.0,0.0,1,retained
+Train Ticket,fd_exhaustion,service,SUFFICE,3,18.7,48.9,33.2,0.0,0.0,1,retained
+Train Ticket,fork_storm,host,Full,3,100.0,50.0,100.0,100.0,100.0,1,retained
+Train Ticket,fork_storm,host,LMAT,3,29.6,48.0,28.4,66.7,0.0,1,retained
+Train Ticket,fork_storm,host,Metric,3,77.7,62.4,96.3,66.7,,0,retained
+Train Ticket,fork_storm,host,Oracle+5%,3,54.0,95.2,100.0,100.0,100.0,1,retained
+Train Ticket,fork_storm,host,Periodic25,3,27.5,50.0,27.2,33.3,0.0,1,retained
+Train Ticket,fork_storm,host,SUFFICE,3,18.6,48.2,18.9,33.3,0.0,1,retained
+Train Ticket,lock_contention,host,Full,3,100.0,49.8,100.0,100.0,100.0,1,retained
+Train Ticket,lock_contention,host,LMAT,3,20.5,43.3,19.5,0.0,0.0,1,retained
+Train Ticket,lock_contention,host,Metric,3,77.2,62.9,96.3,0.0,,0,retained
+Train Ticket,lock_contention,host,Oracle+5%,3,53.0,95.0,100.0,0.0,0.0,1,retained
+Train Ticket,lock_contention,host,Periodic25,3,28.3,49.8,27.9,0.0,0.0,1,retained
+Train Ticket,lock_contention,host,SUFFICE,3,13.6,52.3,13.8,0.0,0.0,1,retained
+Train Ticket,nagle_delayed_ack,host,Full,3,100.0,56.9,100.0,100.0,100.0,1,retained
+Train Ticket,nagle_delayed_ack,host,LMAT,3,45.5,79.2,63.2,0.0,0.0,1,retained
+Train Ticket,nagle_delayed_ack,host,Metric,3,80.6,68.7,95.3,0.0,,0,retained
+Train Ticket,nagle_delayed_ack,host,Oracle+5%,3,58.6,95.9,100.0,0.0,0.0,1,retained
+Train Ticket,nagle_delayed_ack,host,Periodic25,3,32.3,56.9,33.5,0.0,0.0,1,retained
+Train Ticket,nagle_delayed_ack,host,SUFFICE,3,29.8,75.9,38.7,0.0,0.0,1,retained
+Train Ticket,noisy_neighbor,host,Full,6,100.0,49.4,100.0,100.0,100.0,2,retained
+Train Ticket,noisy_neighbor,host,LMAT,6,18.7,47.9,17.1,83.3,100.0,2,retained
+Train Ticket,noisy_neighbor,host,Metric,6,77.1,60.6,93.7,50.0,,0,retained
+Train Ticket,noisy_neighbor,host,Oracle+5%,6,53.5,95.1,100.0,100.0,100.0,2,retained
+Train Ticket,noisy_neighbor,host,Periodic25,6,27.5,49.4,27.2,83.3,100.0,2,retained
+Train Ticket,noisy_neighbor,host,SUFFICE,6,20.8,39.6,19.2,100.0,100.0,2,retained
+Train Ticket,priority_inversion,host,Full,3,100.0,49.6,100.0,100.0,100.0,1,retained
+Train Ticket,priority_inversion,host,LMAT,3,18.0,52.9,19.0,0.0,0.0,1,retained
+Train Ticket,priority_inversion,host,Metric,3,77.9,63.3,98.4,0.0,,0,retained
+Train Ticket,priority_inversion,host,Oracle+5%,3,53.4,95.2,100.0,0.0,0.0,1,retained
+Train Ticket,priority_inversion,host,Periodic25,3,27.7,49.6,27.4,0.0,0.0,1,retained
+Train Ticket,priority_inversion,host,SUFFICE,3,30.6,61.8,43.0,0.0,0.0,1,retained
+Train Ticket,resource_abuse,host,Full,3,100.0,49.3,100.0,100.0,100.0,1,retained
+Train Ticket,resource_abuse,host,LMAT,3,21.7,60.6,25.9,0.0,0.0,1,retained
+Train Ticket,resource_abuse,host,Metric,3,77.4,63.3,98.3,0.0,,0,retained
+Train Ticket,resource_abuse,host,Oracle+5%,3,53.2,95.1,100.0,0.0,0.0,1,retained
+Train Ticket,resource_abuse,host,Periodic25,3,27.6,49.3,27.2,0.0,0.0,1,retained
+Train Ticket,resource_abuse,host,SUFFICE,3,21.4,46.1,20.3,0.0,0.0,1,retained
+Train Ticket,slow_db,service,Full,9,100.0,45.6,100.0,0.0,0.0,3,retained
+Train Ticket,slow_db,service,LMAT,9,37.3,45.1,42.4,0.0,0.0,3,retained
+Train Ticket,slow_db,service,Metric,9,75.4,56.8,86.8,0.0,,0,retained
+Train Ticket,slow_db,service,Oracle+5%,9,7.0,9.4,100.0,0.0,66.7,3,retained
+Train Ticket,slow_db,service,Periodic25,9,28.0,45.5,32.5,0.0,0.0,3,retained
+Train Ticket,slow_db,service,SUFFICE,9,58.1,49.4,69.4,11.1,0.0,3,retained
+Train Ticket,svc_cpu_cap,service,Full,6,100.0,49.8,100.0,0.0,0.0,2,retained
+Train Ticket,svc_cpu_cap,service,LMAT,6,29.8,53.9,38.7,0.0,0.0,2,retained
+Train Ticket,svc_cpu_cap,service,Metric,6,77.5,62.2,89.9,0.0,,0,retained
+Train Ticket,svc_cpu_cap,service,Oracle+5%,6,5.8,0.6,100.0,0.0,0.0,2,retained
+Train Ticket,svc_cpu_cap,service,Periodic25,6,27.5,49.8,31.4,0.0,0.0,2,retained
+Train Ticket,svc_cpu_cap,service,SUFFICE,6,18.8,49.6,27.0,0.0,0.0,2,retained
+Train Ticket,svc_mem_cap,service,Full,6,100.0,51.4,100.0,0.0,0.0,2,retained
+Train Ticket,svc_mem_cap,service,LMAT,6,36.4,53.5,40.3,0.0,0.0,2,retained
+Train Ticket,svc_mem_cap,service,Metric,6,82.6,60.8,96.5,0.0,,0,retained
+Train Ticket,svc_mem_cap,service,Oracle+5%,6,12.4,33.8,100.0,0.0,0.0,2,retained
+Train Ticket,svc_mem_cap,service,Periodic25,6,31.6,51.5,27.5,0.0,0.0,2,retained
+Train Ticket,svc_mem_cap,service,SUFFICE,6,27.6,46.5,41.7,0.0,0.0,2,retained
+Train Ticket,svc_net,service,Full,3,100.0,45.3,100.0,66.7,100.0,1,retained
+Train Ticket,svc_net,service,LMAT,3,63.5,50.8,73.2,66.7,100.0,1,retained
+Train Ticket,svc_net,service,Metric,3,76.6,57.4,94.7,0.0,,0,retained
+Train Ticket,svc_net,service,Oracle+5%,3,9.3,1.4,100.0,0.0,100.0,1,retained
+Train Ticket,svc_net,service,Periodic25,3,30.1,45.0,36.6,0.0,0.0,1,retained
+Train Ticket,svc_net,service,SUFFICE,3,68.2,67.4,98.1,66.7,100.0,1,retained

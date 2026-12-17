@@ -379,5 +379,125 @@
     ],
     "recommend": "C: main results first; transfer can still run Dec 17 if time and fair-share allow",
     "after": ""
+  },
+  {
+    "id": "Q-013",
+    "text": "E5: add a fidelity-matched RCA variant (RCA only on data recorded at the same level in both periods) next to the plain one?",
+    "blocking": false,
+    "needs": "anyone",
+    "context": "Plain RCA on adaptively retained traces leaks the answer through the recording scope (Oracle retained: N-Sigma 100% correct vs 67% on the full trace), so 'RCA top-1 survives' is not a clean check of sufficiency. A fidelity-matched variant removes the leak but needs each second's recording level in the RCA dumps.",
+    "status": "open",
+    "asked_at": "2026-12-17T01:51-05:00",
+    "asked_by": "claude",
+    "answer": "",
+    "answered_by": "",
+    "answered_at": "",
+    "issue": null,
+    "default": "Keep E5 as planned (plain RCA, leak named, host-wide policies as the clean comparison); propose the matched variant as a revision item",
+    "found": "SS seed 0 (15 incidents): BARO 20% correct on full traces (unusable), N-Sigma 67%; for host-wide policies sufficiency is stricter than RCA top-1 survival (kappa <= 0). The running GPU pass does not save levels; adding them changes the dump only (no result rows), but shards already done would need a re-dump (about 1 extra GPU-hour on fir).",
+    "sources": [
+      "artifacts/results/rebuttal/e5_rca_ss-s0_summary.csv"
+    ],
+    "options": [
+      {
+        "label": "A",
+        "tradeoff": "Keep as planned (default)"
+      },
+      {
+        "label": "B",
+        "tradeoff": "Add levels to the dumps for the remaining shards and re-dump the finished ones (~1 GPU-h)"
+      }
+    ],
+    "recommend": "A for the response; B as a revision item, because the plain result already answers B-D2 honestly and the deadline is close",
+    "after": ""
+  },
+  {
+    "id": "Q-014",
+    "text": "E4: also run the simple detector at looser alpha values (e.g. 0.05, 0.1, 0.2) so it can be compared with the model at a matched byte budget?",
+    "blocking": false,
+    "needs": "anyone",
+    "context": "Reviewer B asks whether a simple per-feature detector 'would perform as well'. At the same nominal alpha the simple detector is far quieter, so the comparison is not at equal cost and cannot answer the question.",
+    "status": "answered",
+    "asked_at": "2026-12-17T02:00-05:00",
+    "asked_by": "claude",
+    "answer": "A: sweep alpha 0.05/0.1/0.2 for the simple detector (SS on the laptop, TT as a fir CPU job asked separately) and compare with the model at a matched byte budget.",
+    "answered_by": "Yuvraj Sehgal",
+    "answered_at": "2026-12-17T02:01-05:00",
+    "issue": null,
+    "default": "",
+    "found": "TT seed 0: simple detector 15.8% of bytes, recall 20.0%, diagnosable 14.3%; model 37.9%, 49.7%, 32.1%. On fault-free runs the simple detector records at raised fidelity 0-5% of the time vs 49-67% for the model. CPU only, no model: minutes on the laptop for Sock Shop; Train Ticket via the existing fir CPU job type (~45 min each).",
+    "sources": [
+      "artifacts/results/rebuttal/tables/e4_simple.csv"
+    ],
+    "options": [
+      {
+        "label": "A",
+        "tradeoff": "Sweep alpha 0.05/0.1/0.2 for the simple detector (SS on the laptop, TT as a fir CPU job), report the bytes-vs-diagnosability curve against the model's"
+      },
+      {
+        "label": "B",
+        "tradeoff": "Report the same-alpha comparison only, and say a budget-matched comparison is future work"
+      }
+    ],
+    "recommend": "A, because without a matched budget the answer to B-Q2 is 'cheaper but weaker', which a reviewer will read as an unfair comparison",
+    "after": ""
+  },
+  {
+    "id": "Q-015",
+    "text": "Before writing the response draft, do we wait for E1 (metric baselines, needs Trillium) and run E8 (transfer seeds, ~8 GPU-h on fir), or treat E1, E8 and E9 as revision commitments?",
+    "blocking": true,
+    "needs": "anyone",
+    "context": "The user wants to start writing only when everything is in. All other experiments finish in ~40 min. E1 answers A-Q2/C-Q1 and the C3 correction (the only reviewer questions still without new data); E8 answers the minor A-W6; E9 has no host.",
+    "status": "answered",
+    "asked_at": "2026-12-17T02:53-05:00",
+    "asked_by": "claude",
+    "answer": "C: wait for E1 before writing the response draft.",
+    "answered_by": "Yuvraj Sehgal",
+    "answered_at": "2026-12-17T03:06-05:00",
+    "issue": null,
+    "default": "",
+    "found": "Trillium was still down at the last check (SSH socket closed); the Prometheus exports exist only on Trillium /scratch and are not in the Zenodo archives. E8 on fir: 2 shards x 134 runs x ~107 s = ~8 GPU-h, could finish late Dec 17. Deadline 2026-12-18 AOE.",
+    "sources": [
+      "research-docs/RUNLOG.md",
+      "research-docs/PLAN.md"
+    ],
+    "options": [
+      {
+        "label": "A",
+        "tradeoff": "Start writing after the ~40 min results; E1 joins later if Trillium returns before Dec 18 noon (fill its section then), else commitment; E8 and E9 commitments"
+      },
+      {
+        "label": "B",
+        "tradeoff": "Also run E8 now on fir (~8 GPU-h), start writing in parallel"
+      },
+      {
+        "label": "C",
+        "tradeoff": "Wait for E1 before writing anything"
+      }
+    ],
+    "recommend": "A: E1 is the only one that matters to the reviewers' questions, and its section can be filled in late; writing must start today to leave time for the supervisor",
+    "after": ""
+  },
+  {
+    "id": "Q-016",
+    "text": "Does a copy of the per-run Prometheus metric exports (stratatrace-v2/<app>/<recipe>/<run>_metrics/*.json) exist anywhere other than Trillium /scratch?",
+    "blocking": false,
+    "needs": "anyone",
+    "context": "E1 (metric baselines, A-Q2/C-Q1, correction C3) needs only these files, no GPU; with a copy it runs on the laptop in ~30 min instead of waiting for Trillium.",
+    "status": "open",
+    "asked_at": "2026-12-17T02:55-05:00",
+    "asked_by": "claude",
+    "answer": "",
+    "answered_by": "",
+    "answered_at": "",
+    "issue": null,
+    "default": "No other copy known: E1 waits for Trillium, else becomes a revision commitment (see Q-015)",
+    "found": "The Zenodo derived archives contain only per-window .npz kernel measurements, no Prometheus exports (checked 2026-12-17); run_policies.py reads them from /scratch/yuvraj17/stratatrace/data/stratatrace-v2 on Trillium, which is down.",
+    "sources": [
+      "suffice/experiments/run_policies.py"
+    ],
+    "options": [],
+    "recommend": "",
+    "after": ""
   }
 ]
