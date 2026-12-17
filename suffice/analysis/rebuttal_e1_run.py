@@ -32,7 +32,14 @@ from replay import policies as P
 from replay.core import Replay, TracePack
 
 
+MAP: dict = {}
+
+
 def mdir(root: Path, tp, run_id: str) -> Path:
+    """Old layout <root>/<recipe>/<run_id>_metrics, or, with --metrics-map, the
+    reorganised dataset (catalog/runs.csv old_path -> <path>/metrics)."""
+    if MAP:
+        return root / MAP[run_id]
     return root / tp.info["recipe"] / f"{run_id}_metrics"
 
 
@@ -47,7 +54,18 @@ def main() -> None:
     ap.add_argument("--alpha", type=float, default=0.01)
     ap.add_argument("--linger", type=int, default=20)
     ap.add_argument("--submitted", type=Path, default=None)
+    ap.add_argument("--metrics-map", type=Path, default=None,
+                    help="TSV app, recipe, run_id, abs path on the cluster, ok (from the "
+                         "dataset catalog); paths are taken relative to the dataset root")
     a = ap.parse_args()
+    if a.metrics_map:
+        for line in a.metrics_map.read_text().splitlines():
+            app_, _recipe, rid, src, _ok = line.split("\t")
+            # cluster paths are taken relative to the dataset root; anything else is
+            # already relative to --metrics-root (e.g. the corrected map, which points
+            # the 16 re-collected runs at their September originals)
+            MAP[rid] = (src.split("/stratatrace/dataset/", 1)[1]
+                        if "/stratatrace/dataset/" in src else src)
 
     summ = json.loads((a.model / "train_summary.json").read_text())
     tables = []

@@ -29,6 +29,11 @@ export PYTHONPATH=.
 mkdir -p "$R/results" "$R/rca" "$R/queue/claimed" "$R/queue/done"
 nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
 python -c "import torch;print('torch',torch.__version__,'cuda',torch.version.cuda)"
+# Fail fast if the GPU is not usable: on 2026-12-17 node fc10611's GPU driver failed
+# (NVML errors), torch fell back to CPU, and a job ran 2 h at 407 s/run on CPU while
+# being charged for an H100. CPU scores also differ from the H100 the paper used.
+python -c "import torch,sys; sys.exit(0 if torch.cuda.is_available() else 1)" || {
+    echo "FATAL: no usable GPU on $(hostname); exiting before any work"; exit 2; }
 echo "code rev $(cat "$R/code/REV" 2>/dev/null || echo unknown)  job $SLURM_JOB_ID"
 
 job_end() { date -d "$(squeue -h -j "$SLURM_JOB_ID" -o %e)" +%s; }
@@ -38,9 +43,11 @@ run_shard() {     # app seed [--transfer] [extra driver args]
     local APP=$1 SEED=$2; shift 2
     local short; short=$([ "$APP" = sockshop ] && echo ss || echo tt)
     local TAG="$short-s$SEED" MODEL="$R/data/core/models/final-$short-s$SEED"
-    local PACK="$R/packs/pack-v3-$APP" EXTRA=()
+    local PACK="$R/packs/pack-v3-$APP" EXTRA=(--rebuttal --rca-dump "$R/rca/$short-s$SEED")
     if [ "${1:-}" = "--transfer" ]; then
         shift
+        # E8: same protocol as the paper's final-transfer-s0.csv (standard policies +
+        # sweeps, no rebuttal extras), so the new seeds are directly comparable
         MODEL="$R/data/core/models/final-ss-s$SEED"; PACK="$R/packs/pack-v3-sockshop"
         EXTRA=(--eval-pack "$R/packs/pack-v3-trainticket"); TAG="transfer-s$SEED"
     fi
@@ -50,12 +57,15 @@ run_shard() {     # app seed [--transfer] [extra driver args]
         --pack "$PACK" --model "$MODEL" --npz "$R/data/v3-$APP" \
         --metrics-root /nonexistent-metrics-on-trillium-only \
         --out "$R/results/rebuttal-$TAG.csv" --seed-tag "s$SEED" \
-        --sweeps --rebuttal --rca-dump "$R/rca/$TAG" \
-        --resume --deadline "$deadline" "${EXTRA[@]}" "$@"
+        --sweeps --resume --deadline "$deadline" "${EXTRA[@]}" "$@"
 }
 
 if [ "${1:-}" = "smoke" ]; then
     run_shard sockshop 0 --limit 2
+    exit $?
+fi
+if [ "${1:-}" = "smoke-transfer" ]; then        # E8 check: seed 0 must reproduce the paper
+    run_shard trainticket 0 --transfer --limit 2 --out "$R/results/smoke-transfer-s0.csv"
     exit $?
 fi
 

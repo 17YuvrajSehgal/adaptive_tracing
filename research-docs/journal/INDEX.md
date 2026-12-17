@@ -44,3 +44,11 @@ One line per entry. Read this first, then open only the entries you need.
 - [0040](0040-2026-12-17-most-of-suffice-s-high-fidelity-time-is-host-wide-.md) 2026-12-17 · finding · Most of SUFFICE's high-fidelity time is host-wide; fault-free duty 38-63% despite 0.0098 firing rate
 - [0041](0041-2026-12-17-supplement-draft-started-f4-per-family-table-done.md) 2026-12-17 · decision · Supplement draft started; F4 per-family table done
 - [0042](0042-2026-12-17-q-015-answered-c-wait-for-e1-before-writing-the-re.md) 2026-12-17 · question · Q-015 answered: C: wait for E1 before writing the response draft.
+- [0043](0043-2026-12-17-e1-code-ready-and-tested-on-synthetic-metrics-wait.md) 2026-12-17 · decision · E1 code ready and tested on synthetic metrics; waiting for the real Prometheus exports (Q-015 = wait)
+- [0044](0044-2026-12-17-final-rebuttal-results-3-seeds-x-2-apps-except-e1-.md) 2026-12-17 · finding · Final rebuttal results (3 seeds x 2 apps) except E1 and E8
+- [0045](0045-2026-12-17-e8-seed-1-ran-on-cpu-on-a-node-with-a-broken-gpu-r.md) 2026-12-17 · dead-end · E8 seed 1 ran on CPU on a node with a broken GPU; rerun with a fail-fast GPU check
+- [0046](0046-2026-12-17-prometheus-exports-found-on-trillium-dataset-reorg.md) 2026-12-17 · finding · Prometheus exports found on Trillium (dataset reorganised); copying all paper metrics to the laptop
+- [0047](0047-2026-12-17-reorganised-dataset-swaps-metrics-of-16-re-collect.md) 2026-12-17 · finding · Reorganised dataset swaps metrics of 16 re-collected runs; F3(a) otherwise exact; recovering originals
+- [0048](0048-2026-12-17-e1-kernel-sensing-beats-metric-scoping-the-1-9-3-1.md) 2026-12-17 · finding · E1: kernel sensing beats metric scoping; the 1.9-3.1x byte claim does not survive the corrected metric baseline
+- [0049](0049-2026-12-17-e8-transfer-result-rests-on-a-favourable-seed-with.md) 2026-12-17 · finding · E8: transfer result rests on a favourable seed; with 3 seeds targeting is at the no-decision floor
+- [0050](0050-2026-12-17-full-response-draft-written-research-docs-docs-reb.md) 2026-12-17 · decision · Full response draft written (research-docs/docs/rebuttal.md)
