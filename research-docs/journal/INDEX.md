@@ -53,3 +53,4 @@ One line per entry. Read this first, then open only the entries you need.
 - [0049](0049-2026-12-17-e8-transfer-result-rests-on-a-favourable-seed-with.md) 2026-12-17 · finding · E8: transfer result rests on a favourable seed; with 3 seeds targeting is at the no-decision floor
 - [0050](0050-2026-12-17-full-response-draft-written-research-docs-docs-reb.md) 2026-12-17 · decision · Full response draft written (research-docs/docs/rebuttal.md)
 - [0051](0051-2026-12-17-w3-number-check-7-errors-and-several-overstatement.md) 2026-12-17 · decision · W3 number check: 7 errors and several overstatements fixed; draft v2
+- [0052](0052-2026-12-17-supplement-draft-v2-with-final-results-consistent-.md) 2026-12-17 · decision · Supplement draft v2 with final results, consistent with rebuttal v2
