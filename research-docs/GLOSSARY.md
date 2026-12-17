@@ -17,3 +17,6 @@ Each technical term used in this project, explained in plain words. Keep entries
 | False escalation | A period where the controller raised fidelity although no fault was active. |
 | Scope ablation | Replaying the same escalation decisions twice, once recording only the chosen containers and once the whole host, to see what choosing containers alone contributes. |
 | Robust z-score | How unusual a value is, measured as distance from the median divided by the typical spread (MAD), so a few outliers in the normal data do not distort it. |
+| Request-flow tracing (end-to-end) | Recording events at points across all components and joining them by a per-request ID, so each request's path and timing can be rebuilt (Spectroscope, Dapper). |
+| Non-problem / problem period (Spectroscope) | The baseline execution with acceptable performance, and the execution after the performance change, which Spectroscope compares. |
+| Kolmogorov-Smirnov two-sample test | A test that checks whether two samples come from the same distribution, without assuming its shape. |

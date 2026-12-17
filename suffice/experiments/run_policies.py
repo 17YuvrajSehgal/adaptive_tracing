@@ -174,6 +174,9 @@ def main() -> int:
     ap.add_argument("--rebuttal", action="store_true",
                     help="FSE rebuttal: add E2 scope ablation, E3 false-alarm suppression, "
                          "E6 contrast stability and container-targeting (PLAN.md v1)")
+    ap.add_argument("--detector", choices=["model", "simple"], default="model",
+                    help="simple = rebuttal E4: per-feature robust z (top-10 mean) instead "
+                         "of the 15M model; everything downstream unchanged")
     ap.add_argument("--rca-dump", type=Path, default=None,
                     help="write per-container 1 s feature tables of the full and retained "
                          "traces of service-scope incidents here, for E5")
@@ -205,21 +208,35 @@ def main() -> int:
         print(f"TRANSFER: model trained on {a.pack.name}, scored on "
               f"{a.eval_pack.name}; container identities blanked")
     a.s_ret = ret_slice(pack.F)
-    model = SufficeNet(
+    if a.detector == "simple":                       # rebuttal E4 (B-Q2): no model
+        from analysis.rebuttal_simple_detector import SimpleDetector
+        rid = {r["run_id"]: i for i, r in enumerate(pack.runs)}
+        t_s = time.perf_counter()
+        det = SimpleDetector(pack, [rid[x] for x in summ["train_runs"] if x in rid])
+        conf_ref = det.conformal_refs([rid[x] for x in summ["cal_runs"] if x in rid])
+        print(f"simple detector: {det.n_names} container names, refs from "
+              f"{len(summ['cal_runs'])} calibration runs, "
+              f"{(time.perf_counter() - t_s) / 60:.1f} min", flush=True)
+        score = lambda ri: det.score_run(ri)          # noqa: E731
+    else:
+        score = None
+    model = None if a.detector == "simple" else SufficeNet(
         n_features=pack.F, n_cnames=train_pack.n_cnames, n_top=TOP,
         n_buckets=GR.N_BUCKETS, n_dgroups=GR.N_DUR_GROUPS, n_dbins=GR.N_DUR_BINS,
         n_ret=(lambda r: r.stop - r.start if r else 0)(ret_slice(pack.F)),
         d_model=int(margs["d_model"]), heads=int(margs["heads"]),
         n_layers=int(margs["layers"]), dropout=0.0, cid_dropout=0.0, T=T,
-    ).to(dev)
-    model.load_state_dict(ck["model"])
-    model.eval()
-
-    cz = np.load(a.model / "conformal.npz")
-    conf_ref = {"global": cz["ref_global"]}
-    for k in cz.files:
-        if k.startswith("ref_") and k != "ref_global":
-            conf_ref[int(k[4:])] = cz[k]
+    ) if a.detector != "simple" else None
+    if model is not None:
+        model = model.to(dev)
+        model.load_state_dict(ck["model"])
+        model.eval()
+        cz = np.load(a.model / "conformal.npz")
+        conf_ref = {"global": cz["ref_global"]}
+        for k in cz.files:
+            if k.startswith("ref_") and k != "ref_global":
+                conf_ref[int(k[4:])] = cz[k]
+        score = lambda ri: score_run(model, pack, ri, T, dev, a)   # noqa: E731
 
     # On transfer every run of the other application is held out by construction.
     test_ids = ({r["run_id"] for r in pack.runs} if transfer
@@ -255,7 +272,7 @@ def main() -> int:
             if not npz.is_file():
                 continue
             tp = TracePack(npz)
-            sc = score_run(model, pack, ri, T, dev, a)
+            sc = score(ri)
             pv = to_pvalues(sc, conf_ref, tp.n_windows, max(tp.n_slots, 1))
             base = tp.window_phase == 0
             if base.sum() > 20:
@@ -339,7 +356,7 @@ def main() -> int:
             tp = TracePack(npz)
             rep = Replay(tp)
 
-            sc = score_run(model, pack, ri, T, dev, a)
+            sc = score(ri)
             pv = to_pvalues(sc, conf_ref, tp.n_windows, max(tp.n_slots, 1))
             # The fault injector's own container is not evidence -- see
             # TracePack._injector_slots. Blinding the controller to it is the difference

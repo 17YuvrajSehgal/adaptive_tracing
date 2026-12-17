@@ -30,3 +30,8 @@ One line per entry. Read this first, then open only the entries you need.
 - [0026](0026-2026-12-17-g3-approved-for-f3.md) 2026-12-17 · gate · G3 approved for F3
 - [0027](0027-2026-12-17-f3-complete-audits-metric-calibration-threshold-in.md) 2026-12-17 · task-done · F3 complete: Audits: metric calibration, threshold invariance, supervisor numbers
 - [0028](0028-2026-12-17-f1-facts-5-heads-4-in-surprise-14-95m-params-304-r.md) 2026-12-17 · finding · F1 facts: 5 heads (4 in surprise), 14.95M params, 304 runs, Train Ticket has 20 families
+- [0029](0029-2026-12-17-q-011-answered-a-submit-1-work-queue-job-now-propo.md) 2026-12-17 · question · Q-011 answered: A: submit 1 work-queue job now; propose the rest after...
+- [0030](0030-2026-12-17-f6-spectroscope-sambasivan-nsdi-2011-read-what-b-q.md) 2026-12-17 · finding · F6: Spectroscope (Sambasivan NSDI 2011) read; what B-Q1 can and cannot claim
+- [0031](0031-2026-12-17-q-012-answered-c-submit-1-job-now-for-tt-s1-tt-s2-.md) 2026-12-17 · question · Q-012 answered: C: submit 1 job now for tt-s1/tt-s2 with minimal time to...
+- [0032](0032-2026-12-17-e5-rca-setup-baro-n-sigma-not-epsilon-diagnosis-le.md) 2026-12-17 · decision · E5 RCA setup: BARO + N-Sigma (not epsilon-Diagnosis); leak through recording scope
+- [0033](0033-2026-12-17-f2-f5-f7-ceiling-is-attribution-to-dependencies-tt.md) 2026-12-17 · finding · F2/F5/F7: ceiling is attribution to dependencies; TT recall significant but not byte-matched; false alarms give 9-12x more matched rows

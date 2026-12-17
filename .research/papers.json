@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "P-001",
+    "title": "Diagnosing performance changes by comparing request flows",
+    "url": "",
+    "added": "2026-12-17T00:58-05:00",
+    "note": "NSDI 2011 (Spectroscope); cited by Reviewer B-Q1 as prior art for Finding 1",
+    "status": "read",
+    "tier": 1,
+    "file": "research-docs/papers/Sambasivan.pdf",
+    "confirmed_by": "Yuvraj Sehgal",
+    "confirmed_at": "2026-12-17T01:01-05:00",
+    "note_file": "research-docs/notes/sambasivan2011spectroscope.md"
+  }
+]

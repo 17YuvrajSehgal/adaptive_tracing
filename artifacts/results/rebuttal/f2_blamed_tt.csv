@@ -1,0 +1,15 @@
+app,target_service,blamed,n
+Train Ticket,ts-travel-service,nacos,6
+Train Ticket,mysql,trainticket_ts-order-service_1,5
+Train Ticket,ts-order-service,mysql,5
+Train Ticket,mysql,nacos,4
+Train Ticket,mysql,__unresolved__toxiproxy,3
+Train Ticket,ts-gateway-service,nacos,3
+Train Ticket,ts-seat-service,trainticket_ts-gateway-service_1,2
+Train Ticket,mysql,__host__,1
+Train Ticket,mysql,__unresolved__python,1
+Train Ticket,mysql,__unresolved__runc:[2:INIT],1
+Train Ticket,mysql,trainticket_ts-ticket-office-service_1,1
+Train Ticket,ts-basic-service,trainticket_ts-consign-price-service_1,1
+Train Ticket,ts-order-service,trainticket_ts-gateway-service_1,1
+Train Ticket,ts-seat-service,nacos,1

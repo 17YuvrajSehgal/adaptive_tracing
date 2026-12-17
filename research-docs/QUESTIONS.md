@@ -47,6 +47,28 @@ None.
 
 ## Answered or skipped (newest first)
 
+- **Q-012** [blocking] (needs: anyone; asked 2026-12-17 by claude)
+  Submit the remaining rebuttal jobs on fir, and include the two transfer seeds (E8, ~8 GPU-h)?
+  _Why it matters:_ Job 11259431 runs tt-s0 then the Sock Shop shards. Left after it: tt-s1, tt-s2 (~2 GPU-h) and transfer-s1, transfer-s2 (~8 GPU-h). E8 only answers A-W6 (transfer was one seed), a minor point.
+  _What was found:_ Measured on fir: Sock Shop 42 s/run, Train Ticket 107 s/run; transfer scores all 134 Train Ticket runs per seed. fir group GPU LevelFS 2.11. Each job: 1 H100, 12 cores, 128 GB, 2h50, resumable work queue.
+  _Where it comes from:_ [research-docs/RUNLOG.md](RUNLOG.md)
+  - option **A**: 1 more job now for tt-s1/tt-s2; skip transfer (about 2 GPU-h more, at most 2.8)
+  - option **B**: 4 more jobs now incl. transfer (about 10 GPU-h more, at most 11.3)
+  - option **C**: A now, decide on transfer after the main results are in
+  _Recommendation:_ C: main results first; transfer can still run Dec 17 if time and fair-share allow
+  **Answer:** C: submit 1 job now for tt-s1/tt-s2 with minimal time to avoid excessive quota use; decide on the transfer seeds after the main results are in.  
+  _by Yuvraj Sehgal on 2026-12-17T01:03_
+- **Q-011** [blocking] (needs: anyone; asked 2026-12-17 by claude)
+  Submit the full rebuttal run on fir: 1 work-queue job now, then about 4 more once it runs correctly (up to 5 jobs x 2h50 x 1 H100 = 14.2 GPU-h at most, about 11 expected)?
+  _Why it matters:_ Runs FIX-SUFF, E2, E3, E6, the E5 dump and E8 (transfer seeds 1, 2) for 3 seeds x 2 apps; the results feed the response due 2026-12-18 AOE.
+  _What was found:_ Smoke job 11258888: fir H100 reproduces Trillium's calibration (CUSUM bound 5.27 vs 5.2739) and the submitted rows exactly (76/76); 42 s per Sock Shop run, ~100 s start-up. Train Ticket speed not measured yet (assumed up to 2.5x slower). fir group GPU LevelFS 2.11.
+  _Where it comes from:_ [research-docs/RUNLOG.md](RUNLOG.md); [suffice/slurm/rebuttal_run.sbatch](../suffice/slurm/rebuttal_run.sbatch)
+  - option **A**: Submit 1 job now; when its first shard runs correctly and the TT speed is known, submit the rest, sized from the measurement
+  - option **B**: Submit all 5 jobs now (faster, but untested on TT)
+  - option **C**: Hold
+  _Recommendation:_ A, per the compute rules (one job first, size the rest from a measurement)
+  **Answer:** A: submit 1 work-queue job now; propose the rest after its first shard runs correctly and the Train Ticket speed is measured.  
+  _by Yuvraj Sehgal on 2026-12-17T00:56_
 - **Q-010** [blocking] (needs: anyone; asked 2026-12-17 by claude)
   How do we handle the metric trigger whose alpha has no effect (records 71-76% of fault-free time)?
   _Why it matters:_ The paper's main cost claim (1.9-3.1x fewer bytes than metric-triggered escalation) and E1 (METRIC_LOCAL) both rest on this baseline. Its threshold comes from ~12 samples of the run's own first 60 s, so every alpha gives about the maximum.

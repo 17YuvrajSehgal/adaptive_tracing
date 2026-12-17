@@ -1,0 +1,10 @@
+app,target_service,blamed,n
+Sock Shop,carts,docker-compose_catalogue-db_1,4
+Sock Shop,front-end,docker-compose_carts_1,4
+Sock Shop,carts,__unresolved__toxiproxy,2
+Sock Shop,payment,docker-compose_catalogue-db_1,2
+Sock Shop,queue-master,docker-compose_rabbitmq_1,2
+Sock Shop,front-end,docker-compose_carts-db_1,1
+Sock Shop,front-end,docker-compose_catalogue-db_1,1
+Sock Shop,payment,__host__,1
+Sock Shop,queue-master,docker-compose_carts-db_1,1

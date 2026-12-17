@@ -1,0 +1,11 @@
+app,fault_scope,outcome,n,share_of_scope
+Sock Shop,host,sufficient,45,1.0
+Sock Shop,service,attribution: another application service,15,0.3333333333333333
+Sock Shop,service,attribution: host-level pseudo-container,1,0.022222222222222223
+Sock Shop,service,attribution: unresolved sidecar or proxy,2,0.044444444444444446
+Sock Shop,service,sufficient,27,0.6
+Train Ticket,host,sufficient,45,1.0
+Train Ticket,service,attribution: another application service,29,0.7435897435897436
+Train Ticket,service,attribution: host-level pseudo-container,1,0.02564102564102564
+Train Ticket,service,attribution: unresolved sidecar or proxy,5,0.1282051282051282
+Train Ticket,service,sufficient,4,0.10256410256410256
