@@ -1,5 +1,5 @@
-Anonymous supplement with full answers, tables and data: https://zenodo.org/records/25398269/preview/README.md
-Each "More in X" refers to the supplement section labelled X.
+See “More in X” for additional experiments and results in the https://zenodo.org/records/25398269/preview/README.md
+
 Thank you for the reviews. SUFFICE replay used full-event features, while the paper describes L1-only inputs. We will correct the description and repeat decision-dependent experiments, including the LMAT baseline (which uses the same detector scores), with L1-only inputs. Oracle uses prescribed decisions. To apply the stated metric consistently, we rescored fault incidents at matched fidelity. See Evaluation updates. Results are for Sock Shop and Train Ticket, respectively.
 
 Reviewer questions
