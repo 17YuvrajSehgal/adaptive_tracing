@@ -1,11 +1,12 @@
-Anonymous supplement: https://zenodo.org/records/25398269/preview/README.md
+Anonymous supplement with full answers, tables and data: https://zenodo.org/records/25398269/preview/README.md
+Each "More in X" refers to the supplement section labelled X.
 Thank you for the reviews. SUFFICE replay used full-event features, while the paper describes L1-only inputs. We will correct the description and repeat decision-dependent experiments, including the LMAT baseline (which uses the same detector scores), with L1-only inputs. Oracle uses prescribed decisions. To apply the stated metric consistently, we rescored fault incidents at matched fidelity. See Evaluation updates. Results are for Sock Shop and Train Ticket, respectively.
 
 Reviewer questions
 A-Q1 — How closely does sufficiency track engineer judgment?
 We have not run a human study. We ran BARO and N-Sigma on full and retained traces. Sufficiency did not predict whether correct localization survived retention. Full-trace accuracy was 22–64%. On Sock Shop, N-Sigma rose from 64% on full traces to 100% on Oracle traces, where recording scope can reveal the target. In revision, we will test contrast preservation against engineer diagnoses. More in A-Q1.
 A-Q2 / C-Q1 — What if metric escalation selects the service first?
-We added METRIC_LOCAL, which selects services using per-container cAdvisor metrics. It retained 22.0%/15.6% of fault events at 21.3%/6.0% of full-trace bytes. SUFFICE (2 s lookback, 5% scheduled sampling) retained 67.6%/50.2% at 51.2%/39.3% of bytes. Sufficiency was 10.0%/14.3% versus 43.3%/35.7%. SUFFICE preserved more fault evidence. Costs and inputs differ, so this comparison does not isolate the benefit of kernel sensing. More in A-Q2 / C-Q1.
+We added METRIC_LOCAL, which selects services using per-container cAdvisor metrics. It retained 22.0%/15.6% of fault events at 21.3%/6.0% of full-trace bytes. SUFFICE (2 s lookback, 5% scheduled sampling) retained 67.6%/50.2% at 51.2%/39.3% of bytes. Sufficiency was 10.0%/14.3% versus 43.3%/35.7%. Costs and inputs differ, so this comparison does not isolate the benefit of kernel sensing. More in A-Q2 / C-Q1.
 A-Q3 — Why does full recording fall short of 100%?
 We rescored fault incidents and separated contrast preservation from attribution. Full fidelity scored 80.0% and 58.3%, unchanged across thresholds from 30% to 90%. All remaining failures occurred at attribution. The strongest contrast often pointed to a dependency or caller. We will exclude the injection proxy, implicated in seven incidents. More in A-Q3.
 A-Q4 — Does the healthy reference hold up under drift?
@@ -20,7 +21,7 @@ We agree that comparing faulty and healthy periods is established (Sambasivan et
 B-Q2 — Would a simple per-feature detector perform as well?
 We compared SUFFICE’s learned model with the simple per-feature baseline using the same 373 features, CUSUM rule, and downstream logic. The baseline retained 9–16 percentage points fewer fault events and scored 15–18 points lower on sufficiency. It also used more bytes (57.1%/40.3% versus SUFFICE’s 51.2%/39.3% of full-trace bytes). More in B-Q2.
 C-Q2 — What are the architecture, losses, and run counts?
-The 14.95M-parameter model uses an MLP and four axial layers. Surprise sums four count and histogram losses. A fifth head predicts presence during training. The corpus contains 170 Sock Shop and 134 Train Ticket runs. We will add exact loss reductions and per-family counts. More in C-Q2.
+The 14.95M-parameter model uses an MLP and four axial layers. Surprise sums four count and histogram losses. A fifth head predicts presence during training. The corpus contains 170 Sock Shop and 134 Train Ticket runs. More in C-Q2.
 
 Reviewer concerns
 B — Is the strongest contrast fragile?
