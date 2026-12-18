@@ -1,0 +1,27 @@
+{
+  "events": "full",
+  "model": false,
+  "duration_s": 120.0,
+  "containers": [
+    "docker-compose_orders-db_1",
+    "docker-compose_carts-db_1",
+    "docker-compose_catalogue-db_1",
+    "docker-compose_user_1",
+    "docker-compose_carts_1",
+    "docker-compose_rabbitmq_1",
+    "docker-compose_edge-router_1",
+    "docker-compose_catalogue_1",
+    "docker-compose_user-db_1",
+    "docker-compose_shipping_1",
+    "docker-compose_orders_1",
+    "docker-compose_payment_1",
+    "docker-compose_front-end_1",
+    "docker-compose_queue-master_1"
+  ],
+  "chunks": 119,
+  "trace_MB_per_s": 8.824066241666666,
+  "chunk_processing_s_mean": null,
+  "chunk_processing_s_p95": null,
+  "keeps_up": null,
+  "cusum_fired": null
+}

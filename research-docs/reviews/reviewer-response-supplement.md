@@ -8,11 +8,11 @@ Unless otherwise stated, results are reported in Sock Shop and Train Ticket orde
 
 ## Evaluation updates
 
-The evaluated SUFFICE replay controller used features derived from the full event set, although the paper describes it as using L1-only inputs. Below, SUFFICE refers to that implementation unless stated otherwise. We will correct the description and repeat the decision-dependent experiments with verified L1-only features before drawing conclusions about the intended controller. The standalone Oracle sampling experiment uses prescribed decisions.
+The evaluated SUFFICE replay controller used features derived from the full event set, although the paper describes it as using L1-only inputs. Below, SUFFICE refers to that implementation unless stated otherwise. We will correct the description and repeat the decision-dependent experiments with verified L1-only features before drawing conclusions about the intended controller. In our replay, the LMAT baseline applies LMAT's host-wide threshold and linger to the same detector's scores, so its results are also decision-dependent and will be rerun. The standalone Oracle sampling experiment uses prescribed decisions.
 
 ### Denominator and fidelity matching
 
-To answer [A-Q3](#a-q3) about the full-fidelity ceiling, we revisited the scoring denominator and attribution. Sufficiency measures the proportion of fault incidents that retain the diagnostic contrast. The submitted calculation included two fault-free runs per seed. Restricting the denominator to fault incidents rescales Sock Shop by 32/30 and Train Ticket by 30/28. For scoped recording, we also applied the paper’s criterion that fault and healthy windows use compatible fidelity levels. The intermediate column for each application corrects the denominator alone.
+To answer [A-Q3](#a-q3) about the full-fidelity ceiling, we revisited the scoring denominator and attribution. The fidelity-matching fix below also sets the Oracle values used in [B-Q1](#b-q1). Sufficiency measures the proportion of fault incidents that retain the diagnostic contrast. The submitted calculation included two fault-free runs per seed. Restricting the denominator to fault incidents rescales Sock Shop by 32/30 and Train Ticket by 30/28. For scoped recording, we also applied the paper’s criterion that fault and healthy windows use compatible fidelity levels. The intermediate column for each application corrects the denominator alone.
 
 | Policy | Sock Shop submitted | Sock Shop denominator only | Sock Shop both fixes | Train Ticket submitted | Train Ticket denominator only | Train Ticket both fixes |
 |---|---:|---:|---:|---:|---:|---:|
@@ -35,11 +35,11 @@ For the metric-baseline comparison in [A-Q2 / C-Q1](#a-q2-c-q1), we used the cal
 | Train Ticket | SUFFICE, K = 0 | 25.5% | 29.8% |
 | Train Ticket | Corrected global metric trigger | 43.6% | 27.4% |
 
-We will replace the original 1.9–3.1× storage claim with these results and add the per-run metric exports to the replication package. After recalibration, the global trigger still fires on nearly every sample in two of six held-out fault-free runs per application.
+We will replace the original 1.9–3.1× storage claim with this comparison, rerun with L1-only inputs, and add the per-run metric exports to the replication package. After recalibration, the global trigger still fires on nearly every sample in two of six held-out fault-free runs per application.
 
 ### False escalation and transfer
 
-The reported 0.96–0.98% false-escalation rate is the fraction of windows in which CUSUM fires. With lookback and linger, SUFFICE records at raised fidelity during 41% and 65% of fault-free time, compared with 32% and 35% for LMAT. We will report both rates.
+The reported 0.96–0.98% false-escalation rate is the fraction of windows in which CUSUM fires. With lookback and linger, SUFFICE records at raised fidelity during 41% and 65% of fault-free time, compared with 32% and 35% for LMAT. We will report both rates. These false escalations are what keep healthy data at matched fidelity for SUFFICE ([A-D5](#a-additional), [B-Q1](#b-q1)).
 
 | Unseen-application policy, K = 0 | Seed 1 | Seed 2 | Seed 3 |
 |---|---:|---:|---:|
@@ -74,7 +74,7 @@ We have not compared retained traces with engineer judgments. We ran BARO and N-
 
 **Reviewer C · Question**
 
-> How does SUFFICE compare against a per-container metric-triggered baseline that escalates L_2tracing only for services with anomalous container metrics?
+> How does SUFFICE compare against a per-container metric-triggered baseline that escalates L2 tracing only for services with anomalous container metrics?
 
 We added METRIC_LOCAL. It uses per-container cAdvisor metrics and a threshold calibrated on fault-free samples. It raises L2 for flagged containers, with a host-wide fallback when node metrics or many containers fire. Calibration sets one threshold such that any container fires on α of the fault-free samples. The metric replay path reproduced the submitted global trigger on all 201 held-out runs. Values below are percentages. Bytes are relative to full recording, and sufficiency is computed over fault incidents.
 
@@ -117,14 +117,14 @@ Using a healthy reference from a different workload pattern (steady versus burst
 
 **Reviewer C · Question**
 
-> What is the live runtime impact on application latency and throughput when running always-on L_1kernel tracing, 100 ms aggregation, and model inference?
+> What is the live runtime impact on application latency and throughput when running always-on L1 kernel tracing, 100 ms aggregation, and model inference?
 
 We ran the Sock Shop workload live on a 4-vCPU, 8-GB VM with 50 closed-loop users, 100 seconds per run, five runs per condition in rotated order, and L2 disabled. The pipeline used 1 s LTTng rotation, 100 ms feature aggregation, CPU model inference, conformal p-values, and CUSUM. The means below give application request latency and throughput. Welch tests compare conditions against no tracing, with runs as the unit.
 
 | Monitoring condition | p50 (ms) | p95 (ms) | p95 change | Welch p | Throughput (req/s) | Monitoring CPU | Reported memory |
 |---|---:|---:|---:|---:|---:|---|---:|
 | No tracing | 44.1 | 57.9 | — | — | 47.6 | — | — |
-| L1 tracing only | 40.8 | 58.0 | +0.1% | — | 48.3 | 2.4% of a core | — |
+| L1 tracing only | 40.8 | 58.0 | +0.1% | .98 | 48.3 | 2.4% of a core | — |
 | Full-event tracing only | 44.3 | 59.8 | +3.2% | .55 | 48.3 | 6.1% of a core | — |
 | L1 + 100 ms aggregation + inference | 44.5 | 60.5 | +4.5% | .27 | 47.9 | 1.6 cores | 394 MB |
 | Full events + 100 ms aggregation + inference | 44.5 | 66.2 | +14.3% | .002 | 48.1 | 1.2 cores | 403 MB |
@@ -153,7 +153,7 @@ In the paired comparison over unique Sock Shop incidents, sufficiency is 43.3% v
 
 > My first concern is novelty. The paper's main insight is that diagnosing an incident needs a comparison with normal behaviour. That idea is well established. Sambasivan et al. (NSDI 2011) explicitly describe comparing request flows from problematic and non-problematic execution periods. The measure scores any policy without matched fault-free data as insufficient by definition, so the oracle's 0% is fixed before any data is examined. Once a historical healthy reference is supplied, the oracle nearly matches full fidelity. So what do the authors see as new here beyond this established practice?
 
-We agree the comparison is established and will cite Sambasivan et al. Our result concerns what an adaptive capture policy leaves available for that comparison. We agree that Oracle's 0% without comparable healthy windows follows from the criterion. With 5% scheduled healthy recording, Oracle reaches 72.2% and 48.8%, compared with 80.0% and 58.3% for full recording, at 2–3 additional percentage points of full-trace bytes. This recovers about 90% and 84% of full-fidelity sufficiency, respectively. In a separate replay of SUFFICE without scheduled sampling, we suppressed false escalations while holding fault-window recording fixed. Sufficiency declined on both applications while fault-event recall remained unchanged. The replay therefore tests the effect of removing healthy recordings while preserving fault evidence. A historical healthy reference is another option where compatible data are available.
+We agree the comparison is established and will cite Sambasivan et al. Our result concerns what an adaptive capture policy leaves available for that comparison. We agree that Oracle's 0% without comparable healthy windows follows from the criterion. With 5% scheduled healthy recording, Oracle reaches 72.2% and 48.8%, compared with 80.0% and 58.3% for full recording, at 2–3 additional percentage points of full-trace bytes. This recovers about 90% and 84% of full-fidelity sufficiency, respectively. In a separate replay of SUFFICE without scheduled sampling, we suppressed false escalations while holding fault-window recording fixed. Sufficiency declined from 43.3% to 36.7% on Sock Shop (paired over incidents, p = .028; five incidents lost their diagnosis and none gained one) and from 35.7% to 21.4% on Train Ticket (p = .010), while fault-event recall remained unchanged. The replay therefore tests the effect of removing healthy recordings while preserving fault evidence. A historical healthy reference is another option where compatible data are available.
 
 <a id="b-q2-c-q2" name="b-q2-c-q2"></a>
 
@@ -208,7 +208,7 @@ Of 304 runs, Sock Shop contributes 170 (134 incidents across 22 retained familie
 
 **Reviewer C · Concern**
 
-> High localization precision required for per-container scoping. Scoping L_2tracing to selected containers demands high localization accuracy because choosing the wrong service permanently drops full-fidelity events from the true faulty container. In Table 3, SUFFICE reaches only 32.2%–44.8% diagnosability, ties host-level LMAT at a matched budget on Sock Shop at 44.8% versus 46.9%, and degrades on host-wide contention and intra-container stalls.
+> High localization precision required for per-container scoping. Scoping L2 tracing to selected containers demands high localization accuracy because choosing the wrong service permanently drops full-fidelity events from the true faulty container. In Table 3, SUFFICE reaches only 32.2%–44.8% diagnosability, ties host-level LMAT at a matched budget on Sock Shop at 44.8% versus 46.9%, and degrades on host-wide contention and intra-container stalls.
 
 We replayed the same escalation times and compared selected-container recording with whole-host recording. Scoping saved 16 and 18 percentage points of full-trace bytes and cost 9–18 points of fault-event recall. On Sock Shop it lowered sufficiency from 53.3% to 43.3%. Roughly one quarter to one third of high-fidelity time was scoped. A 10 s lookback raised scoped sufficiency to 56.7% versus 53.3% for whole-host recording on Sock Shop, and to 46.4% versus 36.9% on Train Ticket. That variant used 1–5 additional percentage points of bytes, and the modeled buffer constrained 0.8–0.9 escalations per run. It does not establish a benefit at equal cost. The comparison with LMAT at comparable cost on Sock Shop leaves superiority unresolved. We will frame service scoping as a way to reduce bytes, with a risk of losing evidence when the wrong service is selected. Lookback can recover buffered events once a service is selected, and a collective trigger can record the whole host. These safeguards leave gaps for host-wide contention and intra-container stalls. The evaluation covers two benchmark applications with injected faults, and we will limit the claim to this setting.
 
@@ -228,7 +228,7 @@ We selected the strongest contrast on half the temporal blocks and tested it on 
 
 **Reviewer C · Concern**
 
-> Unproven value of kernel-level sensing. RQ2 compares 100 ms per-container SUFFICE only against 5-second global metric escalation, omitting a per-container metric-triggered baseline that scopes L_2tracing using anomalous container metrics. In addition, SUFFICE ties LMAT at matched budget, drops by 6.8 targeting points on the metric-missed runs in Section 8.3, excludes five code-defect families, and lacks live-deployment measurements of runtime interference.
+> Unproven value of kernel-level sensing. RQ2 compares 100 ms per-container SUFFICE only against 5-second global metric escalation, omitting a per-container metric-triggered baseline that scopes L2 tracing using anomalous container metrics. In addition, SUFFICE ties LMAT at matched budget, drops by 6.8 targeting points on the metric-missed runs in Section 8.3, excludes five code-defect families, and lacks live-deployment measurements of runtime interference.
 
 RQ2 compares with both a 5-second global metric trigger and kernel-based LMAT. The former changes sensing, timing, and recording scope together. The latter ties at comparable cost on Sock Shop. The new METRIC_LOCAL comparison and fixed-timing scope ablation are reported above. Neither supplies a matched-cost comparison for the intended L1-only controller. Section 8.3's seven metric-missed runs remain a negative result, with a 6.8-point drop in SUFFICE temporal targeting. Of the five excluded code-defect families, three did not show a measurable effect in the dataset verification and two were intra-container stalls. The live measurements and their limits are given under A5 / C3.
 
@@ -248,7 +248,7 @@ We will center the abstract on what evidence adaptive tracing preserves under a 
 
 **Reviewer C · Concern**
 
-> Limited trace- and container-specific novelty. Neither Section 3 nor Section 4 models kernel-trace causal structure or microservice container topology such as inter-service call paths. Diagnostic sufficiency uses univariate Cohen's dover 100 ms bins, targeting efficiency in Equation 2 checks only whether bytes fall inside the fault time window rather than the faulty container, and the controller combines standard axial attention, conformal p-values, CUSUM, and periodic sampling.
+> Limited trace- and container-specific novelty. Neither Section 3 nor Section 4 models kernel-trace causal structure or microservice container topology such as inter-service call paths. Diagnostic sufficiency uses univariate Cohen's d over 100 ms bins, targeting efficiency in Equation 2 checks only whether bytes fall inside the fault time window rather than the faulty container, and the controller combines standard axial attention, conformal p-values, CUSUM, and periodic sampling.
 
 We agree Equation 2 measures temporal concentration of discretionary bytes. The controller combines established components and captures statistical relationships across containers without explicitly modeling call paths or causal structure. The distinct contribution is the evidence-preservation experiment. In the replay without scheduled sampling, we suppressed false escalations while holding fault-window recording fixed ([B-Q1](#b-q1)). Fault-event recall stayed constant, but sufficiency fell on both applications. Two policies can therefore retain the same fault evidence and differ in the comparable healthy evidence they leave for diagnosis. Scheduled sampling in Oracle shows how much of that evidence can be recovered and at what byte cost.
 
@@ -273,7 +273,7 @@ We will foreground this empirical contribution and report spatial targeting sepa
 
 ## Revision commitments
 
-- Correct the controller input description and rerun decision-dependent evaluations with verified L1-only inputs. Include the corrected scoring and metric calibration and release per-run metric exports.
+- Correct the controller input description and rerun decision-dependent evaluations, including the LMAT baseline, with verified L1-only inputs. Include the corrected scoring and metric calibration and release per-run metric exports.
 - Add the model specification, per-family results, and per-family counts for the 304 runs, including scope and test counts by seed. Remove the injection proxy from attribution scoring.
 - Cite Spectroscope, foreground evidence preservation, introduce SUFFICE earlier, and add a workflow overview. Present spatial targeting separately and narrow the scoping, storage, and transfer claims to the measured results.
 - Evaluate a sample of full and retained traces with engineers. Extend live overhead measurements to a pipeline that keeps pace, larger hosts, Train Ticket, and more than one load level.

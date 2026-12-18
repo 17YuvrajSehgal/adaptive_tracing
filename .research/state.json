@@ -230,7 +230,8 @@
         "suffice/analysis/rebuttal_*.py",
         "artifacts/results/rebuttal/*",
         "suffice/slurm/rebuttal*",
-        "suffice/bin/rebuttal*"
+        "suffice/bin/rebuttal*",
+        "suffice/live/*"
       ]
     }
   },

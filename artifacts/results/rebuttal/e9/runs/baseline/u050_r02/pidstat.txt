@@ -1,0 +1,483 @@
+Linux 6.8.0-155-generic (v4-local) 	12/17/26 	_x86_64_	(4 CPU)
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:12     1000     25933    0.00    0.98    0.00    0.00    0.98     3      2.94      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:12     1000     25934   21.57    5.88    0.00    0.98   27.45     2   4435.29      0.00 2483224   33000   0.41  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:13     1000     25933    0.00    0.00    0.00    0.00    0.00     3     11.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:13     1000     25934   10.00    2.00    0.00    0.00   12.00     2     41.00      0.00 2483224   33384   0.41  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:14     1000     25934    8.00    1.00    0.00    0.00    9.00     2     18.00      0.00 2483224   33384   0.41  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:15     1000     25933    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:15     1000     25934    8.00    1.00    0.00    0.00    9.00     2     25.00      0.00 2483224   33512   0.41  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:16     1000     25933    1.00    0.00    0.00    0.00    1.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:16     1000     25934    6.00    1.00    0.00    0.00    7.00     2     12.00      0.00 2483224   33512   0.41  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:17     1000     25933    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:17     1000     25934    7.00    0.00    0.00    0.00    7.00     2     13.00      0.00 2483224   33640   0.41  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:18     1000     25934    7.00    1.00    0.00    0.00    8.00     2     26.00      0.00 2483224   33640   0.41  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:19     1000     25933    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:19     1000     25934    7.00    1.00    0.00    0.00    8.00     2     16.00      0.00 2483224   33768   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:20     1000     25933    1.00    0.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:20     1000     25934    8.00    0.00    0.00    0.00    8.00     2     20.00      0.00 2483356   33768   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:21     1000     25933    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:21     1000     25934    7.00    1.00    0.00    0.00    8.00     2     20.00      0.00 2483356   33896   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:22     1000     25934    7.00    1.00    0.00    0.00    8.00     2     21.00      0.00 2483356   33896   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:23     1000     25933    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:23     1000     25934    8.00    2.00    0.00    0.00   10.00     2      8.00      0.00 2483356   33896   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:24     1000     25934    8.00    1.00    0.00    0.00    9.00     2      7.00      0.00 2484380   34024   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:25     1000     25933    1.00    1.00    0.00    0.00    2.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:25     1000     25934    7.00    1.00    0.00    0.00    8.00     2      5.00      0.00 2484380   34024   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:26     1000     25934    9.00    0.00    0.00    0.00    9.00     2     12.00      0.00 2484380   34152   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:01:26        0     26195   16.00    3.00    0.00    0.00   19.00     0   7773.00      0.00   51060   40960   0.50  /usr/bin/python3 /usr/bin/landscape-sysinfo
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:27     1000     25933    0.00    1.00    0.00    0.00    1.00     3     13.00      0.00    7832    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:27     1000     25934   10.00    1.00    0.00    0.00   11.00     2     12.00      0.00 2484380   34152   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:28     1000     25933    0.00    0.00    0.00    0.00    0.00     3      0.00      0.00    7736    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:28     1000     25934    7.00    1.00    0.00    0.00    8.00     2      7.00      0.00 2484380   34152   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:29     1000     25933    1.00    2.00    0.00    0.00    3.00     3      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:29     1000     25934   19.00    2.00    0.00    0.00   21.00     2      7.00      0.00 2484380   34152   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:30     1000     25933    1.00    1.00    0.00    0.00    2.00     0      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:30     1000     25934   12.00    2.00    0.00    0.00   14.00     2     11.00      0.00 2484380   34280   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:31     1000     25934    9.00    2.00    0.00    0.00   11.00     2     15.00      0.00 2484380   34408   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:32     1000     25933    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:32     1000     25934   10.00    1.00    0.00    0.00   11.00     2     14.00      0.00 2484380   34408   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:33     1000     25933    1.00    0.00    0.00    0.00    1.00     0      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:33     1000     25934    9.00    1.00    0.00    0.00   10.00     2      7.00      0.00 2484380   34408   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:34     1000     25933    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:34     1000     25934    9.00    1.00    0.00    0.00   10.00     2      8.00      0.00 2484380   34408   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:35     1000     25933    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:35     1000     25934    7.00    1.00    0.00    0.00    8.00     2     12.00      0.00 2484380   34408   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:36     1000     25934    8.00    1.00    0.00    0.00    9.00     2      9.00      0.00 2484380   34408   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:37     1000     25933    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:37     1000     25934    8.00    2.00    0.00    0.00   10.00     2      9.00      0.00 2484380   34408   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:38     1000     25933    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:38     1000     25934    9.00    1.00    0.00    0.00   10.00     2      9.00      0.00 2484380   34408   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:39     1000     25933    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:39     1000     25934    7.00    1.00    0.00    0.00    8.00     2      4.00      0.00 2484380   34408   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:40     1000     25934    9.00    0.00    0.00    0.00    9.00     2      7.00      0.00 2484380   34408   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:41     1000     25933    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:41     1000     25934    8.00    1.00    0.00    0.00    9.00     2     14.00      0.00 2484380   34664   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:42     1000     25933    1.00    1.00    0.00    0.00    2.00     0      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:42     1000     25934    8.00    1.00    0.00    0.00    9.00     2     10.00      0.00 2484380   34920   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:43     1000     25934    9.00    1.00    0.00    0.00   10.00     2      7.00      0.00 2484380   34920   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:44     1000     25933    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:44     1000     25934    9.00    1.00    0.00    0.00   10.00     2      5.00      0.00 2484380   34920   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:45     1000     25933    0.99    0.99    0.00    0.99    1.98     1      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:45     1000     25934   13.86    0.99    0.00    0.00   14.85     2      7.92      0.00 2484380   34920   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:46     1000     25934   12.00    2.00    0.00    0.00   14.00     2     10.00      0.00 2484380   34920   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:47     1000     25933    1.00    1.00    0.00    0.00    2.00     1      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:47     1000     25934    9.00    1.00    0.00    0.00   10.00     2     11.00      0.00 2484380   34920   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:48     1000     25934    8.00    1.00    0.00    0.00    9.00     2     11.00      0.00 2484380   34920   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:01:48        0     26521   66.00    6.00    0.00    0.00   72.00     3  12884.00      2.00  356184  119332   1.47  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:49     1000     25933    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:49     1000     25934    7.00    2.00    0.00    0.00    9.00     2      9.00      0.00 2484380   34920   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:01:49        0     26521   95.00    3.00    0.00    0.00   98.00     3    216.00      0.00  356204  119336   1.47  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:50     1000     25933    0.00    0.00    0.00    0.00    0.00     1      1.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:50     1000     25934    8.00    0.00    0.00    0.00    8.00     2     11.00      0.00 2484380   34920   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:01:50        0     26521   97.00    4.00    0.00    0.00  101.00     3      0.00      0.00  356204  119336   1.47  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:51     1000     25933    1.00    1.00    0.00    0.00    2.00     1      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:51     1000     25934    8.00    1.00    0.00    0.00    9.00     2      2.00      0.00 2484380   34920   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:01:51        0     26521   96.00    3.00    0.00    0.00   99.00     3      0.00      0.00  356204  119336   1.47  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:52     1000     25934    8.00    1.00    0.00    0.00    9.00     2      5.00      0.00 2484380   34920   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:01:52        0     26521   94.00    5.00    0.00    0.00   99.00     3      0.00      0.00  356204  119336   1.47  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:53     1000     25933    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:53     1000     25934    8.00    1.00    0.00    0.00    9.00     2      9.00      0.00 2484380   35048   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:01:53        0     26521   94.00    6.00    0.00    0.00  100.00     3      0.00      0.00  356204  119336   1.47  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:54     1000     25934    8.00    1.00    0.00    0.00    9.00     2      6.00      0.00 2484380   35048   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:01:54        0     26521   93.00    7.00    0.00    1.00  100.00     3      0.00      0.00  356204  119336   1.47  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:55     1000     25933    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:55     1000     25934    7.00    0.00    0.00    0.00    7.00     2     12.00      0.00 2484380   35176   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:01:55        0     26521   93.00    5.00    0.00    0.00   98.00     3      0.00      0.00  356204  119336   1.47  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:56     1000     25933    0.00    1.00    0.00    1.00    1.00     0      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:56     1000     25934    7.00    2.00    0.00    0.00    9.00     2      2.00      0.00 2484380   35176   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:01:56        0     26521   93.00    8.00    0.00    0.00  101.00     3      0.00      0.00  356204  119336   1.47  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:57     1000     25933    1.00    0.00    0.00    0.00    1.00     0      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:57     1000     25934    8.00    1.00    0.00    0.00    9.00     2      9.00      0.00 2484380   35176   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:01:57        0     26521   96.00    4.00    0.00    0.00  100.00     3   1811.00      0.00  355656  118732   1.46  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:58     1000     25934    8.00    1.00    0.00    0.00    9.00     2      8.00      0.00 2484380   35176   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:01:58        0     26521   97.00    3.00    0.00    0.00  100.00     3      0.00      0.00  355656  118732   1.46  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:01:59     1000     25933    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:01:59     1000     25934    7.00    0.00    0.00    0.00    7.00     2      7.00      0.00 2484380   35304   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:01:59        0     26521   97.00    3.00    0.00    0.00  100.00     3      0.00      0.00  355656  118732   1.46  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:00     1000     25934   10.00    2.00    0.00    0.00   12.00     2      9.00      0.00 2484380   35304   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:00        0     26521   96.00    4.00    0.00    0.00  100.00     3      0.00      0.00  355656  118732   1.46  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:01     1000     25933    1.00    1.00    0.00    0.00    2.00     1      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:01     1000     25934    8.00    1.00    0.00    0.00    9.00     2     10.00      0.00 2484380   35304   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:01        0     26521   96.00    4.00    0.00    0.00  100.00     3      0.00      0.00  355656  118732   1.46  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:02     1000     25934    8.00    0.00    0.00    0.00    8.00     2      4.00      0.00 2484380   35304   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:02        0     26521   67.00    7.00    0.00    0.00   74.00     0   1623.00      0.00  364404  124108   1.53  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:03     1000     25933    0.00    1.00    0.00    0.00    1.00     1      1.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:03     1000     25934   10.00    2.00    0.00    0.00   12.00     2      9.00      0.00 2484380   35304   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:03        0     26521    0.00    0.00    0.00    1.00    0.00     3     32.00      0.00  364404  124108   1.53  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:04     1000     25933    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:04     1000     25934    8.00    1.00    0.00    0.00    9.00     2      4.00      0.00 2484380   35304   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:04        0     26521    1.00    0.00    0.00    0.00    1.00     3     35.00      0.00  364404  124108   1.53  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:05     1000     25933    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:05     1000     25934    8.00    1.00    0.00    0.00    9.00     2      8.00      0.00 2484380   35304   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:05        0     26521    3.00    1.00    0.00    0.00    4.00     0     77.00      0.00  364404  124108   1.53  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:06     1000     25934    9.00    1.00    0.00    0.00   10.00     2      6.00      0.00 2484380   35304   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:06        0     26521   73.00    3.00    0.00    1.00   76.00     3   5036.00      0.00  375076  133708   1.64  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:06        0     26787   15.00    4.00    0.00    0.00   19.00     2   8773.00      0.00  375608  111448   1.37  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:07     1000     25933    0.00    1.00    0.00    0.00    1.00     0      3.00      0.00    7732    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:07     1000     25934    8.00    1.00    0.00    0.00    9.00     2      8.00      0.00 2484380   35432   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:07        0     26521    0.00    0.00    0.00    0.00    0.00     3     54.00      0.00  375076  133708   1.64  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:07        0     26787    1.00    1.00    0.00    0.00    2.00     3    167.00      0.00  375608  111960   1.38  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:08     1000     25933    1.00    0.00    0.00    0.00    1.00     0     12.00      0.00    7864    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:08     1000     25934    6.00    0.00    0.00    0.00    6.00     2      3.00      0.00 2484380   35432   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:08        0     26521    1.00    0.00    0.00    0.00    1.00     1      4.00      0.00  375076  133708   1.64  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:08        0     26787    0.00    1.00    0.00    0.00    1.00     2     69.00      0.00  375608  111960   1.38  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:09     1000     25933    0.00    0.00    0.00    0.00    0.00     0      6.00      0.00    7864    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:09     1000     25934    7.00    1.00    0.00    0.00    8.00     2      7.00      0.00 2484380   35560   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:09        0     26787    1.00    0.00    0.00    0.00    1.00     0     35.00      0.00  375608  111960   1.38  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:10     1000     25933    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:10     1000     25934    7.00    0.00    0.00    0.00    7.00     2     13.00      0.00 2484380   35560   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:11     1000     25933    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:11     1000     25934    7.00    1.00    0.00    0.00    8.00     2      8.00      0.00 2484380   35560   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:12     1000     25934   10.00    0.00    0.00    0.00   10.00     2      3.00      0.00 2484380   35560   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:12        0     26521    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00  375076  133708   1.64  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:12        0     26787    5.00   16.00    0.00    0.00   21.00     3  20424.00      3.00  393284  127236   1.56  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:12        0     27071    0.00    0.00    0.00    0.00    0.00     3    136.00      0.00  393284   71408   0.88  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:13     1000     25933    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:13     1000     25934    9.00    1.00    0.00    0.00   10.00     2     13.00      0.00 2484380   35688   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:13        0     27138   57.00    2.00    0.00    0.00   59.00     2   9002.00      0.00  115028  100388   1.23  /usr/bin/python3 /usr/lib/update-notifier/apt-check --human-readable
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:14     1000     25933    1.00    0.00    0.00    0.00    1.00     0      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:14     1000     25934    9.00    1.00    0.00    0.00   10.00     2     12.00      0.00 2484380   35816   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:14        0     26521   27.00    2.00    0.00    0.00   29.00     2   4374.00      0.00  438080  199628   2.45  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:15     1000     25933    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:15     1000     25934    8.00    1.00    0.00    0.00    9.00     2      4.00      0.00 2484380   35816   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:15        0     26521   30.00    2.00    0.00    0.00   32.00     0   4441.00      0.00  448920  207412   2.55  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:15        0     27186   13.00    3.00    0.00    0.00   16.00     3   8936.00      0.00  450432  127676   1.57  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:15        0     27210    4.00    3.00    0.00    0.00    7.00     2   9827.00      0.00   38168   33728   0.41  /usr/bin/dpkg --status-fd 11 --no-triggers --unpack --auto-deconfigure /var/cache/apt/archives/python3-setuptools_68.1.2-2ubuntu1.3_all.deb /var/cache/apt/archives/python3-pkg-resources_68.1.2-2ubuntu1.3_all.deb
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:16     1000     25934    7.00    0.00    0.00    0.00    7.00     2      9.00      0.00 2484380   35816   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:16        0     26521    1.00    0.00    0.00    0.00    1.00     1     13.00      0.00  448920  207412   2.55  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:16        0     27186    6.00   10.00    0.00    0.00   16.00     2  20022.00      0.00  468032  142776   1.76  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:17     1000     25933    0.00    0.99    0.00    0.00    0.99     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:17     1000     25934    8.91    1.98    0.00    0.00   10.89     2      3.96      0.00 2484380   35816   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:17        0     27271    0.00    0.00    0.00    0.00    0.00     2    136.63      0.00  468032   86888   1.07  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:17        0     27311   52.48    2.97    0.00    0.00   55.45     2   8914.85      0.00  115028  100644   1.24  /usr/bin/python3 /usr/lib/update-notifier/apt-check --human-readable
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:18     1000     25934    8.08    0.00    0.00    0.00    8.08     2      1.01      0.00 2484380   35816   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:18        0     26521   27.27    1.01    0.00    1.01   28.28     2   4634.34      0.00  510380  272308   3.35  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:19     1000     25933    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:19     1000     25934    7.00    1.00    0.00    0.00    8.00     2     12.00      0.00 2484380   35816   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:19        0     26521   28.00    2.00    0.00    0.00   30.00     2   2893.00      0.00  453312  215432   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:19        0     27372   12.00    2.00    0.00    0.00   14.00     3   9096.00      0.00  453312  137008   1.68  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:20     1000     25933    0.99    0.00    0.00    0.00    0.99     3      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:20     1000     25934    7.92    0.99    0.00    0.00    8.91     2      3.96      0.00 2484380   35816   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:20        0     26521    0.99    0.00    0.00    0.00    0.99     0     13.86      0.00  453312  215432   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:20        0     27372    0.99    0.99    0.00    0.00    1.98     3     67.33      0.00  453312  137008   1.68  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:21     1000     25933    0.00    1.00    0.00    0.00    1.00     3      6.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:21     1000     25934    8.00    1.00    0.00    0.00    9.00     2      7.00      0.00 2484380   35816   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:21        0     27372    0.00    0.00    0.00    0.00    0.00     2     38.00      0.00  453312  137008   1.68  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:22     1000     25934    7.00    1.00    0.00    0.00    8.00     2      4.00      0.00 2484380   35816   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:22        0     26521    1.00    0.00    0.00    0.00    1.00     3      0.00      0.00  453312  215432   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:22        0     27372    6.00   11.00    0.00    0.00   17.00     3  20157.00      0.00  472652  150156   1.85  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:22        0     27521    0.00    0.00    0.00    0.00    0.00     3    193.00      0.00  472652   92892   1.14  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:22        0     27561   29.00    2.00    0.00    0.00   31.00     1   7832.00      0.00  113016   98688   1.21  /usr/bin/python3 /usr/lib/update-notifier/apt-check --human-readable
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:23     1000     25933    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:23     1000     25934    7.00    1.00    0.00    0.00    8.00     2      4.00      0.00 2484380   35816   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:23        0     26521   17.00    2.00    0.00    0.00   19.00     3   4562.00      0.00  511448  273544   3.36  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:24     1000     25933    1.00    0.00    0.00    0.00    1.00     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:24     1000     25934    7.00    0.00    0.00    0.00    7.00     2      8.00      0.00 2484380   35816   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:24        0     26521   31.00    2.00    0.00    0.00   33.00     3   2952.00      0.00  453460  215552   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:24        0     27618   12.00    3.00    0.00    0.00   15.00     2   9086.00      0.00  453460  135860   1.67  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:25     1000     25934   10.00    2.00    0.00    0.00   12.00     2      6.00      0.00 2484380   35816   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:25        0     26521    0.00    0.00    0.00    0.00    0.00     2     11.00      0.00  453460  215552   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:25        0     27618    1.00    0.00    0.00    0.00    1.00     1     53.00      0.00  453460  135860   1.67  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:26     1000     25933    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:26     1000     25934    7.00    0.00    0.00    0.00    7.00     2      8.00      0.00 2484380   35944   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:26        0     26521    1.00    0.00    0.00    0.00    1.00     2      4.00      0.00  453460  215552   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:26        0     27618    6.00    8.00    0.00    0.00   14.00     3  20064.00      0.00  472704  149160   1.83  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:26        0     27779    0.00    0.00    0.00    0.00    0.00     3    175.00      0.00  472704   93012   1.14  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:27     1000     25934    9.00    1.00    0.00    0.00   10.00     2      7.00      0.00 2484380   35944   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:27        0     27819   64.00    3.00    0.00    0.00   67.00     0   9002.00      0.00  115008  100516   1.24  /usr/bin/python3 /usr/lib/update-notifier/apt-check --human-readable
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:28     1000     25933    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:28     1000     25934    7.00    1.00    0.00    0.00    8.00     2     13.00      0.00 2484380   35944   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:28        0     26521   21.00    2.00    0.00    1.00   23.00     1   4547.00      0.00  511596  273664   3.37  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:29     1000     25934   10.00    2.00    0.00    0.00   12.00     2     10.00      0.00 2484380   36072   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:29        0     26521   44.00    2.00    0.00    0.00   46.00     1   2975.00      0.00  453460  215760   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:29        0     27868   19.00    5.00    0.00    0.00   24.00     3   9099.00      0.00  453460  135172   1.66  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:30     1000     25933    1.00    1.00    0.00    0.00    2.00     2      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:30     1000     25934    7.00    0.00    0.00    0.00    7.00     2      4.00      0.00 2485404   36072   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:30        0     26521    1.00    0.00    0.00    0.00    1.00     2     14.00      0.00  453460  215760   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:30        0     27868    5.00    9.00    0.00    0.00   14.00     1  20311.00      0.00  472792  148380   1.82  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:30        0     27956    0.00    0.00    0.00    0.00    0.00     2    221.00      0.00  472792   93092   1.14  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:31     1000     25934    7.00    1.00    0.00    0.00    8.00     2      6.00      0.00 2485404   36328   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:31        0     27996   85.00    2.00    0.00    0.00   87.00     2  13885.00      0.00  188236  173764   2.14  /usr/bin/python3 /usr/lib/update-notifier/apt-check --human-readable
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:32     1000     25933    5.00   12.00    0.00   14.00   17.00     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:32     1000     25934   51.00   39.00    0.00    0.00   90.00     2      4.00      0.00 2485404   36328   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:32        0     26521   84.00    5.00    0.00   21.00   89.00     3   5962.00      0.00  453460  215760   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:33     1000     25934    8.00    0.00    0.00    0.00    8.00     2     23.00      0.00 2485404   36328   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:33        0     26521   23.00    1.00    0.00    2.00   24.00     0   1616.00      0.00  453460  215760   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:33        0     28066   10.00    3.00    0.00    0.00   13.00     3   9078.00      0.00  453460  135232   1.66  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:34     1000     25933    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:34     1000     25934    7.00    1.00    0.00    0.00    8.00     2      5.00      0.00 2485404   36328   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:34        0     26521    0.00    0.00    0.00    0.00    0.00     2      8.00      0.00  453460  215760   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:34        0     28066    6.00    8.00    0.00    0.00   14.00     3  20311.00      0.00  472792  148444   1.83  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:34        0     28111    0.00    0.00    0.00    0.00    0.00     3    227.00      0.00  472792   93092   1.14  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:34        0     28162    4.00    1.00    0.00    0.00    5.00     1   4583.00      0.00  104660   85632   1.05  /usr/bin/python3 /usr/lib/update-notifier/apt-check --human-readable
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:35     1000     25933    1.00    0.00    0.00    1.00    1.00     3      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:35     1000     25934    8.00    1.00    0.00    0.00    9.00     2      2.00      0.00 2485404   36328   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:35        0     26521    1.00    0.00    0.00    0.00    1.00     0      0.00      0.00  453460  215760   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:35        0     28162   95.00    3.00    0.00    0.00   98.00     1  11626.00      0.00  197584  181428   2.23  /usr/bin/python3 /usr/lib/update-notifier/apt-check --human-readable
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:36     1000     25933    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:36     1000     25934   11.00    1.00    0.00    0.00   12.00     2      5.00      0.00 2485404   36328   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:36        0     26521   69.00    4.00    0.00    1.00   73.00     1   5981.00      0.00  453460  215760   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:37     1000     25933    1.00    1.00    0.00    0.00    2.00     3      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:37     1000     25934   10.00    2.00    0.00    0.00   12.00     2      7.00      0.00 2485404   36328   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:37        0     26521    5.00    0.00    0.00    0.00    5.00     0   1602.00      0.00  453460  215760   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:37        0     28214   16.00    3.00    0.00    0.00   19.00     1   9183.00      0.00  453460  135304   1.66  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:38     1000     25934    8.00    0.00    0.00    0.00    8.00     2      4.00      0.00 2485404   36328   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:38        0     26521    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00  453460  215760   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:38        0     28214    5.00    8.00    0.00    0.00   13.00     0  20350.00      0.00  472792  148272   1.82  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:38        0     28297    0.00    0.00    0.00    0.00    0.00     1    257.00      0.00  472792   93092   1.14  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:39     1000     25933    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:39     1000     25934    9.00    2.00    0.00    0.00   11.00     2      4.00      0.00 2485404   36328   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:39        0     28342   85.00    4.00    0.00    0.00   89.00     1  13795.00      0.00  188236  174020   2.14  /usr/bin/python3 /usr/lib/update-notifier/apt-check --human-readable
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:40     1000     25933    2.97    4.95    0.00    0.00    7.92     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:40     1000     25934   39.60    3.96    0.00    0.00   43.56     2      7.92      0.00 2485404   36328   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:40        0     26521    0.99    0.00    0.00    0.99    0.99     2      0.00      0.00  453460  215760   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:41     1000     25933    2.02    1.01    0.00    1.01    3.03     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:41     1000     25934   34.34   10.10    0.00    0.00   44.44     2     22.22      0.00 2485404   36456   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:41        0     26521   45.45    4.04    0.00    5.05   49.49     2   6041.41      0.00  453460  215760   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:42     1000     25933    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:42     1000     25934    8.00    1.00    0.00    0.00    9.00     2      6.00      0.00 2485404   36456   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:42        0     26521   25.00    0.00    0.00    0.00   25.00     0   1614.00      0.00  453460  215760   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:42        0     28414   16.00    2.00    0.00    0.00   18.00     3   9154.00      0.00  453460  135176   1.66  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:43     1000     25933    0.00    0.99    0.00    0.00    0.99     3      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:43     1000     25934    7.92    1.98    0.00    0.00    9.90     2      1.98      0.00 2485404   36456   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:43        0     26521    0.99    0.00    0.00    0.00    0.99     3      6.93      0.00  453460  215760   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:43        0     28414    0.00    0.99    0.00    0.00    0.99     1     30.69      0.00  453460  135176   1.66  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:44     1000     25933    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:44     1000     25934   10.00    1.00    0.00    0.00   11.00     2      6.00      0.00 2485404   36456   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:44        0     28414    8.00   12.00    0.00    0.00   20.00     3  20352.00      0.00  472792  148336   1.82  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:44        0     28645    0.00    0.00    0.00    0.00    0.00     1    260.00      0.00  472792   93092   1.14  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:45     1000     25934    8.00    2.00    0.00    0.00   10.00     2      3.00      0.00 2485404   36456   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:45        0     28685   46.00    3.00    0.00    0.00   49.00     1   7867.00      0.00  113016   98560   1.21  /usr/bin/python3 /usr/lib/update-notifier/apt-check --human-readable
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:46     1000     25933    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:46     1000     25934   10.00    1.00    0.00    0.00   11.00     2      5.00      0.00 2485404   36456   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:46        0     26521    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00  453460  215760   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:46        0     28685   95.00    4.00    0.00    0.00   99.00     3   9092.00      0.00   54600   37444   0.46  /usr/bin/python3 /usr/lib/update-notifier/apt-check --human-readable
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:47     1000     25933    1.00    1.00    0.00    0.00    2.00     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:47     1000     25934   10.00    1.00    0.00    0.00   11.00     2      6.00      0.00 2485404   36584   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:47        0     26521   74.00    4.00    0.00    1.00   78.00     1   7498.00      0.00  453460  215848   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:47        0     28748    1.00    0.00    0.00    0.00    1.00     2    815.00      0.00  548464  111364   1.37  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:48     1000     25934    9.00    1.00    0.00    0.00   10.00     2      4.00      0.00 2485404   36584   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:48        0     26521    0.00    0.00    0.00    0.00    0.00     1    111.00      0.00  453460  215848   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:48        0     28748   19.00    8.00    0.00    0.00   27.00     3  24845.00      0.00  511616  193988   2.39  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:49     1000     25933    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:49     1000     25934    8.00    0.00    0.00    0.00    8.00     2      6.00      0.00 2485404   36712   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:49        0     28748    5.00    6.00    0.00    0.00   11.00     3   3976.00      0.00  472792  148832   1.83  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:49        0     28810    0.00    0.00    0.00    0.00    0.00     2    276.00      0.00  472792   93092   1.14  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:49        0     28855   31.00    3.00    0.00    0.00   34.00     2   7713.00      0.00  112488   98304   1.21  /usr/bin/python3 /usr/lib/update-notifier/apt-check --human-readable
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:50     1000     25933    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:50     1000     25934    8.00    1.00    0.00    0.00    9.00     2      5.00      0.00 2485404   36840   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:50        0     28855   96.00    3.00    0.00    0.00   99.00     2   8488.00      0.00  197584  181680   2.23  /usr/bin/python3 /usr/lib/update-notifier/apt-check --human-readable
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:51     1000     25933    1.00    0.00    0.00    0.00    1.00     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:51     1000     25934    9.00    1.00    0.00    0.00   10.00     2      6.00      0.00 2485404   36840   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:51        0     26521   71.00    4.00    0.00    0.00   75.00     3   7355.00      0.00  453592  215848   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:52     1000     25933    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7848    3840   0.05  pidstat -u -r -h -l -C python3|lttng 1
+20:02:52     1000     25934    4.00    1.00    0.00    0.00    5.00     1      0.00      0.00 2206132   36440   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:52        0     26521    1.00    0.00    0.00    0.00    1.00     0    278.00      0.00  453592  215848   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:52        0     28892   17.00    3.00    0.00    0.00   20.00     3   9207.00      0.00  453592  135444   1.67  /usr/bin/python3 /usr/bin/unattended-upgrade
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+20:02:53     1000     25934    2.00    1.00    0.00    0.00    3.00     0      0.00      0.00 2140436   36440   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/baseline/u050_r02/load_results.csv
+20:02:53        0     26521    1.00    0.00    0.00    0.00    1.00     3      2.00      0.00  453592  215848   2.65  /usr/bin/python3 /usr/bin/unattended-upgrade
+20:02:53        0     28892    0.00    0.00    0.00    0.00    0.00     0      3.00      0.00  453592  135444   1.67  /usr/bin/python3 /usr/bin/unattended-upgrade

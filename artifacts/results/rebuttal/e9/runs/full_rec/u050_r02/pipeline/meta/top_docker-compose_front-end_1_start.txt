@@ -1,0 +1,4 @@
+PID                 TID                 PPID                PSR                 STAT                COMMAND             COMMAND
+3935                3935                3744                1                   Ssl                 npm                 npm
+4623                4623                3935                3                   S                   sh                  sh -c node server.js
+4624                4624                4623                1                   Sl                  node                node server.js

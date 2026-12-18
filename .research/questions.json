@@ -149,12 +149,12 @@
     "blocking": false,
     "needs": "anyone",
     "context": "The response may only link to anonymous material; the supplement holds the new results tables, CSVs and scripts.",
-    "status": "open",
+    "status": "answered",
     "asked_at": "2026-12-16T16:54-05:00",
     "asked_by": "claude",
-    "answer": "",
-    "answered_by": "",
-    "answered_at": "",
+    "answer": "Zenodo: new version of the paper's anonymous replication record, README.md shown via preview: https://zenodo.org/records/25398269/preview/README.md (editable for 30 days)",
+    "answered_by": "Yuvraj Sehgal",
+    "answered_at": "2026-12-18T16:27-05:00",
     "issue": 3,
     "default": "anonymous.4open.science mirror of a new private GitHub repo holding only the supplement (editable until the deadline)",
     "found": "The paper's Data Availability already points to anonymous Zenodo record 23119620. Zenodo allows a new version of a record (new DOI, same anonymous creator); the supervisor's ICSE example used a Zenodo record. Alternative: anonymous.4open.science mirrors a GitHub repo with identities stripped and can be updated until the deadline.",
@@ -182,12 +182,12 @@
     "blocking": false,
     "needs": "anyone",
     "context": "Reviewers A (Q5) and C (Q3) ask for application latency and throughput with the pipeline running; the supervisor wrote the protocol in mahsa-doc.txt. Without a host, E9 becomes a revision commitment.",
-    "status": "open",
+    "status": "answered",
     "asked_at": "2026-12-16T23:37-05:00",
     "asked_by": "claude",
-    "answer": "",
-    "answered_by": "",
-    "answered_at": "",
+    "answer": "Yes: the local WSL/QEMU Ubuntu 24.04 VM (4 vCPU, 8 GB, root); E9 run 2026-12-17, results in artifacts/results/rebuttal/e9",
+    "answered_by": "Yuvraj Sehgal",
+    "answered_at": "2026-12-18T15:49-05:00",
     "issue": 4,
     "default": "No host: E9 becomes a commitment with the exact protocol (median and p95 latency, throughput, with and without L1 tracing + aggregation + inference, L2 off).",
     "found": "LTTng kernel tracing needs root and kernel modules. Trillium nodes give no root. The laptop runs Windows with WSL2, whose kernel cannot load LTTng modules without a custom kernel build. The original collection machines are gone (paper 8.4). The supervisor may have a lab machine (she now has thousands of kernel traces).",
@@ -484,18 +484,135 @@
     "blocking": false,
     "needs": "anyone",
     "context": "E1 (metric baselines, A-Q2/C-Q1, correction C3) needs only these files, no GPU; with a copy it runs on the laptop in ~30 min instead of waiting for Trillium.",
-    "status": "open",
+    "status": "answered",
     "asked_at": "2026-12-17T02:55-05:00",
     "asked_by": "claude",
-    "answer": "",
-    "answered_by": "",
-    "answered_at": "",
+    "answer": "Copied from Trillium to the laptop (artifacts/metrics/raw, original 16 runs recovered from archives); E1 completed",
+    "answered_by": "Yuvraj Sehgal",
+    "answered_at": "2026-12-18T15:49-05:00",
     "issue": null,
     "default": "No other copy known: E1 waits for Trillium, else becomes a revision commitment (see Q-015)",
     "found": "The Zenodo derived archives contain only per-window .npz kernel measurements, no Prometheus exports (checked 2026-12-17); run_policies.py reads them from /scratch/yuvraj17/stratatrace/data/stratatrace-v2 on Trillium, which is down.",
     "sources": [
       "suffice/experiments/run_policies.py"
     ],
+    "options": [],
+    "recommend": "",
+    "after": ""
+  },
+  {
+    "id": "Q-017",
+    "text": "Which Linux machine with full admin (root) rights do we use for the live slowdown test (E9: shop app latency and throughput with vs without always-on recording + 100 ms summarising + model)?",
+    "blocking": true,
+    "needs": "anyone",
+    "context": "Both knowledgeable reviewers (A-Q5, C-Q3) asked for it; the user wants to run it to improve the chance of a major revision. LTTng kernel recording needs root and kernel modules. Plan follows the supervisor's protocol: full-detail recording off in both conditions; median and p95 latency, throughput, 5 runs each. About 6-10 h of setup and runs; may not fit before 2026-12-18 AOE.",
+    "status": "answered",
+    "asked_at": "2026-12-17T13:59-05:00",
+    "asked_by": "claude",
+    "answer": "Use the existing local VM: Ubuntu 24.04 under QEMU/KVM inside WSL 2 on the laptop (4 vCPU, 8 GB, LTTng 2.15 installed, stock -generic kernel), described in microservice-trace-dataset/research-docs/docs/local-vm-context.md; set up a bigger VM only if this one is not good enough.",
+    "answered_by": "Yuvraj Sehgal",
+    "answered_at": "2026-12-17T14:09-05:00",
+    "issue": null,
+    "default": "",
+    "found": "No live pipeline exists: everything so far is replay of saved recordings. Clusters give no root. The laptop's WSL2 kernel cannot load LTTng modules without a custom kernel build. Existing pieces: sensing-tier event lists (suffice/extract/groups.py), extractor, trained models, inference timing script (suffice/analysis/overhead.py).",
+    "sources": [
+      "suffice/extract/groups.py",
+      "suffice/analysis/overhead.py"
+    ],
+    "options": [
+      {
+        "label": "A",
+        "tradeoff": "Laptop booted into real Linux from a USB stick (Ubuntu): real hardware, full root; ~1-2 h setup; user must boot it"
+      },
+      {
+        "label": "B",
+        "tradeoff": "A Linux virtual machine on the laptop (e.g. VirtualBox): easiest, but results come from a virtual machine"
+      },
+      {
+        "label": "C",
+        "tradeoff": "A lab/supervisor machine with root (if one exists)"
+      },
+      {
+        "label": "D",
+        "tradeoff": "Rebuild WSL2's kernel with LTTng: no reboot, but several hours and risky"
+      }
+    ],
+    "recommend": "C if the supervisor has a machine today, otherwise A (real hardware is what the reviewers asked for)",
+    "after": ""
+  },
+  {
+    "id": "Q-018",
+    "text": "The controller's model was given the full recording, not just the cheap always-on recording the paper says it uses. How do we handle this in the response and the live test?",
+    "blocking": true,
+    "needs": "supervisor",
+    "context": "Affects every result about how well SUFFICE (and LMAT) decide, the RQ4 'cost knob, not accuracy knob' conclusion, and whether a live overhead test can be faithful. Does not affect Finding 1, sufficiency, replay or the byte ledger. Deadline 2026-12-18 AOE.",
+    "status": "answered",
+    "asked_at": "2026-12-17T14:10-05:00",
+    "asked_by": "claude",
+    "answer": "User: 'I would like to test and find the latency even if it requires new code - we will decide what to do with the results later'. So: build and run the live slowdown test now; measure both the cheap always-on recording and the recording the model actually needs; the response wording (disclosure as C7 etc.) is decided later with the supervisor once the numbers exist.",
+    "answered_by": "Yuvraj Sehgal",
+    "answered_at": "2026-12-17T14:13-05:00",
+    "issue": null,
+    "default": "",
+    "found": "Paper main.tex:346/361/443 says the controller observes only the sensing tier; code feeds pack.X (373 full-trace features) for every tier; tier changes only the byte bill. Default tier S1 = scheduler events only, so most model inputs would not exist live. Effect size unknown without retraining on tier-limited features (GPU, hours to days).",
+    "sources": [
+      "research-docs/journal",
+      "paper/main.tex",
+      "suffice/replay/core.py"
+    ],
+    "options": [
+      {
+        "label": "A",
+        "tradeoff": "Disclose as correction C7 in the response; reframe controller results as an upper bound (what a controller could do with full information); commit to retraining on sensing-tier features in the revision; run the live test only on the tracing + summarising + model cost (labelled as such)"
+      },
+      {
+        "label": "B",
+        "tradeoff": "Try a quick check before the deadline: score with only the features the sensing tier can produce (no retraining) to see how much decisions change; then decide wording"
+      },
+      {
+        "label": "C",
+        "tradeoff": "Hold the response until the supervisor decides"
+      }
+    ],
+    "recommend": "A, plus B if time allows: it is a correction the response must carry either way, and B gives a first idea of its size",
+    "after": ""
+  },
+  {
+    "id": "Q-019",
+    "text": "Which rebuttal tasks to do before the supervisor review (deadline 2026-12-18 AOE)?",
+    "blocking": false,
+    "needs": "anyone",
+    "context": "29 h left; supervisor reviews tomorrow. Open: 1000-word HotCRP version, supplement packaging (W1, local), full-features impact check, VM shutdown. Hosting upload and the disclosure wording wait for the supervisor.",
+    "status": "answered",
+    "asked_at": "2026-12-17T22:25-05:00",
+    "asked_by": "claude",
+    "answer": "Only the full-recording check tonight; 1000-word cut and supplement packing after supervisor review",
+    "answered_by": "Yuvraj Sehgal",
+    "answered_at": "2026-12-17T22:27-05:00",
+    "issue": null,
+    "default": "1000-word cut + supplement package first",
+    "found": "",
+    "sources": [],
+    "options": [],
+    "recommend": "",
+    "after": ""
+  },
+  {
+    "id": "Q-020",
+    "text": "Which suggested edits go into Mahsa's FINAL-REBUTTAL.txt (1: qualify K=0 storage claim, 2: add S1-only check sentence, 3: mention LMAT uses our detector, 4: false-escalation time share, 5: CPU cost in A-Q5), made in a copy for her to compare?",
+    "blocking": false,
+    "needs": "supervisor",
+    "context": "All numbers in her text match our results. Edit 1 matters most: with L1-only inputs the K=0 vs metric-trigger sufficiency claim reverses on Sock Shop (13.3% vs 22.2%). Text is 982 words, so additions need cuts.",
+    "status": "answered",
+    "asked_at": "2026-12-18T15:29-05:00",
+    "asked_by": "claude",
+    "answer": "User: update FINAL-REBUTTAL.txt directly if required. Made edits 1 (storage claim rerun with L1-only inputs) and 3 (LMAT uses same detector scores); 2/4/5 left out for word limit",
+    "answered_by": "Yuvraj Sehgal",
+    "answered_at": "2026-12-18T15:47-05:00",
+    "issue": null,
+    "default": "Make edits 1 and 3 in a copy (FINAL-REBUTTAL-suggested.txt), keep under 1000 words, leave 2/4/5 as comments for Mahsa",
+    "found": "",
+    "sources": [],
     "options": [],
     "recommend": "",
     "after": ""

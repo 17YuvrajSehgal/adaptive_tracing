@@ -60,7 +60,17 @@ METRIC_LOCAL does aim at containers (13–16% of its extra bytes land on the tar
 
 **A-Q4. Is the historical reference stable under drift?** We cannot measure weeks of software drift with this corpus. As a proxy, we rebuilt the reference for each incident only from runs with a different workload pattern (steady vs burst) [S: A-Q4]. Historical-reference sufficiency of Oracle (the measure of §7.1.1, where full fidelity scores the same) changes from 71.1% to 72.2% on Sock Shop and from 60.7% to 59.5% on Train Ticket, within seed noise, although the reference shrinks to 18–20 runs. Restricting instead to runs with a different workload *or* intensity (45 runs) gives 74.4% and 59.5%.
 
-**A-Q5. Live overhead.** We could not measure it before the deadline: the original machines are gone and LTTng kernel tracing needs a host where we have root. The claim stays limited to replay plus measured inference cost (3.2 ms on H100, 22.7 ms CPU-only per 100 ms decision). The revision will measure, on available hardware, the same workload with and without the always-on pipeline (L1 tracing, 100 ms aggregation, inference; L2 off): median and p95 latency and throughput, five runs each.
+**A-Q5. Live overhead.** We measured it on different hardware, live: Sock Shop (same 14 services and images as the corpus) in a 4-vCPU, 8 GB VM, 50 closed-loop users, 100 s per run, five conditions × five runs in rotated order, L2 off [S: A-Q5]. The pipeline is the paper's own code run online: LTTng rotated every 1 s, the paper's extractor into 100 ms windows, the trained model on CPU, conformal p-values and CUSUM. Mean over 5 runs; p-values are Welch tests against no tracing, with the run as the unit:
+
+| | p50 ms | p95 ms | throughput req/s | CPU of tracing / pipeline |
+|---|---|---|---|---|
+| no tracing | 44.1 | 57.9 | 47.6 | |
+| S1 tracing (always-on tier) | 40.8 | 58.0 (+0.1%) | 48.3 | 2.4% of a core |
+| full event set, tracing | 44.3 | 59.8 (+3.2%, p = 0.55) | 48.3 | 6.1% of a core |
+| S1 + 100 ms aggregation + inference | 44.5 | 60.5 (+4.5%, p = 0.27) | 47.9 | 1.6 cores, 394 MB |
+| full event set + aggregation + inference | 44.5 | 66.2 (+14.3%, p = 0.002) | 48.1 | 1.2 cores, 403 MB |
+
+Kernel recording alone has no measurable effect (0 events discarded). The cost is in our Python aggregation and inference: they saturate one core and, on the full event set, add 8 ms to p95; throughput does not change and no request failed. This prototype does not keep up on 4 vCPUs (1.3 s of processing per 1 s of trace with S1, 3.2 s with the full event set), so a deployment that keeps up needs more CPU or a native aggregator; we report the measured cost as such. We do not report p99: the application stalls for about 4 s in some runs even without tracing. Limits: one application, one load level, a small VM. *[Author note: the last row is the event set the evaluated model reads; its wording depends on how we disclose that (see journal 0054).]*
 
 **A-Q6. What sample would separate SUFFICE from LMAT?** Both replay the same incidents, so we used paired tests over unique incidents [S: A-Q6]. On Sock Shop no measure differs significantly (diagnosability 43.3% vs 50.0%, paired p = 0.15; targeting and recall p ≥ 0.43). An equivalence test (TOST, α = 0.05, power 0.8) within ±3 points of diagnosability would need about 53 seeds or 1,000 incident pairs; within ±5 points, about 20 seeds. Diagnosability is binary per incident, so its variance is high; targeting equivalence is within reach (6 seeds at ±3 points). On Train Ticket our controller is ahead on fault-event recall (50.2% vs 39.5%, p = 0.003, 0.017 after Holm correction over the six tests) and on diagnosability (35.7% vs 26.2%, p = 0.015, 0.07 after correction), but at 4.7 points more bytes, so we do not claim superiority from it. The matched-budget result remains a tie.
 
@@ -105,7 +115,7 @@ At equal or higher cost the simple detector keeps 9–16 points fewer fault even
 
 **C-Q2. Architecture, head targets, losses; per-family counts.** Architecture, heads and losses: see B-D3. Counts [S: C-Q2]: 304 runs = Sock Shop 170 (134 fault incidents in 22 families, 25 runs of 5 excluded code-defect families, 10 fault-free, 1 stray run) + Train Ticket 134 (124 incidents in 20 families, 10 fault-free). The supplement lists every family with its run count, scope and test counts per seed; it will go into the paper.
 
-**C-Q3. Live runtime impact.** See A-Q5.
+**C-Q3. Live runtime impact.** Measured; see A-Q5. In short: always-on kernel tracing has no measurable latency or throughput cost; 100 ms aggregation plus inference costs 1.2–1.6 cores in our Python prototype and adds 8 ms (+14%) to p95 on the full event set, with throughput unchanged.
 
 **C-D1. Positioning and overview.** Agreed. The revision will state one main contribution in the abstract (what an adaptive tracer must keep for diagnosis, and how to measure it), introduce SUFFICE in §1, and open §3 with an overview figure: what evidence is kept, when to escalate, which container.
 
@@ -124,5 +134,5 @@ At equal or higher cost the simple detector keeps 9–16 points fewer fault even
 3. Model specification, per-family table and the 304-run family table.
 4. Spectroscope positioning; claims narrowed: scoping as a cost mechanism, the corrected comparison with metric escalation, transfer, and sufficiency as an unvalidated proxy.
 5. An expert study on a sample of retained traces (A-Q1), and the injector proxy removed from attribution (A-Q3).
-6. Live overhead measurement on available hardware (A-Q5, C-Q3).
+6. The live overhead measurement (A-Q5, C-Q3), extended: an aggregator that keeps up, larger hosts, Train Ticket, and more than one load level.
 7. Presentation changes (C-D1) and the design recommendation on scheduled sampling (A-D5).

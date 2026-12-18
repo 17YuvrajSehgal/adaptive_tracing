@@ -166,6 +166,54 @@ Historical-reference sufficiency (the measure of §7.1.1, healthy half from the 
 
 ---
 
+## (A-Q5, C-Q3) Live overhead on a running application
+
+**Setup.** Different hardware from the corpus: a 4-vCPU, 8 GB KVM guest (Ubuntu 24.04, kernel 6.8, LTTng 2.15.1, Docker 29) on a laptop-class host. Sock Shop with the same 14 services and image versions as the corpus. Load: 50 closed-loop users, think time 0.2–1.0 s, 100 s per run after a 15 s warm-up; the load generator runs in the same guest. Five conditions × five repeats, order rotated every repeat, 20 s cooldown between runs. L2 escalation is off in every condition.
+
+The pipeline is the paper's own code, run live: an LTTng kernel session with the corpus channel settings and contexts, rotated every 1 s; each 1 s chunk goes through the paper's extractor (100 ms windows per container) and feature builder (373 features), then the trained Sock Shop model (seed 0, CPU, 2 threads), conformal p-values and the per-container CUSUM. Each second we sample guest CPU (vmstat, mpstat) and per-process CPU and memory (pidstat). Statistics: the run is the unit; mean ± 95% CI over 5 runs; Welch t-test against no tracing.
+
+| condition | what runs |
+|---|---|
+| no tracing | application only |
+| S1 tracing | the paper's always-on sensing tier S1 (6 scheduler tracepoints), recording only |
+| full tracing | the corpus event set (all syscalls; sched, block, net, irq tracepoints), recording only |
+| S1 + aggregation + inference | S1 tracing, 100 ms aggregation, model, conformal, CUSUM |
+| full + aggregation + inference | the same on the full event set, the features the evaluated model reads |
+
+*Table A-Q5a. Application latency and throughput (mean ± 95% CI over 5 runs).*
+
+| condition | p50 ms | p90 ms | p95 ms | Δ p95 (p) | throughput req/s |
+|---|---|---|---|---|---|
+| no tracing | 44.1 ± 1.1 | 51.6 ± 1.1 | 57.9 ± 3.3 | | 47.6 ± 1.5 |
+| S1 tracing | 40.8 ± 7.9 | 51.5 ± 0.6 | 58.0 ± 4.8 | +0.1% (0.98) | 48.3 ± 0.7 |
+| full tracing | 44.3 ± 1.4 | 52.2 ± 1.7 | 59.8 ± 7.4 | +3.2% (0.55) | 48.3 ± 0.5 |
+| S1 + aggregation + inference | 44.5 ± 0.5 | 53.2 ± 2.4 | 60.5 ± 5.0 | +4.5% (0.27) | 47.9 ± 0.9 |
+| full + aggregation + inference | 44.5 ± 0.8 | 55.6 ± 1.7 | 66.2 ± 3.9 | **+14.3% (0.002)** | 48.1 ± 0.4 |
+
+p90 changes significantly only for full + aggregation + inference (+7.6%, p = 0.001). Per endpoint, p95 of `/catalogue` is 51.3 ms without tracing, 54.8 ms with S1 + inference (p = 0.014) and 58.7 ms with full + inference (p = 0.004); `/cart` 59.1 → 64.2 (p = 0.19) and 70.6 ms (p = 0.013). No request failed in any condition; 1.9–2.2% of orders are declined by the application's payment service in every condition, including no tracing. The p50 of S1 tracing is lower because latency is bimodal (pages under 10 ms and pages near 45 ms) and the median falls between the modes; p90 and p95 are stable.
+
+*Table A-Q5b. Resource cost (mean over 5 runs; "% core" = percent of one CPU).*
+
+| condition | guest CPU busy | busiest core | LTTng daemons, % core | pipeline, % core | pipeline peak RSS | trace MB/s | processing per 1 s chunk (model part) |
+|---|---|---|---|---|---|---|---|
+| no tracing | 22% | 28% | 1.7 (idle) | – | – | – | – |
+| S1 tracing | 19% | 22% | 2.4 | 1.4 | 33 MB | 1.56 | – |
+| full tracing | 21% | 24% | 6.1 | 1.4 | 33 MB | 8.75 | – |
+| S1 + aggregation + inference | 59% | 97% | 2.4 | 164 | 394 MB | 1.56 | 1.31 s (0.90 s) |
+| full + aggregation + inference | 53% | 99% | 7.9 | 124 | 403 MB | 8.75 | 3.21 s (0.86 s) |
+
+LTTng discarded 0 events and lost 0 packets in every run. Guest CPU steal time was 0.0–0.1%, so other activity on the host did not visibly disturb the runs.
+
+**Reading.**
+1. Kernel recording alone has no measurable effect on the application: p95 within 3%, throughput unchanged, at 2.4% (S1) and 6.1% (full event set) of one core.
+2. The cost is in aggregation and inference, which run in Python. They saturate one core; with the full event set they add 8.3 ms (+14%) to p95. Throughput does not change.
+3. This pipeline does not keep up on a 4-vCPU guest: each 1 s of trace takes 1.31 s (S1) or 3.21 s (full) to process (82% and 96% of chunks over 1 s). Model inference is about 0.9 s of each chunk (about 10 forward passes over all containers); extraction is the rest and grows with the event set. A pipeline that keeps up needs more CPU than measured here, a batched model, or a native aggregator; the cost above is that of a pipeline running at full speed while falling behind.
+4. p99 and above are not reported: the application itself stalls for about 4 s in some runs without any tracing (48 requests in one no-tracing run), which makes p99 depend on stalls rather than on the condition.
+
+**Limits.** One application, one load level, a small guest, load generator in the same guest; the model was not recalibrated for this host, so CUSUM decisions are not interpreted (escalation is off). *Files: `e9/runs/e9_summary.csv` (per condition, with CI and p-values), `e9/runs/e9_runs.csv` (per run), raw `load_results.csv`, `vmstat.txt`, `mpstat.txt`, `pidstat.txt`, `pipeline/pipeline.csv` per run; scripts `live/suffice_live.py`, `live/e9_overhead.sh`, `live/e9_analyse.py`.*
+
+---
+
 ## (A-Q6) Sample size to separate SUFFICE from LMAT
 
 > *"With only three seeds and a null result against LMAT, what sample would distinguish a real difference from equivalence?"*

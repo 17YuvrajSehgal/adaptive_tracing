@@ -38,6 +38,54 @@ from analysis.sufficiency import sufficiency, sufficiency_scoped  # noqa: E402
 from analysis.control import control_metrics, level_timeline  # noqa: E402
 
 
+# ------------------------------------------------- tier-limited features (rebuttal)
+# Features that the S1 sensing tier (scheduler tracepoints only) records exactly and
+# that mean the same thing as in training. Everything else (syscalls, durations,
+# block/net, buckets that mix other events, n_events, n_distinct_tid, bytes) is not
+# observable at S1. Used by --feature-tier s1 to check how much the controller's
+# decisions depend on features outside its sensing tier.
+S1_SCALARS = ("n_involuntary_switch", "runq_delay_mean_ns", "runq_delay_cnt",
+              "runq_delay_max_ns")
+
+
+def s1_feature_index(pack_dir: Path) -> np.ndarray:
+    names = json.loads((pack_dir / "meta.json").read_text())["feature_names"]
+    s1_tp = GR._S1_TP                                   # noqa: SLF001
+    keep = [i for i, n in enumerate(names)
+            if (n.startswith("cls::") and n[5:] in s1_tp) or n in S1_SCALARS
+            or n.startswith(("prev_state::", "next_prio::")) or n == "prio_changed"]
+    return np.asarray(keep, dtype=np.int64)
+
+
+def restricted_surprise(o, Yraw, keep: torch.Tensor, s_ret) -> torch.Tensor:
+    """Poisson surprise summed over the kept features only (same form as surprise())."""
+    top = keep[keep < TOP]
+    lt = o["log_top"][..., top]
+    s = (torch.exp(lt) - Yraw[..., top] * lt).sum(-1)
+    if s_ret is not None and o.get("log_ret") is not None:
+        ret = keep[keep >= s_ret.start]
+        lr = o["log_ret"][..., ret - s_ret.start]
+        s = s + (torch.exp(lr) - Yraw[..., ret] * lr).sum(-1)
+    return s
+
+
+def conformal_refs_from_scores(score, pack: Pack, cal_runs: list[int]) -> dict:
+    """Per-container-name sorted fault-free scores from calibration runs, plus 'global'."""
+    by: dict[int, list[float]] = {}
+    allv: list[float] = []
+    for r in cal_runs:
+        lo = int(pack.run_wstart[r])
+        for wi, d in score(r).items():
+            if pack.win_phase[lo + wi] != 0:
+                continue
+            for _slot, (v, cid) in d.items():
+                by.setdefault(cid, []).append(v)
+                allv.append(v)
+    ref = {cid: np.sort(np.asarray(v, dtype=np.float32)) for cid, v in by.items()}
+    ref["global"] = np.sort(np.asarray(allv, dtype=np.float32))
+    return ref
+
+
 # --------------------------------------------------------------------- scoring
 @torch.no_grad()
 def score_run(model, pack: Pack, run_idx: int, T: int, dev: str, args) -> dict:
@@ -66,10 +114,17 @@ def score_run(model, pack: Pack, run_idx: int, T: int, dev: str, args) -> dict:
         cid = batch["cid"].to(dev, non_blocking=True)
         Yraw = batch["Yraw"].to(dev, non_blocking=True)
         tmask = batch["tmask"].to(dev, non_blocking=True)
+        keep = getattr(args, "keep_idx", None)
+        if keep is not None:                    # unobservable inputs -> training mean
+            X = X.clone()
+            X[..., args.drop_idx] = 0.0
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=True):
             o = model(X, mask, cid)
-            s = surprise(o, Yraw, tmask, SLICES, args.w_top, args.w_bkt,
-                         args.w_dur, args.w_ret, args.s_ret)
+            if keep is None:
+                s = surprise(o, Yraw, tmask, SLICES, args.w_top, args.w_bkt,
+                             args.w_dur, args.w_ret, args.s_ret)
+            else:
+                s = restricted_surprise(o, Yraw, keep, args.s_ret)
         s = s.float().cpu().numpy()
         m = tmask.cpu().numpy()
         c = batch["cid"].numpy()
@@ -186,6 +241,10 @@ def main() -> int:
     ap.add_argument("--deadline", type=float, default=None,
                     help="unix time; stop before a run that would not finish by then "
                          "(set by the job from its own SLURM end time)")
+    ap.add_argument("--feature-tier", choices=["full", "s1"], default="full",
+                    help="rebuttal check: s1 = the detector sees and scores only the "
+                         "features the S1 sensing tier records; conformal references "
+                         "are rebuilt from the calibration runs")
     a = ap.parse_args()
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
@@ -212,7 +271,9 @@ def main() -> int:
         from analysis.rebuttal_simple_detector import SimpleDetector
         rid = {r["run_id"]: i for i, r in enumerate(pack.runs)}
         t_s = time.perf_counter()
-        det = SimpleDetector(pack, [rid[x] for x in summ["train_runs"] if x in rid])
+        det = SimpleDetector(pack, [rid[x] for x in summ["train_runs"] if x in rid],
+                             cols=(s1_feature_index(a.pack) if a.feature_tier == "s1"
+                                   else None))
         conf_ref = det.conformal_refs([rid[x] for x in summ["cal_runs"] if x in rid])
         print(f"simple detector: {det.n_names} container names, refs from "
               f"{len(summ['cal_runs'])} calibration runs, "
@@ -237,6 +298,24 @@ def main() -> int:
             if k.startswith("ref_") and k != "ref_global":
                 conf_ref[int(k[4:])] = cz[k]
         score = lambda ri: score_run(model, pack, ri, T, dev, a)   # noqa: E731
+        if a.feature_tier == "s1":
+            keep = s1_feature_index(a.pack)
+            a.keep_idx = torch.as_tensor(keep, device=dev)
+            a.drop_idx = torch.as_tensor(np.setdiff1d(np.arange(pack.F), keep), device=dev)
+            cache: dict[int, dict] = {}            # cal runs are scored twice below
+            _score = score
+
+            def score(ri, _s=_score, _c=cache):    # noqa: F811
+                if ri not in _c:
+                    _c[ri] = _s(ri)
+                return _c[ri]
+            rid = {r["run_id"]: i for i, r in enumerate(pack.runs)}
+            t_s = time.perf_counter()
+            conf_ref = conformal_refs_from_scores(
+                score, pack, [rid[x] for x in summ["cal_runs"] if x in rid])
+            print(f"feature tier s1: {len(keep)} of {pack.F} features; conformal refs "
+                  f"rebuilt from {len(summ['cal_runs'])} calibration runs in "
+                  f"{(time.perf_counter() - t_s) / 60:.1f} min", flush=True)
 
     # On transfer every run of the other application is held out by construction.
     test_ids = ({r["run_id"] for r in pack.runs} if transfer

@@ -1,0 +1,612 @@
+Linux 6.8.0-155-generic (v4-local) 	12/17/26 	_x86_64_	(4 CPU)
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:20        0      5651    0.00    2.97    0.00    0.00    2.97     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:20        0      5653    0.00    0.99    0.00    0.99    0.99     3      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:20     1000     22907    0.00    0.00    0.00    0.00    0.00     1      2.97      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:20     1000     22908   23.76    7.92    0.00    3.96   31.68     0   5086.14      0.00 2483224   33132   0.41  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:21        0      5651    0.00   11.00    0.00    0.00   11.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:21        0     22500    1.00    1.00    0.00    0.00    2.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:21     1000     22907    0.00    0.00    0.00    0.00    0.00     3     10.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:21     1000     22908   13.00    3.00    0.00    0.00   16.00     0     40.00      0.00 2483224   33388   0.41  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:22        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:52:22        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:22     1000     22907    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:22     1000     22908    8.00    1.00    0.00    0.00    9.00     0     17.00      0.00 2483224   33388   0.41  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:23        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:23        0     22500    1.00    1.00    0.00    0.00    2.00     0      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:23     1000     22907    1.00    0.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:23     1000     22908    7.00    1.00    0.00    0.00    8.00     0     32.00      0.00 2483224   33388   0.41  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:24        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:24        0     22500    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:24     1000     22907    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:24     1000     22908    8.00    1.00    0.00    0.00    9.00     0     22.00      0.00 2483224   33516   0.41  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:25        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:25        0     22500    1.00    0.00    0.00    0.00    1.00     1      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:25     1000     22908    7.00    1.00    0.00    0.00    8.00     0     15.00      0.00 2483224   33644   0.41  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:26        0      5651    1.00    4.00    0.00    0.00    5.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:26        0      5653    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:26     1000     22907    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:26     1000     22908    8.00    0.00    0.00    0.00    8.00     0     16.00      0.00 2483224   33772   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:27        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:52:27        0       763    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:52:27        0      5651    0.00    5.00    0.00    0.00    5.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:27        0     22500    1.00    0.00    0.00    0.00    1.00     0      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:27     1000     22907    1.00    1.00    0.00    0.00    2.00     1      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:27     1000     22908    7.00    1.00    0.00    0.00    8.00     0     19.00      0.00 2483224   33772   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:28        0       727    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:52:28        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:28        0     22500    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:28     1000     22908    8.00    1.00    0.00    0.00    9.00     0     18.00      0.00 2483364   33772   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:29        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:29        0     22500    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:29     1000     22907    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:29     1000     22908    6.00    1.00    0.00    0.00    7.00     0      8.00      0.00 2483364   33900   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:30        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:30     1000     22907    1.00    1.00    0.00    0.00    2.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:30     1000     22908    7.00    1.00    0.00    0.00    8.00     0      8.00      0.00 2483364   33900   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:31        0      5651    0.00    8.00    0.00    0.00    8.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:31        0     22500    1.00    1.00    0.00    0.00    2.00     3      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:31     1000     22907    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:31     1000     22908    9.00    1.00    0.00    0.00   10.00     0     27.00      0.00 2483364   34028   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:32        0       763    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:52:32        0      5651    0.00    2.00    0.00    0.00    2.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:32        0      5653    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:32     1000     22908    6.00    1.00    0.00    0.00    7.00     0     12.00      0.00 2483364   34028   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:33        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:52:33        0      5651    0.00    2.00    0.00    0.00    2.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:33        0     22500    1.00    0.00    0.00    0.00    1.00     0      1.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:33     1000     22907    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:33     1000     22908    6.00    1.00    0.00    0.00    7.00     0      9.00      0.00 2483364   34028   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:34        0      5651    1.00    4.00    0.00    0.00    5.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:34        0     22500    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:34     1000     22908    8.00    1.00    0.00    0.00    9.00     0      8.00      0.00 2484388   34028   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:35        0       727    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:52:35        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:35     1000     22907    1.00    1.00    0.00    0.00    2.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:35     1000     22908    7.00    1.00    0.00    0.00    8.00     0      7.00      0.00 2484388   34028   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:36        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:36        0     22500    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:36     1000     22908    7.00    1.00    0.00    0.00    8.00     0     14.00      0.00 2484388   34156   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:37        0       763    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:52:37        0      5651    0.00    7.00    0.00    0.00    7.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:37        0     22500    1.00    1.00    0.00    0.00    2.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:37     1000     22907    0.00    1.00    0.00    1.00    1.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:37     1000     22908    8.00    1.00    0.00    0.00    9.00     0     14.00      0.00 2484388   34284   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:38        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:38     1000     22907    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:38     1000     22908    9.00    1.00    0.00    0.00   10.00     0     15.00      0.00 2484388   34284   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:39        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:39        0      5653    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:39        0     22500    1.00    0.00    0.00    0.00    1.00     1      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:39     1000     22907    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:39     1000     22908    7.00    1.00    0.00    0.00    8.00     0      6.00      0.00 2484388   34284   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:40        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:52:40        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:40        0     22500    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:40     1000     22907    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:40     1000     22908    7.00    1.00    0.00    0.00    8.00     0     10.00      0.00 2484388   34284   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:41        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:41     1000     22908    7.00    1.00    0.00    0.00    8.00     0      6.00      0.00 2484388   34284   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:42        0       727    0.99    0.00    0.00    0.00    0.99     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:52:42        0       763    0.99    1.98    0.00    1.98    2.97     3      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:52:42        0      5651    0.99   10.89    0.00    0.00   11.88     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:42        0      5653    0.00    0.99    0.00    2.97    0.99     3      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:42        0     22500    3.96    3.96    0.00    2.97    7.92     1      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:42     1000     22907    1.98    5.94    0.00    2.97    7.92     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:42     1000     22908   57.43   15.84    0.00    0.00   73.27     0     29.70      0.00 2484388   34412   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:43        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:52:43        0      5651    0.00    5.00    0.00    0.00    5.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:43        0     22500    1.00    0.00    0.00    0.00    1.00     1      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:43     1000     22907    1.00    1.00    0.00    0.00    2.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:43     1000     22908    5.00    2.00    0.00    0.00    7.00     0     14.00      0.00 2484388   34540   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:44        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:44        0     22500    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:44     1000     22907    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:44     1000     22908    8.00    1.00    0.00    0.00    9.00     0      9.00      0.00 2484388   34540   0.42  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:45        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:45        0     22500    1.00    0.00    0.00    1.00    1.00     3      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:45     1000     22908    9.00    1.00    0.00    0.00   10.00     0      7.00      0.00 2484388   34668   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:46        0      5651    0.00    6.00    0.00    0.00    6.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:46        0      5653    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:46        0     22500    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:46     1000     22907    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:46     1000     22908    8.00    0.00    0.00    0.00    8.00     0      7.00      0.00 2484388   34668   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:47        0       727    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:52:47        0      5651    0.00    6.00    0.00    0.00    6.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:47        0     22500    1.00    0.00    0.00    0.00    1.00     0      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:47     1000     22907    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:47     1000     22908    9.00    1.00    0.00    0.00   10.00     0     12.00      0.00 2484388   34668   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:48        0      5651    1.00    4.00    0.00    0.00    5.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:48     1000     22907    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:48     1000     22908    6.00    1.00    0.00    0.00    7.00     0      4.00      0.00 2484388   34668   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:49        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:52:49        0       763    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:52:49        0      5651    0.00    2.00    0.00    0.00    2.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:49        0     22500    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:49     1000     22908    9.00    1.00    0.00    0.00   10.00     0      5.00      0.00 2484388   34668   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:50        0      5651    1.00    6.00    0.00    0.00    7.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:50        0     22500    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:50     1000     22907    1.00    2.00    0.00    2.00    3.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:50     1000     22908   17.00    2.00    0.00    0.00   19.00     0     13.00      0.00 2484388   34796   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:51        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:52:51        0      5651    1.00   10.00    0.00    0.00   11.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:51        0      5653    0.00    1.00    0.00    1.00    1.00     1      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:51        0     22500    2.00    2.00    0.00    2.00    4.00     0      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:51     1000     22907    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:51     1000     22908   28.00    7.00    0.00    0.00   35.00     0     13.00      0.00 2484388   34796   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:52        0       763    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:52:52        0      5651    0.00    6.00    0.00    0.00    6.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:52        0     22500    1.00    0.00    0.00    0.00    1.00     0      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:52     1000     22908    7.00    0.00    0.00    0.00    7.00     0      2.00      0.00 2484388   34796   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:53        0      5651    1.00    3.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:53        0     22500    0.00    1.00    0.00    1.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:53     1000     22907    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:53     1000     22908    9.00    1.00    0.00    0.00   10.00     0      1.00      0.00 2484388   34796   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:54        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:54     1000     22907    1.00    0.00    0.00    0.00    1.00     1      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:54     1000     22908    8.00    2.00    0.00    0.00   10.00     0     10.00      0.00 2484388   34924   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:55        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:52:55        0      5651    0.00    6.00    0.00    0.00    6.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:55        0     22500    1.00    1.00    0.00    0.00    2.00     1      1.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:55     1000     22907    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:55     1000     22908    9.00    2.00    0.00    0.00   11.00     0      7.00      0.00 2484388   34924   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:56        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:56        0      5653    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:56        0     22500    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:56     1000     22908    9.00    1.00    0.00    0.00   10.00     0      3.00      0.00 2484388   34924   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:57        0       763    0.00    0.99    0.00    0.00    0.99     1      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:52:57        0      5651    0.99    4.95    0.00    0.00    5.94     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:57        0     22500    0.00    0.99    0.00    0.00    0.99     0      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:57     1000     22907    0.00    0.99    0.00    0.00    0.99     1      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:57     1000     22908    7.92    0.99    0.00    0.00    8.91     0      4.95      0.00 2484388   34924   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:58        0      5651    0.00    8.00    0.00    0.00    8.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:58        0      5653    1.00    0.00    0.00    1.00    1.00     0      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:58     1000     22907    1.00    1.00    0.00    0.00    2.00     1      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:52:58     1000     22908   10.00    1.00    0.00    0.00   11.00     0     11.00      0.00 2484388   34924   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:52:59        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:52:59        0     22500    1.00    1.00    0.00    0.00    2.00     0      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:52:59     1000     22908    7.00    1.00    0.00    0.00    8.00     0     11.00      0.00 2484388   35052   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:00        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:53:00        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:00     1000     22907    1.00    1.00    0.00    0.00    2.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:00     1000     22908    9.00    1.00    0.00    0.00   10.00     0      7.00      0.00 2484388   35052   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:01        0       727    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:53:01        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:01        0     22500    1.00    1.00    0.00    0.00    2.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:01     1000     22908    7.00    1.00    0.00    0.00    8.00     0     11.00      0.00 2484388   35052   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:02        0      5651    1.00    3.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:02        0      5653    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:02        0     22500    0.00    0.00    0.00    0.00    0.00     3      1.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:02     1000     22907    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:02     1000     22908    7.00    1.00    0.00    0.00    8.00     0      4.00      0.00 2484388   35180   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:03        0       763    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:53:03        0      5651    0.00    5.00    0.00    0.00    5.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:03        0     22500    1.00    1.00    0.00    0.00    2.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:03     1000     22908    7.00    1.00    0.00    0.00    8.00     0      8.00      0.00 2484388   35180   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:04        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:04     1000     22907    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:04     1000     22908    8.00    2.00    0.00    0.00   10.00     0      5.00      0.00 2484388   35180   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:05        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:05     1000     22908    7.00    1.00    0.00    0.00    8.00     0      6.00      0.00 2484388   35180   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:06        0      5651    0.00    2.00    0.00    0.00    2.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:06        0     22500    1.00    1.00    0.00    0.00    2.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:06     1000     22907    1.00    1.00    0.00    0.00    2.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:06     1000     22908    7.00    1.00    0.00    0.00    8.00     0      8.00      0.00 2484388   35180   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:07        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:53:07        0      5651    1.00    4.00    0.00    0.00    5.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:07     1000     22908    7.00    1.00    0.00    0.00    8.00     0      4.00      0.00 2484388   35180   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:08        0      5651    0.00    6.00    0.00    0.00    6.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:08        0     22500    1.00    0.00    0.00    0.00    1.00     0      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:08     1000     22907    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:08     1000     22908    8.00    1.00    0.00    0.00    9.00     0      7.00      0.00 2484388   35180   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:09        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:09        0      5653    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:09        0     22500    1.00    1.00    0.00    0.00    2.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:09     1000     22908    9.00    1.00    0.00    0.00   10.00     0      8.00      0.00 2484388   35180   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:10        0       727    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:53:10        0       763    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:53:10        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:10     1000     22907    1.00    1.00    0.00    0.00    2.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:10     1000     22908    8.00    0.00    0.00    0.00    8.00     0      4.00      0.00 2484388   35180   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:11        0      5651    1.00    4.00    0.00    0.00    5.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:11        0     22500    1.00    1.00    0.00    0.00    2.00     3      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:11     1000     22907    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:11     1000     22908    9.00    1.00    0.00    0.00   10.00     0     10.00      0.00 2484388   35308   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:12        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:12     1000     22908    6.00    1.00    0.00    0.00    7.00     0      5.00      0.00 2484388   35308   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:13        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:53:13        0      5651    0.00    6.00    0.00    0.00    6.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:13        0     22500    1.00    1.00    0.00    0.00    2.00     0      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:13     1000     22907    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:13     1000     22908    7.00    1.00    0.00    0.00    8.00     0      8.00      0.00 2484388   35308   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:14        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:14     1000     22908   10.00    1.00    0.00    0.00   11.00     0      2.00      0.00 2484388   35308   0.43  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:15        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:15        0     22500    1.00    1.00    0.00    0.00    2.00     0      1.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:15     1000     22907    1.00    0.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:15     1000     22908    8.00    1.00    0.00    0.00    9.00     0     10.00      0.00 2484388   35436   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:16        0       763    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:53:16        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:16        0      5653    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:16     1000     22907    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:16     1000     22908    8.00    2.00    0.00    0.00   10.00     0      7.00      0.00 2484388   35564   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:17        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:53:17        0      5651    1.00    5.00    0.00    0.00    6.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:17        0     22500    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:17     1000     22907    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:17     1000     22908    7.00    1.00    0.00    0.00    8.00     0      3.00      0.00 2484388   35564   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:18        0      5651    1.00    7.00    0.00    0.00    8.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:18        0     22500    1.00    1.00    0.00    0.00    2.00     1      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:18     1000     22908   10.00    2.00    0.00    0.00   12.00     0     10.00      0.00 2484388   35564   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:19        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:19     1000     22907    1.00    1.00    0.00    0.00    2.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:19     1000     22908    9.00    1.00    0.00    0.00   10.00     0     11.00      0.00 2484388   35564   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:20        0       727    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:53:20        0      5651    0.00    2.00    0.00    0.00    2.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:20        0     22500    1.00    0.00    0.00    0.00    1.00     0      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:20     1000     22907    0.00    0.00    0.00    0.00    0.00     3      4.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:20     1000     22908    6.00    0.00    0.00    0.00    6.00     0     10.00      0.00 2484388   35692   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:21        0       763    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:53:21        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:21        0      5653    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:21        0     22500    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:21     1000     22907    0.00    1.00    0.00    1.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:21     1000     22908    9.00    1.00    0.00    0.00   10.00     0      4.00      0.00 2484388   35692   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:22        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:22        0     22500    1.00    0.00    0.00    1.00    1.00     3      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:22     1000     22907    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:22     1000     22908    6.00    1.00    0.00    0.00    7.00     0      3.00      0.00 2484388   35692   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:23        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:53:23        0      5651    0.00    5.00    0.00    0.00    5.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:23        0     22500    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:23     1000     22907    1.00    0.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:23     1000     22908    8.00    1.00    0.00    0.00    9.00     0     10.00      0.00 2484388   35692   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:24        0      5651    0.00    2.00    0.00    0.00    2.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:24        0     22500    1.00    1.00    0.00    0.00    2.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:24     1000     22907    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:24     1000     22908    6.00    1.00    0.00    0.00    7.00     0      6.00      0.00 2484388   35692   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:25        0      5651    1.00    2.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:25     1000     22908    8.00    2.00    0.00    0.00   10.00     0      8.00      0.00 2484388   35692   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:26        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:26     1000     22907    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:26     1000     22908    8.00    1.00    0.00    0.00    9.00     0      3.00      0.00 2484388   35692   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:27        0       763    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:53:27        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:27        0     22500    1.00    1.00    0.00    0.00    2.00     3      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:27     1000     22907    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:27     1000     22908    7.00    1.00    0.00    0.00    8.00     0      9.00      0.00 2484388   35692   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:28        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:28     1000     22907    1.00    0.00    0.00    0.00    1.00     3      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:28     1000     22908    8.00    1.00    0.00    0.00    9.00     0      4.00      0.00 2484388   35692   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:29        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:53:29        0      5651    1.00    4.00    0.00    0.00    5.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:29        0      5653    0.00    1.00    0.00    1.00    1.00     3      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:29        0     22500    1.00    1.00    0.00    0.00    2.00     3      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:29     1000     22908    7.00    1.00    0.00    0.00    8.00     0     13.00      0.00 2484388   35692   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:30        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:30     1000     22907    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:30     1000     22908   10.00    1.00    0.00    0.00   11.00     0     18.00      0.00 2484388   35820   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:31        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:31        0     22500    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:31     1000     22907    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:31     1000     22908    7.00    1.00    0.00    0.00    8.00     0      6.00      0.00 2484388   36076   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:32        0       763    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:53:32        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:32        0     22500    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:32     1000     22908    7.00    1.00    0.00    0.00    8.00     0      8.00      0.00 2484388   36076   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:33        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:33     1000     22907    1.00    1.00    0.00    0.00    2.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:33     1000     22908    7.00    1.00    0.00    0.00    8.00     0      5.00      0.00 2484388   36076   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:34        0      5651    1.00    6.00    0.00    0.00    7.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:34        0     22500    1.00    0.00    0.00    0.00    1.00     1      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:34     1000     22908    6.00    1.00    0.00    0.00    7.00     0      1.00      0.00 2484388   36076   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:35        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:53:35        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:35        0      5653    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:35        0     22500    0.00    1.00    0.00    0.00    1.00     3      1.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:35     1000     22907    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:35     1000     22908    7.00    1.00    0.00    0.00    8.00     0      7.00      0.00 2485412   36076   0.44  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:36        0       727    0.99    0.00    0.00    0.00    0.99     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:53:36        0      5651    0.00    0.99    0.00    0.00    0.99     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:36     1000     22908    7.92    0.99    0.00    0.00    8.91     0      5.94      0.00 2485412   36204   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:37        0      5651    1.00    3.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:37        0     22500    1.00    1.00    0.00    0.00    2.00     0      1.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:37     1000     22907    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:37     1000     22908    7.00    1.00    0.00    0.00    8.00     0      6.00      0.00 2485412   36204   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:38        0      5651    0.00    5.00    0.00    0.00    5.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:38     1000     22907    1.00    0.00    0.00    0.00    1.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:38     1000     22908    7.00    1.00    0.00    0.00    8.00     0      5.00      0.00 2485412   36204   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:39        0      5651    0.00    5.00    0.00    0.00    5.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:39        0     22500    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:39     1000     22908    7.00    0.00    0.00    0.00    7.00     0      4.00      0.00 2485412   36204   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:40        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:40        0     22500    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:40     1000     22907    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:40     1000     22908    7.00    1.00    0.00    0.00    8.00     0     16.00      0.00 2485412   36204   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:41        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:53:41        0      5651    0.00    2.00    0.00    0.00    2.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:41     1000     22908    6.00    1.00    0.00    0.00    7.00     0      3.00      0.00 2485412   36204   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:42        0       763    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:53:42        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:42        0     22500    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:42     1000     22907    1.00    1.00    0.00    0.00    2.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:42     1000     22908    7.00    2.00    0.00    0.00    9.00     0      5.00      0.00 2485412   36204   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:43        0      5651    0.00    5.00    0.00    0.00    5.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:43        0      5653    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:43        0     22500    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:43     1000     22908    9.00    1.00    0.00    0.00   10.00     0      7.00      0.00 2485412   36204   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:44        0      5651    0.00    7.00    0.00    0.00    7.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:44        0     22500    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:44     1000     22907    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:44     1000     22908    7.00    1.00    0.00    0.00    8.00     0      7.00      0.00 2485412   36204   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:45        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:45        0     22500    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:45     1000     22907    1.00    0.00    0.00    0.00    1.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:45     1000     22908    8.00    1.00    0.00    0.00    9.00     0      7.00      0.00 2485412   36204   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:46        0      5651    0.00    2.00    0.00    0.00    2.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:46     1000     22907    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:46     1000     22908    7.00    1.00    0.00    0.00    8.00     0      2.00      0.00 2485412   36204   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:47        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:53:47        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:47        0     22500    1.00    1.00    0.00    0.00    2.00     1      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:47     1000     22908    7.00    1.00    0.00    0.00    8.00     0      9.00      0.00 2485412   36204   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:48        0      5651    1.00    5.00    0.00    0.00    6.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:48        0      5653    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:48     1000     22907    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:48     1000     22908    7.00    1.00    0.00    0.00    8.00     0      7.00      0.00 2485412   36332   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:49        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:49        0     22500    4.00    5.00    0.00    3.00    9.00     3      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:49     1000     22907    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:49     1000     22908   43.00    8.00    0.00    0.00   51.00     0     16.00      0.00 2485412   36460   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:50        0       763    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:53:50        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:50     1000     22907    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:50     1000     22908    7.00    0.00    0.00    0.00    7.00     0      2.00      0.00 2485412   36460   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:51        0       727    1.00    1.00    0.00    0.00    2.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:53:51        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:51        0     22500    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:51     1000     22908    8.00    1.00    0.00    0.00    9.00     0      2.00      0.00 2485412   36460   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:52        0      5651    0.00    4.00    0.00    0.00    4.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:52        0     22500    1.00    0.00    0.00    0.00    1.00     1      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:52     1000     22907    1.00    1.00    0.00    0.00    2.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:52     1000     22908    8.00    1.00    0.00    0.00    9.00     0      1.00      0.00 2485412   36460   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:53        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:53        0     22500    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:53     1000     22907    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:53     1000     22908    7.00    1.00    0.00    0.00    8.00     0      6.00      0.00 2485412   36460   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:54        0      5651    0.00    2.00    0.00    0.00    2.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:54     1000     22908    7.00    2.00    0.00    0.00    9.00     0     10.00      0.00 2485412   36588   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:55        0       763    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:53:55        0      5651    0.00    6.00    0.00    0.00    6.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:55        0      5653    0.00    1.00    0.00    1.00    1.00     3      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:55        0     22500    1.00    1.00    0.00    0.00    2.00     3      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:55     1000     22907    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:55     1000     22908    7.00    1.00    0.00    0.00    8.00     0      5.00      0.00 2485412   36588   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:56        0      5651    0.00    6.00    0.00    0.00    6.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:56        0     22500    1.00    0.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:56     1000     22908    9.00    1.00    0.00    0.00   10.00     0      5.00      0.00 2485412   36588   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:57        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:53:57        0      5651    1.00    4.00    0.00    0.00    5.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:57        0     22500    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:57     1000     22907    1.00    1.00    0.00    0.00    2.00     1      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:57     1000     22908    7.00    1.00    0.00    0.00    8.00     0      6.00      0.00 2485412   36588   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:58        0      5651    0.00    5.00    0.00    0.00    5.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:58        0     22500    0.00    0.00    0.00    0.00    0.00     3      1.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:58     1000     22908    8.00    1.00    0.00    0.00    9.00     0      4.00      0.00 2485412   36588   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:53:59        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:53:59        0     22500    1.00    0.00    0.00    0.00    1.00     3      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:53:59     1000     22907    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:53:59     1000     22908    6.00    1.00    0.00    0.00    7.00     0      6.00      0.00 2485412   36588   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:54:00        0      5651    0.00    8.00    0.00    0.00    8.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:54:00        0      5653    1.00    1.00    0.00    0.00    2.00     3      0.00      0.00    8208    2180   0.03  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:54:00        0     22500    0.00    1.00    0.00    0.00    1.00     3      0.00      0.00   57752   34112   0.42  python3 /home/17yuv/e9/code/live/suffice_live.py --bundle /home/17yuv/e9/bundle --code /home/17yuv/e9/code --events full --no-model --threads 2 --duration 120 --out /home/17yuv/e9/runs/full_rec/u050_r02/pipeline
+19:54:00     1000     22907    0.00    1.00    0.00    0.00    1.00     1      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:54:00     1000     22908    5.00    1.00    0.00    0.00    6.00     0      0.00      0.00 2255412   36460   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv
+
+# Time        UID       PID    %usr %system  %guest   %wait    %CPU   CPU  minflt/s  majflt/s     VSZ     RSS   %MEM  Command
+19:54:01        0       727    0.00    1.00    0.00    0.00    1.00     2      0.00      0.00 1027428   12976   0.16  /usr/bin/lttng-sessiond
+19:54:01        0       763    0.00    1.00    0.00    0.00    1.00     0      0.00      0.00   51400    2628   0.03  /usr/bin/lttng-sessiond
+19:54:01        0      5651    0.00    3.00    0.00    0.00    3.00     2      0.00      0.00  532400    5376   0.07  lttng-consumerd  -k --consumerd-cmd-sock /var/run/lttng/kconsumerd/command --consumerd-err-sock /var/run/lttng/kconsumerd/error --group tracing
+19:54:01     1000     22907    1.00    0.00    0.00    0.00    1.00     1      0.00      0.00    7700    3712   0.05  pidstat -u -r -h -l -C python3|lttng 1
+19:54:01     1000     22908    0.00    0.00    0.00    0.00    0.00     1      0.00      0.00 2115808   36188   0.45  python3 /home/17yuv/e9/load_generator.py --host http://localhost:80 --users 50 --duration 100 --think-min 0.2 --think-max 1.0 --log-level WARNING --output /home/17yuv/e9/runs/full_rec/u050_r02/load_results.csv

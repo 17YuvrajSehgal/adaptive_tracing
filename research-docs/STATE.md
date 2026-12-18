@@ -7,9 +7,9 @@
 - **Plan:** version 2, locked
 - **Tasks:** 1 of 22 done
 - **Active task:** FIX-SUFF: Scope-aware sufficiency; re-score all policies
-- **Task scope:** suffice/analysis/sufficiency.py, suffice/analysis/historical.py, suffice/experiments/run_policies.py, suffice/analysis/rebuttal_*.py, artifacts/results/rebuttal/*, suffice/slurm/rebuttal*, suffice/bin/rebuttal*
+- **Task scope:** suffice/analysis/sufficiency.py, suffice/analysis/historical.py, suffice/experiments/run_policies.py, suffice/analysis/rebuttal_*.py, artifacts/results/rebuttal/*, suffice/slurm/rebuttal*, suffice/bin/rebuttal*, suffice/live/*
 - **Next step:** FIX-SUFF: scope-aware sufficiency + --rebuttal driver, smoke on fir; then T-RUN jobs
-- **Open questions:** 0 blocking, 6 other (see research-docs/QUESTIONS.md)
+- **Open questions:** 0 blocking, 3 other (see research-docs/QUESTIONS.md)
 - **Papers:** 1 registered: 1 read, 0 downloaded and not read yet, 0 candidates, 0 waiting for manual download, 0 unreadable, 0 unavailable
 - **Papers waiting for you to download:** 0 (see research-docs/literature/MISSING.md)
 - **Waiting for approval:** nothing

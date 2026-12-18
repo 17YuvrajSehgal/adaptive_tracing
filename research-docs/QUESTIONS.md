@@ -25,25 +25,6 @@ None.
   _Recommendation:_ A, because two independent methods answer 'is it just one tool's view' and both are cheap
   _Deferred. Default for now:_ BARO as the main method, epsilon-Diagnosis as a second simpler one  
   GitHub issue #2
-- **Q-006** (needs: anyone; asked 2026-12-16 by claude)
-  Where do we host the anonymous supplement linked from the response?
-  _Why it matters:_ The response may only link to anonymous material; the supplement holds the new results tables, CSVs and scripts.
-  _What was found:_ The paper's Data Availability already points to anonymous Zenodo record 23119620. Zenodo allows a new version of a record (new DOI, same anonymous creator); the supervisor's ICSE example used a Zenodo record. Alternative: anonymous.4open.science mirrors a GitHub repo with identities stripped and can be updated until the deadline.
-  - option **A**: anonymous.4open.science mirror (editable, no DOI)
-  - option **B**: new version of Zenodo 23119620 (permanent, cannot be edited after publishing)
-  - option **C**: a separate new anonymous Zenodo record
-  _Recommendation:_ A for the response period because it can still be fixed after submission; add the material to Zenodo in the revision
-  _Deferred. Default for now:_ anonymous.4open.science mirror of a new private GitHub repo holding only the supplement (editable until the deadline)  
-  GitHub issue #3
-- **Q-007** (needs: anyone; asked 2026-12-16 by claude)
-  Is there a Linux machine with root access where we can run Sock Shop with and without LTTng kernel tracing for the live-overhead test (E9)?
-  _Why it matters:_ Reviewers A (Q5) and C (Q3) ask for application latency and throughput with the pipeline running; the supervisor wrote the protocol in mahsa-doc.txt. Without a host, E9 becomes a revision commitment.
-  _What was found:_ LTTng kernel tracing needs root and kernel modules. Trillium nodes give no root. The laptop runs Windows with WSL2, whose kernel cannot load LTTng modules without a custom kernel build. The original collection machines are gone (paper 8.4). The supervisor may have a lab machine (she now has thousands of kernel traces).
-  - option **A**: A lab or supervisor machine with root exists (name it)
-  - option **B**: No host; commit to it in the revision
-  _Recommendation:_ Ask the supervisor today; default B
-  _Deferred. Default for now:_ No host: E9 becomes a commitment with the exact protocol (median and p95 latency, throughput, with and without L1 tracing + aggregation + inference, L2 off).  
-  GitHub issue #4
 - **Q-013** (needs: anyone; asked 2026-12-17 by claude)
   E5: add a fidelity-matched RCA variant (RCA only on data recorded at the same level in both periods) next to the plain one?
   _Why it matters:_ Plain RCA on adaptively retained traces leaks the answer through the recording scope (Oracle retained: N-Sigma 100% correct vs 67% on the full trace), so 'RCA top-1 survives' is not a clean check of sufficiency. A fidelity-matched variant removes the leak but needs each second's recording level in the RCA dumps.
@@ -53,15 +34,49 @@ None.
   - option **B**: Add levels to the dumps for the remaining shards and re-dump the finished ones (~1 GPU-h)
   _Recommendation:_ A for the response; B as a revision item, because the plain result already answers B-D2 honestly and the deadline is close
   _Deferred. Default for now:_ Keep E5 as planned (plain RCA, leak named, host-wide policies as the clean comparison); propose the matched variant as a revision item
+
+## Answered or skipped (newest first)
+
+- **Q-020** (needs: supervisor; asked 2026-12-18 by claude)
+  Which suggested edits go into Mahsa's FINAL-REBUTTAL.txt (1: qualify K=0 storage claim, 2: add S1-only check sentence, 3: mention LMAT uses our detector, 4: false-escalation time share, 5: CPU cost in A-Q5), made in a copy for her to compare?
+  _Why it matters:_ All numbers in her text match our results. Edit 1 matters most: with L1-only inputs the K=0 vs metric-trigger sufficiency claim reverses on Sock Shop (13.3% vs 22.2%). Text is 982 words, so additions need cuts.
+  **Answer:** User: update FINAL-REBUTTAL.txt directly if required. Made edits 1 (storage claim rerun with L1-only inputs) and 3 (LMAT uses same detector scores); 2/4/5 left out for word limit  
+  _by Yuvraj Sehgal on 2026-12-18T15:47_
+- **Q-019** (needs: anyone; asked 2026-12-17 by claude)
+  Which rebuttal tasks to do before the supervisor review (deadline 2026-12-18 AOE)?
+  _Why it matters:_ 29 h left; supervisor reviews tomorrow. Open: 1000-word HotCRP version, supplement packaging (W1, local), full-features impact check, VM shutdown. Hosting upload and the disclosure wording wait for the supervisor.
+  **Answer:** Only the full-recording check tonight; 1000-word cut and supplement packing after supervisor review  
+  _by Yuvraj Sehgal on 2026-12-17T22:27_
+- **Q-018** [blocking] (needs: supervisor; asked 2026-12-17 by claude)
+  The controller's model was given the full recording, not just the cheap always-on recording the paper says it uses. How do we handle this in the response and the live test?
+  _Why it matters:_ Affects every result about how well SUFFICE (and LMAT) decide, the RQ4 'cost knob, not accuracy knob' conclusion, and whether a live overhead test can be faithful. Does not affect Finding 1, sufficiency, replay or the byte ledger. Deadline 2026-12-18 AOE.
+  _What was found:_ Paper main.tex:346/361/443 says the controller observes only the sensing tier; code feeds pack.X (373 full-trace features) for every tier; tier changes only the byte bill. Default tier S1 = scheduler events only, so most model inputs would not exist live. Effect size unknown without retraining on tier-limited features (GPU, hours to days).
+  _Where it comes from:_ [research-docs/journal](journal); [paper/main.tex](../paper/main.tex); [suffice/replay/core.py](../suffice/replay/core.py)
+  - option **A**: Disclose as correction C7 in the response; reframe controller results as an upper bound (what a controller could do with full information); commit to retraining on sensing-tier features in the revision; run the live test only on the tracing + summarising + model cost (labelled as such)
+  - option **B**: Try a quick check before the deadline: score with only the features the sensing tier can produce (no retraining) to see how much decisions change; then decide wording
+  - option **C**: Hold the response until the supervisor decides
+  _Recommendation:_ A, plus B if time allows: it is a correction the response must carry either way, and B gives a first idea of its size
+  **Answer:** User: 'I would like to test and find the latency even if it requires new code - we will decide what to do with the results later'. So: build and run the live slowdown test now; measure both the cheap always-on recording and the recording the model actually needs; the response wording (disclosure as C7 etc.) is decided later with the supervisor once the numbers exist.  
+  _by Yuvraj Sehgal on 2026-12-17T14:13_
+- **Q-017** [blocking] (needs: anyone; asked 2026-12-17 by claude)
+  Which Linux machine with full admin (root) rights do we use for the live slowdown test (E9: shop app latency and throughput with vs without always-on recording + 100 ms summarising + model)?
+  _Why it matters:_ Both knowledgeable reviewers (A-Q5, C-Q3) asked for it; the user wants to run it to improve the chance of a major revision. LTTng kernel recording needs root and kernel modules. Plan follows the supervisor's protocol: full-detail recording off in both conditions; median and p95 latency, throughput, 5 runs each. About 6-10 h of setup and runs; may not fit before 2026-12-18 AOE.
+  _What was found:_ No live pipeline exists: everything so far is replay of saved recordings. Clusters give no root. The laptop's WSL2 kernel cannot load LTTng modules without a custom kernel build. Existing pieces: sensing-tier event lists (suffice/extract/groups.py), extractor, trained models, inference timing script (suffice/analysis/overhead.py).
+  _Where it comes from:_ [suffice/extract/groups.py](../suffice/extract/groups.py); [suffice/analysis/overhead.py](../suffice/analysis/overhead.py)
+  - option **A**: Laptop booted into real Linux from a USB stick (Ubuntu): real hardware, full root; ~1-2 h setup; user must boot it
+  - option **B**: A Linux virtual machine on the laptop (e.g. VirtualBox): easiest, but results come from a virtual machine
+  - option **C**: A lab/supervisor machine with root (if one exists)
+  - option **D**: Rebuild WSL2's kernel with LTTng: no reboot, but several hours and risky
+  _Recommendation:_ C if the supervisor has a machine today, otherwise A (real hardware is what the reviewers asked for)
+  **Answer:** Use the existing local VM: Ubuntu 24.04 under QEMU/KVM inside WSL 2 on the laptop (4 vCPU, 8 GB, LTTng 2.15 installed, stock -generic kernel), described in microservice-trace-dataset/research-docs/docs/local-vm-context.md; set up a bigger VM only if this one is not good enough.  
+  _by Yuvraj Sehgal on 2026-12-17T14:09_
 - **Q-016** (needs: anyone; asked 2026-12-17 by claude)
   Does a copy of the per-run Prometheus metric exports (stratatrace-v2/<app>/<recipe>/<run>_metrics/*.json) exist anywhere other than Trillium /scratch?
   _Why it matters:_ E1 (metric baselines, A-Q2/C-Q1, correction C3) needs only these files, no GPU; with a copy it runs on the laptop in ~30 min instead of waiting for Trillium.
   _What was found:_ The Zenodo derived archives contain only per-window .npz kernel measurements, no Prometheus exports (checked 2026-12-17); run_policies.py reads them from /scratch/yuvraj17/stratatrace/data/stratatrace-v2 on Trillium, which is down.
   _Where it comes from:_ [suffice/experiments/run_policies.py](../suffice/experiments/run_policies.py)
-  _Deferred. Default for now:_ No other copy known: E1 waits for Trillium, else becomes a revision commitment (see Q-015)
-
-## Answered or skipped (newest first)
-
+  **Answer:** Copied from Trillium to the laptop (artifacts/metrics/raw, original 16 runs recovered from archives); E1 completed  
+  _by Yuvraj Sehgal on 2026-12-18T15:49_
 - **Q-015** [blocking] (needs: anyone; asked 2026-12-17 by claude)
   Before writing the response draft, do we wait for E1 (metric baselines, needs Trillium) and run E8 (transfer seeds, ~8 GPU-h on fir), or treat E1, E8 and E9 as revision commitments?
   _Why it matters:_ The user wants to start writing only when everything is in. All other experiments finish in ~40 min. E1 answers A-Q2/C-Q1 and the C3 correction (the only reviewer questions still without new data); E8 answers the minor A-W6; E9 has no host.
@@ -137,6 +152,27 @@ None.
   _Recommendation:_ A, because it is a factual error the response is meant to fix, it helps the A-Q3 ceiling answer, and hiding it risks a reviewer finding it in the artifact
   **Answer:** A: correct it openly. The response states the correction in one sentence; new experiments report incident-only numbers plus a paper-comparable column.  
   _by Yuvraj Sehgal on 2026-12-16T23:48_
+- **Q-007** (needs: anyone; asked 2026-12-16 by claude)
+  Is there a Linux machine with root access where we can run Sock Shop with and without LTTng kernel tracing for the live-overhead test (E9)?
+  _Why it matters:_ Reviewers A (Q5) and C (Q3) ask for application latency and throughput with the pipeline running; the supervisor wrote the protocol in mahsa-doc.txt. Without a host, E9 becomes a revision commitment.
+  _What was found:_ LTTng kernel tracing needs root and kernel modules. Trillium nodes give no root. The laptop runs Windows with WSL2, whose kernel cannot load LTTng modules without a custom kernel build. The original collection machines are gone (paper 8.4). The supervisor may have a lab machine (she now has thousands of kernel traces).
+  - option **A**: A lab or supervisor machine with root exists (name it)
+  - option **B**: No host; commit to it in the revision
+  _Recommendation:_ Ask the supervisor today; default B
+  **Answer:** Yes: the local WSL/QEMU Ubuntu 24.04 VM (4 vCPU, 8 GB, root); E9 run 2026-12-17, results in artifacts/results/rebuttal/e9  
+  _by Yuvraj Sehgal on 2026-12-18T15:49_  
+  GitHub issue #4
+- **Q-006** (needs: anyone; asked 2026-12-16 by claude)
+  Where do we host the anonymous supplement linked from the response?
+  _Why it matters:_ The response may only link to anonymous material; the supplement holds the new results tables, CSVs and scripts.
+  _What was found:_ The paper's Data Availability already points to anonymous Zenodo record 23119620. Zenodo allows a new version of a record (new DOI, same anonymous creator); the supervisor's ICSE example used a Zenodo record. Alternative: anonymous.4open.science mirrors a GitHub repo with identities stripped and can be updated until the deadline.
+  - option **A**: anonymous.4open.science mirror (editable, no DOI)
+  - option **B**: new version of Zenodo 23119620 (permanent, cannot be edited after publishing)
+  - option **C**: a separate new anonymous Zenodo record
+  _Recommendation:_ A for the response period because it can still be fixed after submission; add the material to Zenodo in the revision
+  **Answer:** Zenodo: new version of the paper's anonymous replication record, README.md shown via preview: https://zenodo.org/records/25398269/preview/README.md (editable for 30 days)  
+  _by Yuvraj Sehgal on 2026-12-18T16:27_  
+  GitHub issue #3
 - **Q-004** [blocking] (needs: anyone; asked 2026-12-14 by claude)
   When do we run the supervisor's three experiments (per-container metric baseline, simple per-feature detector, RCA agreement), given the response itself must contain no new results?
   _Why it matters:_ Q-002 = strict response text. The supervisor asks to prioritise these three experiments. They cannot appear as numbers in the response, but running them now prepares a major revision and tells us which promises are safe to make.

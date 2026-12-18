@@ -1,0 +1,122 @@
+    full_rec done: 5019 requests
+=== done; analyse with: python3 /home/17yuv/e9/code/live/e9_analyse.py --root /home/17yuv/e9/runs
+
+baseline (n=5, keeps up: n/a)
+  p50                     44.12 ±    1.06
+  p90                     51.63 ±    1.10
+  p95                     57.90 ±    3.29
+  p99                    945.80 ± 2121.09
+  slow_over_1s            11.60 ±   25.83
+  ep_catalogue_p95        51.26 ±    1.35
+  ep_cart_p95             59.09 ±    4.42
+  throughput              47.62 ±    1.51
+  real_errors_pct          0.00 ±    0.00
+  declined_orders_pct       2.19 ±    0.35
+  vm_cpu_busy             22.29 ±    9.08
+  busiest_core_busy       28.26 ±   18.22
+  lttng_cpu_mean           1.74 ±    1.32
+  vm_cpu_steal             0.00 ±    0.01
+  p95_first_half          60.68 ±    4.03
+  p95_second_half         55.97 ±    4.22
+  lat_mean                45.16 ±   29.74
+  p999                  1666.29 ± 3025.57
+
+sensing_rec (n=5, keeps up: n/a)
+  p50                     40.76 ±    7.85     -7.6% vs base, p=0.302
+  p90                     51.50 ±    0.63     -0.3% vs base, p=0.780
+  p95                     57.96 ±    4.77     +0.1% vs base, p=0.978
+  p99                    147.34 ±  117.28    -84.4% vs base, p=0.355
+  slow_over_1s             0.00 ±    0.00   -100.0% vs base, p=0.280
+  ep_catalogue_p95        52.08 ±    2.25     +1.6% vs base, p=0.416
+  ep_cart_p95             59.80 ±    5.63     +1.2% vs base, p=0.790
+  throughput              48.25 ±    0.70     +1.3% vs base, p=0.333
+  real_errors_pct          0.00 ±    0.00
+  declined_orders_pct       2.05 ±    0.44     -6.3% vs base, p=0.511
+  vm_cpu_busy             19.09 ±    1.20    -14.4% vs base, p=0.385
+  busiest_core_busy       21.80 ±    1.41    -22.8% vs base, p=0.382
+  pipe_cpu_mean            1.37 ±    0.24
+  pipe_rss_max_mb         33.39 ±    0.14
+  lttng_cpu_mean           2.37 ±    0.32    +36.5% vs base, p=0.259
+  trace_MB_per_s           1.56 ±    0.01
+  lttng_discarded          0.00 ±    0.00
+  vm_cpu_steal             0.00 ±    0.01    -50.5% vs base, p=0.540
+  p95_first_half          61.15 ±    7.77     +0.8% vs base, p=0.885
+  p95_second_half         55.88 ±    4.43     -0.2% vs base, p=0.968
+  lat_mean                32.71 ±    3.22    -27.6% vs base, p=0.311
+  p999                   326.51 ±  215.16    -80.4% vs base, p=0.287
+
+sensing_model (n=5, keeps up: False)
+  p50                     44.54 ±    0.52     +1.0% vs base, p=0.361
+  p90                     53.20 ±    2.39     +3.0% vs base, p=0.153
+  p95                     60.48 ±    5.00     +4.5% vs base, p=0.271
+  p99                    260.56 ±  228.71    -72.5% vs base, p=0.422
+  slow_over_1s             6.60 ±   16.97    -43.1% vs base, p=0.667
+  ep_catalogue_p95        54.83 ±    2.56     +7.0% vs base, p=0.014
+  ep_cart_p95             64.16 ±    8.48     +8.6% vs base, p=0.191
+  throughput              47.89 ±    0.87     +0.6% vs base, p=0.682
+  real_errors_pct          0.00 ±    0.00
+  declined_orders_pct       2.13 ±    0.41     -2.8% vs base, p=0.760
+  vm_cpu_busy             58.60 ±    1.49   +162.9% vs base, p=0.000
+  busiest_core_busy       97.36 ±    1.03   +244.6% vs base, p=0.000
+  pipe_cpu_mean          163.96 ±    1.15
+  pipe_rss_max_mb        394.28 ±    3.56
+  lttng_cpu_mean           2.40 ±    0.78    +38.4% vs base, p=0.270
+  trace_MB_per_s           1.25 ±    0.15
+  chunk_proc_mean_s        1.31 ±    0.08
+  chunks_over_1s_pct      82.22 ±   10.95
+  lttng_discarded          0.00 ±    0.00
+  vm_cpu_steal             0.00 ±    0.00   -100.0% vs base, p=0.178
+  p95_first_half          62.57 ±   10.34     +3.1% vs base, p=0.655
+  p95_second_half         65.37 ±   17.84    +16.8% vs base, p=0.221
+  lat_mean                39.27 ±    6.38    -13.1% vs base, p=0.617
+  p999                  1239.96 ± 1578.33    -25.6% vs base, p=0.740
+
+full_rec (n=5, keeps up: n/a)
+  p50                     44.33 ±    1.37     +0.5% vs base, p=0.743
+  p90                     52.22 ±    1.66     +1.1% vs base, p=0.439
+  p95                     59.75 ±    7.44     +3.2% vs base, p=0.553
+  p99                    218.64 ±  160.78    -76.9% vs base, p=0.396
+  slow_over_1s             2.80 ±    7.77    -75.9% vs base, p=0.409
+  ep_catalogue_p95        54.42 ±    3.77     +6.2% vs base, p=0.080
+  ep_cart_p95             62.77 ±   11.18     +6.2% vs base, p=0.433
+  throughput              48.27 ±    0.54     +1.4% vs base, p=0.312
+  real_errors_pct          0.00 ±    0.00
+  declined_orders_pct       1.86 ±    0.55    -15.1% vs base, p=0.207
+  vm_cpu_busy             21.42 ±    1.90     -3.9% vs base, p=0.806
+  busiest_core_busy       24.45 ±    2.23    -13.5% vs base, p=0.595
+  pipe_cpu_mean            1.44 ±    0.17
+  pipe_rss_max_mb         33.34 ±    0.07
+  lttng_cpu_mean           6.10 ±    0.63   +251.2% vs base, p=0.000
+  trace_MB_per_s           8.75 ±    0.11
+  lttng_discarded          0.00 ±    0.00
+  vm_cpu_steal             0.00 ±    0.01     +0.0% vs base, p=1.000
+  p95_first_half          59.45 ±    5.31     -2.0% vs base, p=0.625
+  p95_second_half         61.21 ±   15.17     +9.4% vs base, p=0.401
+  lat_mean                35.69 ±    4.33    -21.0% vs base, p=0.429
+  p999                   636.88 ±  473.77    -61.8% vs base, p=0.401
+
+full_model (n=5, keeps up: False)
+  p50                     44.48 ±    0.76     +0.8% vs base, p=0.470
+  p90                     55.57 ±    1.65     +7.6% vs base, p=0.001
+  p95                     66.19 ±    3.90    +14.3% vs base, p=0.002
+  p99                    159.42 ±   84.90    -83.1% vs base, p=0.362
+  slow_over_1s             2.80 ±    5.07    -75.9% vs base, p=0.402
+  ep_catalogue_p95        58.67 ±    3.87    +14.4% vs base, p=0.004
+  ep_cart_p95             70.61 ±    8.09    +19.5% vs base, p=0.013
+  throughput              48.13 ±    0.43     +1.1% vs base, p=0.413
+  real_errors_pct          0.00 ±    0.00
+  declined_orders_pct       2.02 ±    0.17     -7.8% vs base, p=0.271
+  vm_cpu_busy             52.84 ±    0.68   +137.0% vs base, p=0.001
+  busiest_core_busy       98.52 ±    0.54   +248.7% vs base, p=0.000
+  pipe_cpu_mean          124.24 ±    1.01
+  pipe_rss_max_mb        402.76 ±   15.32
+  lttng_cpu_mean           7.90 ±    1.49   +354.8% vs base, p=0.000
+  trace_MB_per_s           5.44 ±    2.99
+  chunk_proc_mean_s        3.21 ±    0.16
+  chunks_over_1s_pct      95.94 ±    2.55
+  lttng_discarded          0.00 ±    0.00
+  vm_cpu_steal             0.11 ±    0.04   +2750.0% vs base, p=0.002
+  p95_first_half          67.01 ±    5.72    +10.4% vs base, p=0.039
+  p95_second_half         65.82 ±    9.16    +17.6% vs base, p=0.037
+  lat_mean                36.54 ±    3.81    -19.1% vs base, p=0.468
+  p999                   767.29 ±  470.46    -54.0% vs base, p=0.459

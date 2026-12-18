@@ -1,0 +1,35 @@
+
+======================================================================
+  SOCK SHOP TRAFFIC GENERATOR — RESULTS SUMMARY
+======================================================================
+  Total requests : 4993
+  Passed         : 4909  (98.3%)
+  Failed         : 84  (1.7%)
+  Avg latency    : 41 ms
+  Min latency    : 1 ms
+  Max latency    : 758 ms
+
+  Scenario                       Requests   Pass%   Avg(ms)
+  ------------------------------ -------- ------- ---------
+  add_to_cart                         358  100.0%        34
+  basket_page                         327  100.0%        47
+  browse_catalogue                    514  100.0%        36
+  browse_homepage                     529  100.0%        11
+  catalogue_size                      514  100.0%        46
+  checkout_add_to_cart                169  100.0%        38
+  checkout_view_item                  169  100.0%        41
+  delete_cart_item                    107  100.0%        50
+  detail_page                         349  100.0%        42
+  get_address                         124  100.0%        43
+  get_card                             99  100.0%        42
+  get_orders                          150  100.0%        37
+  get_tags                            514  100.0%        38
+  login                               215  100.0%        60
+  place_order                         169   50.3%        78
+  register                             50  100.0%       107
+  setup_address                        50  100.0%        53
+  setup_card                           50  100.0%        50
+  update_cart_item                    109  100.0%        51
+  view_item                           427  100.0%        44
+======================================================================
+

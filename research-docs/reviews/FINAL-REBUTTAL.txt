@@ -1,5 +1,5 @@
-Anonymous supplement [INSERT REVIEWER-ACCESSIBLE URL]
-Thank you for the reviews. SUFFICE replay used full-event features, while the paper describes L1-only inputs. We will correct the description and repeat decision-dependent experiments with L1-only inputs. Oracle uses prescribed decisions. To apply the stated metric consistently, we rescored fault incidents at matched fidelity. See Evaluation updates. Results are for Sock Shop and Train Ticket, respectively.
+Anonymous supplement: https://zenodo.org/records/25398269/preview/README.md
+Thank you for the reviews. SUFFICE replay used full-event features, while the paper describes L1-only inputs. We will correct the description and repeat decision-dependent experiments, including the LMAT baseline (which uses the same detector scores), with L1-only inputs. Oracle uses prescribed decisions. To apply the stated metric consistently, we rescored fault incidents at matched fidelity. See Evaluation updates. Results are for Sock Shop and Train Ticket, respectively.
 
 Reviewer questions
 A-Q1 — How closely does sufficiency track engineer judgment?
@@ -7,7 +7,7 @@ We have not run a human study. We ran BARO and N-Sigma on full and retained trac
 A-Q2 / C-Q1 — What if metric escalation selects the service first?
 We added METRIC_LOCAL, which selects services using per-container cAdvisor metrics. It retained 22.0%/15.6% of fault events at 21.3%/6.0% of full-trace bytes. SUFFICE (2 s lookback, 5% scheduled sampling) retained 67.6%/50.2% at 51.2%/39.3% of bytes. Sufficiency was 10.0%/14.3% versus 43.3%/35.7%. SUFFICE preserved more fault evidence. Costs and inputs differ, so this comparison does not isolate the benefit of kernel sensing. More in A-Q2 / C-Q1.
 A-Q3 — Why does full recording fall short of 100%?
-To answer A-Q3, we rescored fault incidents and separated contrast preservation from attribution. Full fidelity scored 80.0% and 58.3%, unchanged across thresholds from 30% to 90%. All remaining failures occurred at attribution. The strongest contrast often pointed to a dependency or caller. We will exclude the injection proxy, implicated in seven incidents. More in A-Q3.
+We rescored fault incidents and separated contrast preservation from attribution. Full fidelity scored 80.0% and 58.3%, unchanged across thresholds from 30% to 90%. All remaining failures occurred at attribution. The strongest contrast often pointed to a dependency or caller. We will exclude the injection proxy, implicated in seven incidents. More in A-Q3.
 A-Q4 — Does the healthy reference hold up under drift?
 We rebuilt Oracle’s healthy reference using only runs from a different workload pattern. Sufficiency changed from 71.1% to 72.2% and 60.7% to 59.5%. Long-term software drift remains untested. More in A-Q4.
 A-Q5 / C-Q3 — What is the live impact on latency and throughput?
@@ -30,4 +30,4 @@ We replayed identical escalation times with container-scoped and whole-host reco
 C — What is specific to adaptive tracing?
 SUFFICE uses established methods. We show what a tracer's recording policy changes. Suppressing false escalations left fault recordings unchanged but reduced sufficiency (B-Q1). Equation 2 measures timing. Equal fault-event recall can therefore mask loss of the healthy reference needed for diagnosis. We will foreground that finding, report spatial targeting separately, and add a workflow figure. More in C-D1 and C-D2.
 Updates to the metric baseline and evaluation limits
-Using the stated global metric-trigger calibration, SUFFICE without lookback (K = 0) used 41.5% vs. 42.3% and 25.5% vs. 43.6% of full-trace bytes, with sufficiency of 36.7% vs. 22.2% and 29.8% vs. 27.4%, respectively. These figures replace the original storage claim. Targeting fell 6.8 points on seven metric-missed runs. Five code-defect families were excluded. Three-seed transfer averaged 49.4% targeting versus 48.4% without targeted decisions. More in Evaluation updates, C-D4, and A-D4 / A-D5 / A-D6 / A-W6 / A-W7.
+Using the stated global metric-trigger calibration, SUFFICE without lookback (K = 0) used 41.5% vs. 42.3% and 25.5% vs. 43.6% of full-trace bytes, with sufficiency of 36.7% vs. 22.2% and 29.8% vs. 27.4%, respectively. These figures replace the original storage claim and will be rerun with L1-only inputs. Targeting fell 6.8 points on seven metric-missed runs. Five code-defect families were excluded. Three-seed transfer averaged 49.4% targeting versus 48.4% without targeted decisions. More in Evaluation updates, C-D4, and A-D4 / A-D5 / A-D6 / A-W6 / A-W7.

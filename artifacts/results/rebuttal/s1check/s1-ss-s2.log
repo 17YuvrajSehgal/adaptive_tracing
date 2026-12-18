@@ -1,0 +1,124 @@
+feature tier s1: 29 of 373 features; conformal refs rebuilt from 19 calibration runs in 3.0 min
+device cuda   held-out runs to evaluate: 37
+conformal references: 22 containers + global
+calibrated on 8 fault-free runs (4,695 windows):
+  CUSUM drift  2.66   (baseline surprise + 1.5 sigma)
+  CUSUM bound  7.43   (nominal alpha 0.01)
+  system drift 1.78   bound 0.50
+  LMAT bound   7.12
+  [1/37] anomaly_cpu_aggressive_steady_r3              16.8s/run
+  [2/37] anomaly_disk_aggressive_steady_r3             16.7s/run
+  [3/37] anomaly_mem_subtle_steady_r1                  16.9s/run
+  [4/37] anomaly_mem_subtle_steady_r2                  16.9s/run
+  [5/37] anomaly_net_aggressive_steady_r4              16.8s/run
+  [6/37] anomaly_net_aggressive_steady_r5              16.7s/run
+  [7/37] code_event_loop_block_aggressive_steady_r4    16.5s/run
+  [8/37] code_lock_across_io_aggressive_steady_r2      16.7s/run
+  [9/37] code_n_plus_one_aggressive_steady_r2          16.7s/run
+  [10/37] code_serial_awaits_aggressive_steady_r5       16.7s/run
+  [11/37] code_unbounded_cache_aggressive_steady_r2     16.6s/run
+  [12/37] conn_pool_exhaustion_aggressive_steady_r4     16.5s/run
+  [13/37] data_exfiltration_aggressive_steady_r2        16.3s/run
+  [14/37] deadlock_aggressive_steady_r3                 16.3s/run
+  [15/37] dependency_outage_aggressive_steady_r1        16.5s/run
+  [16/37] dns_delay_aggressive_steady_r4                17.2s/run
+  [17/37] error_storm_aggressive_burst_r3               17.1s/run
+  [18/37] error_storm_aggressive_steady_r2              17.0s/run
+  [19/37] fd_exhaustion_aggressive_steady_r5            16.9s/run
+  [20/37] fork_storm_aggressive_steady_r5               16.9s/run
+  [21/37] lock_contention_aggressive_steady_r1          16.9s/run
+  [22/37] nagle_delayed_ack_aggressive_steady_r3        16.8s/run
+  [23/37] noisy_neighbor_aggressive_steady_r2           16.8s/run
+  [24/37] noisy_neighbor_subtle_steady_r2               16.8s/run
+  [25/37] normal_none_burst_r3                          16.7s/run
+  [26/37] normal_none_steady_r2                         16.6s/run
+  [27/37] priority_inversion_aggressive_steady_r5       16.6s/run
+  [28/37] queue_backlog_aggressive_steady_r2            16.6s/run
+  [29/37] resource_abuse_aggressive_steady_r3           16.5s/run
+  [30/37] slow_db_aggressive_burst_r3                   16.6s/run
+  [31/37] slow_db_aggressive_steady_r4                  16.6s/run
+  [32/37] slow_db_subtle_steady_r3                      16.6s/run
+  [33/37] svc_cpu_cap_aggressive_steady_r3              16.6s/run
+  [34/37] svc_cpu_cap_aggressive_steady_r4              16.5s/run
+  [35/37] svc_mem_cap_aggressive_steady_r4              16.5s/run
+  [36/37] svc_mem_cap_subtle_steady_r1                  16.5s/run
+  [37/37] svc_net_aggressive_steady_r1                  16.5s/run
+
+wrote ..\scratch\s1check\s1-ss-s2.csv  (481 rows)
+
+policy                      bytes %  crit rec %  DIAGNOSABLE %  same container %   ttd s
+------------------------------------------------------------------------------------------
+ALWAYS_S1_sched_full           20.2        14.2            8.1              64.9     nan
+PERIODIC(0.1)                  28.2        26.6            5.4              64.9     0.5
+RANDOM(0.1)                    28.9        22.7            8.1              64.9     0.8
+ORACLE                         35.5       100.0            0.0               0.0     0.0
+SUFFICE(snap=0s)               35.7        51.4            8.1              45.9     6.5
+ORACLE+base0.05                37.9       100.0           35.1              37.8     0.0
+PERIODIC(0.25)                 40.1        38.8            8.1              64.9     0.2
+SUFFICE(snap=2s)               44.5        60.8           35.1              62.2     5.6
+SUFFICE(snap=2s)+base0.02      45.3        61.1           35.1              62.2     5.6
+SUFFICE(snap=2s)+base0.05      46.4        65.7           35.1              62.2     5.6
+SUFFICE(snap=2s)+base0.1       48.2        66.6           35.1              64.9     5.6
+LMAT                           55.0        69.3           37.8              62.2     4.6
+ALWAYS_L3                     100.0       100.0           73.0              73.0     0.0
+
+DIAGNOSABLE % = the fault is still visible in what was kept:
+  same direction, >=80% of the original effect size, and the same
+  container still looks the most abnormal.
+
+--- CONTROL BEHAVIOUR: did the bytes land on the fault? ---
+the fault occupies 50% of each run, so a tracer that
+cannot decide anything scores 50% targeting by construction
+
+policy                      targeting %  coverage %   waste  esc prec  esc rec  lead/lag s
+--------------------------------------------------------------------------------------------
+ALWAYS_L3                          43.1        80.3    1.00      0.50     1.00         nan
+ALWAYS_S1_sched_full                nan         0.0     nan      0.00     0.00         nan
+ORACLE                            100.0        35.1    0.00      1.00     1.00         0.0
+SUFFICE(snap=0s)                   68.4        35.6    0.29      0.66     0.71         1.8
+SUFFICE(snap=2s)                   61.7        44.7    0.50      0.64     0.79         1.3
+SUFFICE(snap=2s)+base0.02          61.3        45.1    0.55      0.64     0.79         1.3
+LMAT                               61.1        52.6    0.64      0.64     0.66        -4.2
+SUFFICE(snap=2s)+base0.05          59.6        45.6    0.67      0.64     0.79         1.3
+SUFFICE(snap=2s)+base0.1           57.2        46.5    0.80      0.64     0.78         1.3
+ORACLE+base0.05                    56.5        35.1    0.92      1.00     1.00         0.0
+PERIODIC(0.1)                      43.1         8.1    0.99      0.50     0.10        -9.5
+PERIODIC(0.25)                     43.0        20.0    0.99      0.50     0.25        -9.8
+RANDOM(0.1)                        42.1         8.5    1.03      0.49     0.11        -8.5
+
+--- TARGETING BY FAMILY (higher is better; ~42% = cannot decide) ---
+family                    scope      SUFFICE(snap=2            LMAT  METRIC_TRIGGER  PERIODIC(0.25)
+---------------------------------------------------------------------------------------------------
+anomaly_cpu               host                 39.1            82.4               -            44.6
+anomaly_disk              host                 83.2            85.2               -            52.9
+anomaly_mem               host                 66.9            71.0               -            50.0
+anomaly_net               host                 58.8            60.9               -            19.1
+code_event_loop_block     service              52.4            64.2               -            12.4
+code_lock_across_io       service              46.2            55.4               -            52.1
+code_n_plus_one           service              24.6            54.2               -            53.4
+code_serial_awaits        service              56.7            63.2               -            18.1
+code_unbounded_cache      service              28.3            24.9               -            52.6
+conn_pool_exhaustion      service              48.7            56.6               -            50.7
+data_exfiltration         host                 55.6            71.0               -            52.1
+deadlock                  host                 44.1            36.4               -            53.4
+dependency_outage         service              86.9            78.7               -            44.7
+dns_delay                 service              64.1            58.9               -            16.4
+error_storm               service              56.8            67.4               -            47.2
+fd_exhaustion             service              56.0            33.1               -            30.7
+fork_storm                host                 47.9            86.6               -            51.8
+lock_contention           host                 71.6            58.4               -            53.5
+nagle_delayed_ack         host                 66.5            76.0               -            62.5
+noisy_neighbor            host                 64.0            60.8               -            50.5
+priority_inversion        host                 68.3            68.7               -            51.5
+queue_backlog             service              64.0            34.1               -            51.1
+resource_abuse            host                 72.8            60.9               -            50.3
+slow_db                   service              55.1            53.5               -            44.4
+svc_cpu_cap               service              67.5            62.2               -            21.7
+svc_mem_cap               service              82.7            60.2               -            57.0
+svc_net                   service              51.7            63.3               -            26.8
+
+targeting % = of every byte spent ABOVE the always-on floor, how much
+              landed inside the fault window
+waste       = bytes spent outside the fault, per byte spent inside
+lead/lag    = seconds between fault start and first escalation;
+              negative means the snapshot reached back before it began

@@ -1,0 +1,118 @@
+PLAIN-LANGUAGE SUMMARY OF OUR RESPONSE (for discussion; the formal text is in rebuttal.md)
+
+A few words used below:
+- "Diagnosable": after the tracer has thrown data away, the kept data still shows what went wrong and in which part of the app.
+- "Problem" = an injected fault, such as a slow disk or a crashed service.
+- "Our tracer" = SUFFICE. "LMAT" = the other adaptive tracer we compare against.
+- "Oracle" = an imaginary tracer that knows exactly when a problem happens.
+
+
+MISTAKES WE FOUND OURSELVES (we report them first, before the answers)
+1. We counted healthy runs as if they were problems. Fixed, every diagnosable number goes up a little (full recording: 80% and 58%, not 75% and 54%). No ranking changes.
+2. A scoring bug hurt the Oracle. Fixed, the Oracle with a small 5% routine healthy recording reaches 72 out of a possible 80. This makes our main finding stronger.
+3. Our claim of "1.9 to 3.1 times less storage than metric-based tracing" was unfair. The metric baseline was set up the wrong way. Set up correctly, we use about the same storage on one app and 1.7 times less on the other, while keeping more problems diagnosable. We will replace the claim.
+4. "False alarm rate" had two meanings. The alarm fires rarely (about 1% of moments), but each alarm keeps detailed recording on for a while. So 41% to 65% of healthy time is recorded in detail. We will report both numbers.
+5. The "works on a new app without retraining" result came from one lucky seed. With three seeds, it is no better than not deciding at all. We will narrow that claim.
+6. NOT YET IN THE RESPONSE, needs our decision: the paper says the model looks only at the cheap always-on recording. In the code, it actually reads features from the full recording. This affects every result about our tracer's decisions, but not the main finding about diagnosability. We need to decide how to disclose it.
+
+
+REVIEWER A
+
+1. How closely does diagnostic sufficiency track engineer judgement? Have you checked any retained traces against human diagnosis?
+We could not get engineers in time. As a stand-in, we tried two published tools that automatically point to the faulty part of an app.
+- These tools are weak on our kind of kernel data, even with nothing thrown away. They name the right part in only 22% to 64% of problems.
+- On the kept data, they are sometimes right for the wrong reason. If a tracer recorded only the faulty part in detail, the tool simply points at the one part with detailed data.
+- Our measure does not predict when the tools stay right.
+So the tools cannot serve as a judge, and our measure is still unproven. We say this plainly and promise a study with real engineers.
+
+2. What happens against a metric-based controller that localises the service before scoping tracing? Does the kernel-sensing advantage survive?
+We built exactly this. It watches each container's CPU and memory numbers and records in detail only the parts that look wrong. We tested it on the same problems.
+- It is cheap, but it misses most problems. It keeps only 16% to 22% of the evidence about the problem, against 50% to 68% for ours.
+- Only 10% to 14% of problems stay diagnosable, against 36% to 43% for ours.
+- The two do not use the same amount of storage, so this is not a perfect head-to-head comparison. But the gap is large.
+The kernel advantage survives: kernel-level watching finds problems that container numbers miss.
+
+3. Why is full fidelity only 75.0% / 54.4% diagnosable -- is the statistic too strict, or are those incidents undiagnosable from kernel data at all?
+First, part of the gap was our counting mistake (mistake 1 above). Fixed, the numbers are 80% and 58%.
+- The pass mark is not the reason. The result is exactly the same at any pass mark from 30% to 90%.
+- The real reason: the clearest sign of trouble often shows up in a neighbour of the faulty part, such as the database it uses. So our measure blames the neighbour. This happens more on the bigger app (49 services), where problems spread further.
+- In 7 cases it blamed our own fault-injection helper. We will remove that helper from the scoring.
+So the data is there. The limit is our simple "blame the clearest signal" rule when problems spread.
+
+4. How stable is the historical healthy reference under workload or software drift over weeks, rather than across disjoint runs in the same corpus?
+We cannot test weeks of software change with this data, and we say so. As a stand-in, we compared each problem only against healthy recordings taken under a different workload. The results barely moved (for example 71% to 72%, and 61% to 60%), even though the comparison set became much smaller.
+
+5. Can you measure, even on different hardware, the application's latency/throughput with the controller running, or is the deployment claim limited to replay?
+Yes. We measured it live on different hardware, so the claim is no longer limited to replay.
+- Setup: we ran Sock Shop on a small machine (4 CPUs, 8 GB) with 50 simulated users. We compared no tracing against tracing plus our live pipeline, 5 runs each.
+- Recording alone costs almost nothing. Response time and requests served per second did not change. Recording used only 2% to 6% of one CPU, and no events were lost.
+- The real cost is our program that summarises the recording and runs the model. It uses 1.2 to 1.6 CPUs.
+- With the full recording, it makes the slowest 5% of requests about 8 ms slower (+14%). With the cheap recording the slowdown is smaller (+4.5%) and could be chance. Requests served per second stay the same in every setup.
+- Limitation: our Python prototype cannot keep up on this small machine. Each second of recording takes 1.3 to 3.2 seconds to process. A real deployment needs more CPU or a faster implementation, and we say this openly.
+- Revision: we will repeat the test on bigger machines, on the second app (Train Ticket) and at more load levels, with an implementation that keeps up.
+Note for us: the "full recording" row is what our model actually reads (mistake 6). How we word it depends on how we disclose that.
+
+6. With only three seeds and a null result against LMAT, what sample would distinguish a real difference from equivalence?
+- On Sock Shop we found no real difference between our tracer and LMAT. That does not prove they are equal.
+- To prove they are equal within 3 points, we would need about 53 seeds instead of 3 (about 18 times more). Within 5 points, about 20 seeds.
+- On Train Ticket our tracer keeps clearly more problem evidence than LMAT, and this survives the statistical correction. It also leaves more problems diagnosable, but that part does not survive the correction.
+- Ours also uses a bit more storage on Train Ticket, so we do not claim it is better.
+
+
+REVIEWER B
+
+1. What is new about the diagnostic-sufficiency finding beyond established baseline comparison, such as Sambasivan et al. (NSDI 2011)?
+We agree that comparing healthy and problem periods is an old idea, and we will cite that paper. The difference:
+- That 2011 system always records everything the same way, so healthy data to compare against is always there.
+- A smart tracer records in detail mostly during problems. So it can throw away the healthy data needed for the comparison. That is our point.
+To show this is a real effect, not true just "by definition", we took our tracer and removed its false alarms (times it recorded in detail when nothing was wrong):
+- It kept exactly the same evidence about the problems.
+- But fewer problems were diagnosable (43% to 37%, and 36% to 21%), and the drop is statistically solid on both apps.
+So a "better" tracer with fewer false alarms can be worse for diagnosis. The fix is cheap: with a small 5% routine healthy recording, the Oracle reaches 72 out of a possible 80.
+
+2. Would a simple per-feature detector with the same CUSUM rule perform as well as the 15M-parameter model?
+No. We swapped the model for a very simple detector and kept everything else the same. Even when the simple detector used as much storage or more:
+- it kept 9 to 16 points less evidence about the problems;
+- 15 to 18 points fewer problems stayed diagnosable;
+- its timing was no better than not deciding at all.
+So the model earns its place.
+
+3. Your measure looks fragile: it relies on one single strongest signal.
+Partly true. We split each recording into two halves. We picked the strongest signal on one half and checked whether it was still strong on the other half. It held in about half of the problems. But when we used only signals that passed this check, every comparison between tracers came out the same. So the measure is noisy for single problems, but the conclusions do not depend on that noise.
+
+4. "Your claim that deciding where to record is what helps isn't supported."
+We agree, and we will narrow the claim. When we replayed the same decisions recording the whole machine instead of only the suspicious parts:
+- recording only the suspicious parts saved 16 to 18 points of storage;
+- but it lost 9 to 18 points of problem evidence.
+Also, only a quarter to a third of our tracer's detailed recording is actually aimed at specific parts; the rest records the whole machine. So "choosing where" mainly saves storage. We will present it that way.
+
+
+REVIEWER C
+
+1. How does `SUFFICE` compare against a per-container metric-triggered baseline that escalates $L_2$ tracing only for services with anomalous container metrics?
+Same as Reviewer A, question 2. We built it: it is cheap but misses most problems (10% to 14% of problems diagnosable, against 36% to 43% for ours).
+
+2. What are the exact architecture, four head targets, and loss functions of the model in Section 4.2, and what are the per-family run counts across all 304 runs?
+Done in full. We give:
+- the model's layout and size (15 million numbers);
+- what each of its five outputs predicts and how it is trained. Four outputs make the "surprise" score. The fifth is used only in training.
+- a table with all 304 runs: how many runs each problem type has, and how many are used for testing.
+While doing this we found small errors, for example Train Ticket has 20 problem types, not 22.
+
+3. What is the live runtime impact on application latency and throughput when running always-on $L_1$ kernel tracing, 100 ms aggregation, and model inference?
+We measured it live (details in Reviewer A, question 5).
+- The always-on kernel recording does not slow the app down and does not reduce how many requests it serves.
+- Summarising the recording every 100 ms and running the model uses 1.2 to 1.6 CPUs in our prototype.
+- With the full recording, the slowest 5% of requests get about 8 ms slower (+14%). The number of requests served does not change.
+
+4. The paper is hard to follow, and the main contribution is unclear.
+Agreed. We will:
+- state one main contribution at the start;
+- introduce our tracer's name early;
+- add an overview picture: what is kept, when to record in detail, and which part.
+
+5. "Not much new about how containers talk to each other; the measure only checks timing."
+We agree. We now also measure whether the extra storage went to the faulty part. Ours does no better than LMAT here: only about 0.6% to 2% lands on the faulty part, for both tracers. This is one reason we narrow the "where" claim. We will also say plainly that our tracer combines known building blocks. The new part is the way we measure what a tracer must keep, not a new model.
+
+6. "Recording only some parts is risky if you pick the wrong part."
+Our test confirms it. Recording only the suspicious parts loses 9 to 18 points of problem evidence. Looking back a few seconds and sometimes recording the whole machine reduce this loss, and we report where gaps remain.

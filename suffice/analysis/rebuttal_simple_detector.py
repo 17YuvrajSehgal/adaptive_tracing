@@ -28,8 +28,9 @@ BASELINE = 0
 
 class SimpleDetector:
     def __init__(self, pack, train_runs: list[int], max_rows_per_name: int = 200_000,
-                 seed: int = 0):
+                 seed: int = 0, cols=None):
         self.p = pack
+        self.cols = cols                              # None = all features
         rng = np.random.default_rng(seed)
         rows_by_cid: dict[int, list[np.ndarray]] = {}
         for r in train_runs:
@@ -48,6 +49,8 @@ class SimpleDetector:
             if rows.size > max_rows_per_name:
                 rows = rng.choice(rows, max_rows_per_name, replace=False)
             X = pack.X[np.sort(rows)].astype(np.float32)
+            if cols is not None:
+                X = X[:, cols]
             self._fit(cid, X)
             pooled.append(X[rng.choice(len(X), min(len(X), 20_000), replace=False)])
         self._fit(0, np.concatenate(pooled))          # 0 = UNK / pooled fallback
@@ -61,6 +64,8 @@ class SimpleDetector:
 
     def score_rows(self, rows: np.ndarray, cids: np.ndarray) -> np.ndarray:
         X = self.p.X[rows].astype(np.float32)
+        if self.cols is not None:
+            X = X[:, self.cols]
         out = np.empty(len(rows), dtype=np.float32)
         for cid in np.unique(cids):
             m = cids == cid

@@ -1,0 +1,33 @@
+plan: users=50 repeats=5 duration=100s conditions=[baseline sensing_rec sensing_model full_rec full_model]
+      about 60 min
+--- repeat 1 order: baseline sensing_rec sensing_model full_rec full_model
+    baseline done: 4714 requests
+    sensing_rec done: 4974 requests
+    sensing_model done: 4848 requests
+    full_rec done: 5008 requests
+    full_model done: 4918 requests
+--- repeat 2 order: sensing_rec sensing_model full_rec full_model baseline
+    sensing_rec done: 4915 requests
+    sensing_model done: 4993 requests
+    full_rec done: 4942 requests
+    full_model done: 5017 requests
+    baseline done: 4940 requests
+--- repeat 3 order: sensing_model full_rec full_model baseline sensing_rec
+    sensing_model done: 4950 requests
+    full_rec done: 4948 requests
+    full_model done: 4997 requests
+    baseline done: 5006 requests
+    sensing_rec done: 5007 requests
+--- repeat 4 order: full_rec full_model baseline sensing_rec sensing_model
+    full_rec done: 4993 requests
+    full_model done: 4967 requests
+    baseline done: 5015 requests
+    sensing_rec done: 4975 requests
+    sensing_model done: 4981 requests
+--- repeat 5 order: full_model baseline sensing_rec sensing_model full_rec
+    full_model done: 4971 requests
+    baseline done: 4987 requests
+    sensing_rec done: 5069 requests
+    sensing_model done: 4962 requests
+    full_rec done: 5019 requests
+=== done; analyse with: python3 /home/17yuv/e9/code/live/e9_analyse.py --root /home/17yuv/e9/runs
